@@ -27,8 +27,10 @@ const sameDomain = (url: string): boolean => {
   const tail = (x: string) => x.split('.').slice(-2).join('.');
   try { return tail(new URL(url).hostname) === tail(location.hostname); } catch { return false; }
 };
-/** Locally (npm run dev), the page stays where it is. */
-const local = (): boolean => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+/** Locally (npm run dev) or on a preview (« <branch>.ensemble-xyz.pages.dev »), the page stays where it is: a preview
+ *  is there to be tried, without the shared domain's session. */
+const local = (): boolean => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
+  || /^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname);
 
 /** Signed out, offline and never signed in here: nobody, and no sign-in offered until the network is back. */
 const NOBODY: SessionView = { enabled: false, site: null, signedIn: false, email: null, lang: null, password: false, needsEmail: false, image: null, account: null };
