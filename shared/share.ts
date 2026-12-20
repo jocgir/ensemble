@@ -1,12 +1,14 @@
-// The result to share (Messages, Messenger…): a title line, each board's guess count as emoji, the address, then, for
+// The result to share (Messages, Messenger…): a title line, each board's guess count (emoji up to 10), the address, then, for
 // up to four boards, every board in colour, side by side. A board solved early is filled with black squares below its
 // last guess, so the boards of a line stay aligned. Eight or sixteen boards would make a message far too long: they
 // get the counts only.
 import { feedback, solvedAt, type Game } from './game.ts';
 
 const KEYCAPS = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
-/** A number as keycap emoji: 🔟 for 10, 1️⃣2️⃣ for 12. */
-export const keycaps = (n: number): string => (n <= 10 ? KEYCAPS[n]! : [...String(n)].map(d => KEYCAPS[+d]).join(''));
+/** A number as a keycap emoji, up to 10 (🔟). */
+export const keycap = (n: number): string => KEYCAPS[n]!;
+/** A figure space: as wide as a digit, so that plain numbers line up. */
+const FIGURE = '\u2007';
 const SQUARES = ['⬜', '🟨', '🟩'];
 const FILL = '⬛', MISSED = '🟥';
 /** The most boards drawn in colour. */
@@ -22,7 +24,11 @@ const boardLines = (g: Game, b: number, solved: number): string[] =>
  */
 export function shareText(g: Game, { title, score, cols, site }: { title: string; score: string; cols: number; site: string }): string {
   const s = solvedAt(g), n = g.answers.length, out = [`${title} · ${score}`];
-  if (n > 1) for (let i = 0; i < n; i += cols) out.push(s.slice(i, i + cols).map(x => (x >= 0 ? keycaps(x + 1) : MISSED)).join(' '));
+  // Each board's guess count: keycaps up to 10; past 10, two keycaps would read as two numbers (« 1 1 » for 11), so
+  // every count is then a plain number, padded to line up, and a missed board is an X.
+  const plain = s.some(x => x + 1 > 10);
+  const count = (x: number): string => (plain ? (x >= 0 ? String(x + 1) : 'X').padStart(2, FIGURE) : x >= 0 ? keycap(x + 1) : MISSED);
+  if (n > 1) for (let i = 0; i < n; i += cols) out.push(s.slice(i, i + cols).map(count).join(plain ? '  ' : ' '));
   out.push(site);
   if (n > MAX_GRIDS) return out.join('\n');
   const blocks: string[] = [];
