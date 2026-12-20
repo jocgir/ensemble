@@ -1,0 +1,10 @@
+{
+  "request.tooBig": "请求内容过大。",
+  "request.badJson": "无法读取该请求（JSON 无效）。",
+  "request.jsonExpected": "请求必须以 JSON 格式发送。",
+  "request.badLang": "不提供此语言。",
+  "request.notFound": "此地址不存在。",
+  "request.serverError": "出错了。请稍后重试。",
+  "account.loginRequired": "请登录后继续。",
+  "mail.appName": "Ensemble"
+}

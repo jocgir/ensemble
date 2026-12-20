@@ -1,0 +1,10 @@
+{
+  "request.tooBig": "Demann lan two gwo.",
+  "request.badJson": "Demann lan pa ka li (JSON pa valid).",
+  "request.jsonExpected": "Demann lan dwe voye an JSON.",
+  "request.badLang": "Lang sa a pa disponib.",
+  "request.notFound": "Adrès sa a pa egziste.",
+  "request.serverError": "Gen yon erè ki fèt. Eseye ankò nan yon ti moman.",
+  "account.loginRequired": "Konekte pou kontinye.",
+  "mail.appName": "Ensemble"
+}

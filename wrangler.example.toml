@@ -1,0 +1,29 @@
+name = "ensemble"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ensemble"
+database_id = "replace-with-your-database-id"  # npx wrangler d1 create ensemble
+# Ensemble's tables change through the files in migrations/; their tracking table has its own name,
+# so the database can be shared with another app.
+migrations_dir = "migrations"
+migrations_table = "ensemble_migrations"
+
+# Accounts, the same on every app of descaps.ca (Potluck, Pigeon, Popote, Pep, Ensemble). Ensemble signs people up and
+# in itself, with descaps-common's shared code, in Potluck's database (accounts, sessions); it never changes that
+# database's schema (descaps-common's migrations, applied by Potluck, do). It also needs the secret ACCOUNTS_SECRET,
+# the same in every app: npx wrangler pages secret put ACCOUNTS_SECRET. Locally, put ACCOUNTS_SECRET=anything and
+# DEV=1 (codes shown on the page, no email sent) in .dev.vars. Without them, the game is played without an account.
+[[d1_databases]]
+binding = "PL"
+database_name = "potluck"
+database_id = "replace-with-the-potluck-database-id"
+
+[vars]
+# The session cookie is set for this whole domain when Ensemble is on it (ensemble.descaps.ca): one sign-in for every
+# app. Elsewhere (pages.dev, localhost) the cookie is for the host only.
+COOKIE_DOMAIN = "descaps.ca"
+# Ensemble's address on the shared domain: elsewhere (pages.dev), people are sent there, to share the session.
+ENSEMBLE_URL = "https://ensemble.descaps.ca"

@@ -1,0 +1,42 @@
+// The words: the answers of each language and length are in the page (data/answers.json, made by scripts/listes.py);
+// the words accepted as guesses (public/dict/<lang>-<n>.txt, much bigger) are loaded when first needed, and kept by
+// the browser (Cache API), so the game also checks guesses offline once a list has been used.
+import ANSWERS from '../../data/answers.json' with { type: 'json' };
+import { cut, type Len, type WordLang } from '../../shared/game.ts';
+
+const answers: Partial<Record<string, string[]>> = {};
+/** The words that can be drawn, for a language and a length. */
+export function answerList(lang: WordLang, len: Len): string[] {
+  const k = `${lang}-${len}`;
+  return answers[k] ??= cut((ANSWERS as Record<string, Record<string, string>>)[lang]![String(len)]!, len);
+}
+
+const CACHE = 'ensemble-dict';
+const lists: Record<string, Set<string>> = {};
+const pending: Record<string, Promise<Set<string> | null> | undefined> = {};
+/** A valid list: n-letter words glued together, in capitals. */
+const valid = (x: string, n: number): boolean => !!x && x.length % n === 0 && /^[A-Z]+$/.test(x);
+
+async function fetchList(url: string): Promise<string | null> {
+  const cache = 'caches' in self ? await caches.open(CACHE).catch(() => null) : null;
+  try {
+    const r = await fetch(url);
+    if (r.ok) { const text = (await r.text()).trim(); if (cache) void cache.put(url, new Response(text)); return text; }
+  } catch {}
+  const hit = await cache?.match(url);
+  return hit ? (await hit.text()).trim() : null;
+}
+
+/** The words accepted as guesses (the answers included), or null when the list cannot be loaded (it is asked again
+ *  at the next guess). */
+export function guessList(lang: WordLang, len: Len): Promise<Set<string> | null> {
+  const k = `${lang}-${len}`;
+  if (lists[k]) return Promise.resolve(lists[k]);
+  return pending[k] ??= fetchList(`/dict/${k}.txt`).then(x => {
+    pending[k] = undefined;
+    if (!x || !valid(x, len)) return null;
+    const w = new Set(cut(x, len));
+    for (const a of answerList(lang, len)) w.add(a);
+    return lists[k] = w;
+  });
+}
