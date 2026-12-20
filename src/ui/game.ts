@@ -38,6 +38,9 @@ function currentGame(): Game {
 }
 
 let G: Game;
+/** Keeps the game in the progress, then saves. A sync replaces the progress with the merge of both copies (new
+ *  objects): without this, the game played here would no longer be the one saved, and its guesses would be lost. */
+function keep(): void { progress().games[gameKey(setup())] = G; save(); }
 let cur = '', reveal = -1, busy = false;
 const rows = (): number => { const s = setup(); return maxRows(s.size, s.len, s.variant); };
 const over = (): boolean => isOver(G, rows());
@@ -133,7 +136,7 @@ async function submit(): Promise<void> {
   const before = solvedAt(G);
   G.guesses.push(cur); touch(G); reveal = G.guesses.length - 1; cur = '';
   const after = solvedAt(G);
-  render(); save();
+  render(); keep();
   busy = true;
   setTimeout(() => {
     busy = false;
@@ -162,7 +165,7 @@ function key(k: string): void {
 function count(): void {
   const s = setup(), k = gameKey(s), stats = progress().stats;
   const st = stats[k] ?? emptyStats();
-  if (record(G, st, s.mode)) { touch(st); touch(G); stats[k] = st; save(); }
+  if (record(G, st, s.mode)) { touch(st); touch(G); stats[k] = st; keep(); }
 }
 function end(): void { count(); setTimeout(() => openStats(), reduced() ? 0 : 300); }
 
@@ -289,12 +292,12 @@ function newGame(): void {
   const g: Game = { answers: draw(answerList(s.lang, s.len), s.size, Math.random), guesses: [], done: false };
   touch(g);
   progress().games[gameKey(s)] = g;
-  G = g; cur = ''; save(); render();
+  G = g; cur = ''; keep(); render();
 }
 function change(ch: Partial<{ lang: WordLang; size: Size; len: Len; mode: Mode; variant: Variant }>): void {
   const p = prefs();
   Object.assign(p, ch); touch(p);
-  G = currentGame(); cur = ''; save(); render();
+  G = currentGame(); cur = ''; keep(); render();
   if (ch.lang) renderFooter(ch.lang);
 }
 /** The progress changed (another device, signing in or out): the game is drawn again. */
@@ -302,7 +305,7 @@ export function reload(): void { G = currentGame(); cur = ''; render(); }
 
 /** Sets the game's handlers, once. */
 export function startGame(): void {
-  G = currentGame(); save();
+  G = currentGame(); keep();
   $('#bSetup').addEventListener('click', openSetup);
   $('#bHelp').addEventListener('click', openHelp);
   $('#bStats').addEventListener('click', () => openStats());
