@@ -24,7 +24,7 @@ Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme
 
 ### La progression : le navigateur, puis le compte
 
-`shared/progress.ts` décrit ce qui est gardé : la partie en cours de chaque sorte de partie (clé `fr-4-5-daily-classic` : langue, formation, longueur, mode, variante), ses statistiques, et les préférences. La page la garde dans `localStorage` (`ensemble:progress`). Connectée, elle l'envoie au compte (`POST /api/progress`) au démarrage, un instant après chaque changement, quand la page est cachée et au retour du réseau, et garde la fusion qu'elle reçoit. La fusion se fait entrée par entrée, si bien que deux appareils s'accordent sans rien perdre :
+`shared/progress.ts` décrit ce qui est gardé : la partie en cours de chaque sorte de partie (clé `fr-4-5-daily-classic` : langue, formation, longueur, mode, variante), ses statistiques, et les préférences. La page la garde dans `localStorage` (`ensemble:progress`). Connectée, elle l'envoie au compte (`POST /api/progress`, table `ensemble_progress` de la base des jeux `games`) au démarrage, un instant après chaque changement, quand la page est cachée et au retour du réseau, et garde la fusion qu'elle reçoit. La fusion se fait entrée par entrée, si bien que deux appareils s'accordent sans rien perdre :
 
 - une partie : le défi le plus récent ; pour le même défi (ou les mêmes mots d'entraînement), celle qui a le plus d'essais, puis celle qui est finie, puis la plus récente ;
 - des statistiques : celles qui comptent le plus de parties, puis les plus récentes ;
@@ -59,7 +59,7 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), les types de l'API (`api`) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
-| `migrations/*.sql` | La table D1 d'Ensemble (`progress`), suivie dans `ensemble_migrations` |
+| `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
 | `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les listes de mots (`listes.py`), un compte local (`dev-account.mjs`) |
 
 ## Les listes de mots
@@ -103,7 +103,7 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 ## Publier
 
 1. `cp wrangler.example.toml wrangler.toml`, mettez l'identifiant de la base commune (celle de Potluck) dans le bloc `PL`.
-2. `npx wrangler d1 create ensemble`, et copiez son `database_id` dans le bloc `DB`.
+2. La base des jeux, `games`, commune à tous les jeux de descaps.ca : créez-la une seule fois (`npx wrangler d1 create games`) et copiez son `database_id` dans le bloc `DB`. Chaque jeu y a ses propres tables, préfixées par son nom.
 3. `npm run db:remote`.
 4. `npx wrangler pages secret put ACCOUNTS_SECRET` (le même que dans les autres apps).
 5. `npm run deploy`.

@@ -4,10 +4,10 @@ pages_build_output_dir = "public"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "ensemble"
-database_id = "replace-with-your-database-id"  # npx wrangler d1 create ensemble
-# Ensemble's tables change through the files in migrations/; their tracking table has its own name,
-# so the database can be shared with another app.
+database_name = "games"
+database_id = "replace-with-your-database-id"  # npx wrangler d1 create games (once, for every game)
+# The database of every game of descaps.ca. Ensemble's tables are prefixed (ensemble_progress) and change through the
+# files in migrations/, tracked in their own table: no game ever touches another's tables.
 migrations_dir = "migrations"
 migrations_table = "ensemble_migrations"
 

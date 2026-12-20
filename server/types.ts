@@ -1,6 +1,7 @@
 // The environment and the request bodies.
 
 export interface Env {
+  /** The games' shared database (games): Ensemble's tables are prefixed with ensemble_. */
   DB: D1Database;
   /** The shared database of descaps.ca (Potluck's): the accounts, their sessions and addresses. */
   PL?: D1Database;

@@ -24,7 +24,7 @@ The answers are in the page (`data/answers.json`); the words accepted as guesses
 
 ### Progress: the browser, then the account
 
-`shared/progress.ts` describes what is kept: the game in progress of each kind of game (key `fr-4-5-daily-classic`: language, formation, length, mode, variant), its statistics, and the preferences. The page keeps it in `localStorage` (`ensemble:progress`). Signed in, it sends it to the account (`POST /api/progress`) on start, a moment after each change, when the page is hidden and when the network comes back, and keeps the merge it gets back. Merging is entry by entry, so two devices agree without losing anything:
+`shared/progress.ts` describes what is kept: the game in progress of each kind of game (key `fr-4-5-daily-classic`: language, formation, length, mode, variant), its statistics, and the preferences. The page keeps it in `localStorage` (`ensemble:progress`). Signed in, it sends it to the account (`POST /api/progress`, table `ensemble_progress` in the games' database `games`) on start, a moment after each change, when the page is hidden and when the network comes back, and keeps the merge it gets back. Merging is entry by entry, so two devices agree without losing anything:
 
 - a game: the latest challenge; for the same challenge (or the same practice words), the one with more guesses, then the finished one, then the newer;
 - statistics: the ones counting more games, then the newer;
@@ -59,7 +59,7 @@ Without the shared database or the secret, the game still works, without sign-in
 | `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the API's types (`api`) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | The answers; Quatuor's French 5-letter words (from Lexique 3.83) |
-| `migrations/*.sql` | Ensemble's D1 table (`progress`), tracked in `ensemble_migrations` |
+| `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
 | `scripts/` | The build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), the word lists (`listes.py`), a local account (`dev-account.mjs`) |
 
 ## The word lists
@@ -103,7 +103,7 @@ The tests also run on GitHub for each PR.
 ## Deploy
 
 1. `cp wrangler.example.toml wrangler.toml`, put the shared database's id (Potluck's) in the `PL` block.
-2. `npx wrangler d1 create ensemble`, and copy its `database_id` into the `DB` block.
+2. The games' database, `games`, shared by every game of descaps.ca: create it once (`npx wrangler d1 create games`) and copy its `database_id` into the `DB` block. Each game has its own tables there, prefixed with its name.
 3. `npm run db:remote`.
 4. `npx wrangler pages secret put ACCOUNTS_SECRET` (the same as in the other apps).
 5. `npm run deploy`.

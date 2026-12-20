@@ -18,10 +18,10 @@ const T = "'2026-12-20T00:00:00Z'";
 test('one table: the progress of each account, entry by entry', () => {
   const db = fresh();
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(r => r.name);
-  assert.deepEqual(tables, ['progress']);
-  db.exec(`INSERT INTO progress (account, kind, key, data, t, updated) VALUES ('a','game','fr-4-5-daily-classic','{}',1,${T})`);
-  assert.throws(() => db.exec(`INSERT INTO progress (account, kind, key, data, t, updated) VALUES ('a','game','fr-4-5-daily-classic','{}',2,${T})`), /UNIQUE|PRIMARY/);
-  assert.throws(() => db.exec(`INSERT INTO progress (account, kind, key, data, t, updated) VALUES ('a','score','x','{}',2,${T})`), /CHECK/);
-  db.exec(`INSERT INTO progress (account, kind, key, data, t, updated) VALUES ('b','game','fr-4-5-daily-classic','{}',1,${T})`);
+  assert.deepEqual(tables, ['ensemble_progress']);
+  db.exec(`INSERT INTO ensemble_progress (account, kind, key, data, t, updated) VALUES ('a','game','fr-4-5-daily-classic','{}',1,${T})`);
+  assert.throws(() => db.exec(`INSERT INTO ensemble_progress (account, kind, key, data, t, updated) VALUES ('a','game','fr-4-5-daily-classic','{}',2,${T})`), /UNIQUE|PRIMARY/);
+  assert.throws(() => db.exec(`INSERT INTO ensemble_progress (account, kind, key, data, t, updated) VALUES ('a','score','x','{}',2,${T})`), /CHECK/);
+  db.exec(`INSERT INTO ensemble_progress (account, kind, key, data, t, updated) VALUES ('b','game','fr-4-5-daily-classic','{}',1,${T})`);
 });
 

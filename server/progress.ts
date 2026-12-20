@@ -1,5 +1,5 @@
-// The progress kept on an account (table progress): each device sends its copy and gets back the merge of it with the
-// account's, entry by entry (shared/progress.ts says which copy of an entry wins). Only the entries that changed are
+// The progress kept on an account (table ensemble_progress, in the games' shared database): each device sends its
+// copy and gets back the merge of it with the account's, entry by entry (shared/progress.ts says which copy of an entry wins). Only the entries that changed are
 // written.
 import { merge, sanitize, type Progress } from '../shared/progress.ts';
 import type { ProgressView } from '../shared/api.ts';
@@ -11,7 +11,7 @@ interface Row { kind: 'game' | 'stats' | 'prefs'; key: string; data: string }
 
 /** The account's copy, as stored. */
 async function stored(env: Env, account: string): Promise<Progress> {
-  const { results } = await env.DB.prepare('SELECT kind, key, data FROM progress WHERE account = ?').bind(account).all<Row>();
+  const { results } = await env.DB.prepare('SELECT kind, key, data FROM ensemble_progress WHERE account = ?').bind(account).all<Row>();
   const raw: { games: Record<string, unknown>; stats: Record<string, unknown>; prefs: unknown } = { games: {}, stats: {}, prefs: null };
   for (const r of results) {
     let v: unknown; try { v = JSON.parse(r.data); } catch { continue; }
@@ -30,7 +30,7 @@ export async function progressView(env: Env, req: Request): Promise<Response> {
 export async function syncProgress(env: Env, req: Request, b: Body): Promise<Response> {
   const a = await needAccount(env, req);
   const mine = await stored(env, a), sent = sanitize(b), out = merge(mine, sent);
-  const t = now(), put = env.DB.prepare(`INSERT INTO progress (account, kind, key, data, t, updated) VALUES (?,?,?,?,?,?)
+  const t = now(), put = env.DB.prepare(`INSERT INTO ensemble_progress (account, kind, key, data, t, updated) VALUES (?,?,?,?,?,?)
     ON CONFLICT (account, kind, key) DO UPDATE SET data = excluded.data, t = excluded.t, updated = excluded.updated`);
   const writes: D1PreparedStatement[] = [];
   const changed = (x: unknown, y: unknown): boolean => JSON.stringify(x) !== JSON.stringify(y);
