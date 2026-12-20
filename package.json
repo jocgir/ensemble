@@ -1,0 +1,10 @@
+{
+  "name": "ensemble",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler pages deploy public --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
