@@ -106,19 +106,6 @@ export function merge(a: Progress, b: Progress): Progress {
   return out;
 }
 
-/** Quatuor's copy (localStorage `quatuor-v1`, or passed by its old address in #import=): French Quartets of 5 letters. */
-export function fromQuatuor(raw: unknown): Progress | null {
-  const o = obj(raw);
-  if (!o) return null;
-  const games: Record<string, unknown> = {}, stats: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(obj(o.games) || {})) games[`fr-4-5-${k}`] = v;
-  for (const [k, v] of Object.entries(obj(o.stats) || {})) stats[`fr-4-5-${k}`] = v;
-  const p = sanitize({ games, stats });
-  const op = obj(o.opts) || {};
-  p.prefs = { lang: 'fr', size: 4, len: 5, mode: isMode(o.mode) ? o.mode : 'daily', variant: isVariant(o.variant) ? o.variant : 'classic',
-    opts: { count: op.count === true, hard: op.hard === true, layout: op.layout === 'azerty' ? 'azerty' : 'qwerty' }, seen: !!o.seen, t: 0 };
-  return p;
-}
 /** Ensemble's first browser copy (`ensemble-v1`): the same entries, its keys without a length (lang-size-mode-variant)
  *  being 5-letter games, and the preferences at the top level. */
 export function fromV1(raw: unknown): Progress | null {

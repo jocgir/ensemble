@@ -1,8 +1,8 @@
 // The progress kept in the browser and on the account: what is accepted, how two devices' copies merge, and taking
-// over Quatuor's and the first Ensemble's data. Run: npm test
+// over the first Ensemble's data. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitize, merge, pickGame, pickStats, fromQuatuor, fromV1, emptyProgress, MAX_ENTRIES } from '../shared/progress.ts';
+import { sanitize, merge, pickGame, pickStats, fromV1, emptyProgress, MAX_ENTRIES } from '../shared/progress.ts';
 import type { Game, Stats } from '../shared/game.ts';
 
 const K = 'fr-4-5-daily-classic';
@@ -60,15 +60,6 @@ test('merge: entry by entry, and the newer preferences', () => {
   assert.deepEqual(merge(m, a), m, 'merging again changes nothing');
 });
 
-test("Quatuor's data: French Quartets of 5 letters", () => {
-  const p = fromQuatuor({ mode: 'practice', variant: 'seq', opts: { count: true, layout: 'azerty' }, seen: 1,
-    games: { 'daily-classic': { day: 300, answers: ['SORTE', 'LAPIN', 'MIEUX', 'TABLE'], guesses: ['SALUT'], done: false } },
-    stats: { 'daily-classic': { played: 40, won: 35, streak: 3, best: 12, dist: { 7: 20, 8: 15 }, last: 299 } } })!;
-  assert.deepEqual(Object.keys(p.games), [K]);
-  assert.equal(p.stats[K]!.played, 40);
-  assert.deepEqual([p.prefs!.lang, p.prefs!.size, p.prefs!.len, p.prefs!.mode, p.prefs!.variant, p.prefs!.opts.layout, p.prefs!.seen], ['fr', 4, 5, 'practice', 'seq', 'azerty', true]);
-  assert.equal(fromQuatuor(null), null);
-});
 test("the first Ensemble's data: keys without a length are 5-letter games", () => {
   const p = fromV1({ lang: 'en', size: 8, mode: 'daily', variant: 'classic', opts: { hard: true }, seen: 1,
     games: { 'en-2-daily-classic': { day: 350, answers: ['STORE', 'HOUSE'], guesses: [], done: false } },

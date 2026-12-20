@@ -32,7 +32,7 @@ Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme
 
 Se connecter verse dans le compte ce qui a été joué sans compte. Un autre compte qui se connecte sur le même appareil repart de sa propre progression. Se déconnecter (ici ou dans une autre app de descaps.ca) efface la copie de l'appareil ; elle reste sur le compte.
 
-Au premier lancement, Ensemble reprend les parties et statistiques de Quatuor : celles de `quatuor-v1` (même adresse), ou celles reçues dans `#import=` depuis la page de redirection de Quatuor, et celles de la première version d'Ensemble (`ensemble-v1`).
+Au premier lancement, Ensemble reprend les parties et statistiques de sa première version (`ensemble-v1`).
 
 ### Les comptes
 
@@ -93,7 +93,7 @@ npm run typecheck
 ```
 
 - `test/game.test.ts` : les couleurs, le tirage du jour identique à celui d'avant (chaque langue, formation, longueur et variante), le Solo, le nombre d'essais, le mode difficile, le clavier et les statistiques.
-- `test/progress.test.ts` : ce qui est accepté, la fusion de deux appareils, la reprise des données de Quatuor et de la première version.
+- `test/progress.test.ts` : ce qui est accepté, la fusion de deux appareils, la reprise des données de la première version.
 - `test/i18n.test.ts` : les catalogues complets et valides dans chaque langue, traduits, et l'app s'appelle Ensemble partout.
 - `test/migrations.test.ts` : la migration s'applique sur une base SQLite vide, avec ses contraintes.
 - `test/api.test.mjs` démarre l'app sur des bases locales jetables (la migration d'Ensemble et le vrai schéma de la base commune, des comptes inventés) : la page sans compte, la session, l'inscription par code, les écritures en JSON seulement, deux appareils qui fusionnent leur progression, les entrées invalides écartées, et la confidentialité entre comptes.

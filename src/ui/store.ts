@@ -5,30 +5,21 @@
 // - Signed out, the progress stays in this browser only. Signing in merges it into the account.
 // - Another account signing in on this device starts from that account's progress, not from the previous one's.
 // - Signing out (here or in another app of descaps.ca) clears this device's copy of the account's progress.
-// The first time, Ensemble takes over Quatuor's games and statistics: from this address's `quatuor-v1`, or passed by
-// Quatuor's old address in #import= (its redirection page), and Ensemble's own first copy (`ensemble-v1`).
-import { emptyProgress, fromQuatuor, fromV1, merge, sanitize, type Progress } from '../../shared/progress.ts';
+// The first time, Ensemble takes over its first version's copy (`ensemble-v1`).
+import { emptyProgress, fromV1, merge, sanitize, type Progress } from '../../shared/progress.ts';
 import type { ProgressView, SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
 
 const KEY = 'ensemble:progress', OWNER = 'ensemble:owner';
 const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
 
-/** The progress kept by this browser; the first time, what Quatuor or Ensemble's first version left. */
+/** The progress kept by this browser; the first time, what Ensemble's first version left. */
 function load(): Progress {
   const kept = read(KEY);
   if (kept) return sanitize(kept);
-  let p = fromV1(read('ensemble-v1'));
-  if (!p) {
-    let old: unknown = null;
-    try { const m = location.hash.match(/import=([^&]+)/); if (m) old = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]!))))); } catch {}
-    p = fromQuatuor(old) ?? fromQuatuor(read('quatuor-v1'));
-  }
-  return p ?? emptyProgress();
+  return fromV1(read('ensemble-v1')) ?? emptyProgress();
 }
 let P: Progress = load();
-// The data passed by Quatuor's old address has been read: the address is cleaned.
-if (location.hash.includes('import=')) history.replaceState(null, '', location.pathname + location.search);
 const write = (): void => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
 write();
 

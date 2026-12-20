@@ -32,7 +32,7 @@ The answers are in the page (`data/answers.json`); the words accepted as guesses
 
 Signing in pours what was played without an account into the account. Another account signing in on the same device starts from its own progress. Signing out (here or in another app of descaps.ca) clears the device's copy; it stays on the account.
 
-On first start, Ensemble takes over Quatuor's games and statistics: from `quatuor-v1` (same address), or received in `#import=` from Quatuor's redirection page, and from Ensemble's first version (`ensemble-v1`).
+On first start, Ensemble takes over its first version's games and statistics (`ensemble-v1`).
 
 ### Accounts
 
@@ -93,7 +93,7 @@ npm run typecheck
 ```
 
 - `test/game.test.ts`: colours, the daily draw unchanged from before (every language, formation, length and variant), Solo, the guesses allowed, hard mode, the keyboard and statistics.
-- `test/progress.test.ts`: what is accepted, merging two devices, taking over Quatuor's and the first version's data.
+- `test/progress.test.ts`: what is accepted, merging two devices, taking over the first version's data.
 - `test/i18n.test.ts`: the catalogs complete and valid in every language, translated, and the app is called Ensemble everywhere.
 - `test/migrations.test.ts`: the migration applies to an empty SQLite database, with its constraints.
 - `test/api.test.mjs` starts the app on throwaway local databases (Ensemble's migration and the shared database's real schema, made-up accounts): the page without an account, the session, sign-up by code, JSON-only writes, two devices merging their progress, invalid entries dropped, and privacy between accounts.
