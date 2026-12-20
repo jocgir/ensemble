@@ -1,0 +1,10 @@
+{
+  "request.tooBig": "अनुरोध बहुत बड़ा है।",
+  "request.badJson": "अनुरोध पढ़ा नहीं जा सकता (अमान्य JSON)।",
+  "request.jsonExpected": "अनुरोध JSON में भेजा जाना चाहिए।",
+  "request.badLang": "यह भाषा उपलब्ध नहीं है।",
+  "request.notFound": "यह पता मौजूद नहीं है।",
+  "request.serverError": "कोई त्रुटि हुई। थोड़ी देर बाद दोबारा कोशिश करें।",
+  "account.loginRequired": "जारी रखने के लिए साइन इन करें।",
+  "mail.appName": "Ensemble"
+}

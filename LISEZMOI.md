@@ -1,28 +1,115 @@
-# Ensemble
+# Ensemble : le jeu de mots, de 1 à 16 mots à la fois
 
-Jeu de mots : deviner 2, 4, 8 ou 16 mots de 4 à 8 lettres en même temps (Duo, Quatuor, Octuor, Orchestre), en français ou en anglais. Successeur de Quatuor.
+*[English version: README.md](README.md)*
 
-En ligne : https://ensemble.descaps.ca (projet Cloudflare Pages « ensemble », aussi https://ensemble-avd.pages.dev).
+Trouvez 1, 2, 4, 8 ou 16 mots de 4 à 8 lettres en même temps, en français ou en anglais : **Solo** (un Wordle ordinaire, 6 essais), **Duo**, **Quatuor**, **Octuor** et **Orchestre**. Chaque mot proposé s'inscrit dans toutes les grilles, et chaque grille le colore selon son propre mot. Un **défi du jour**, le même pour tout le monde, et l'**entraînement** à volonté ; en variante **Séquence**, une grille à la fois. Successeur de Quatuor.
 
-## Structure
+En ligne : https://ensemble.descaps.ca (projet Cloudflare Pages « ensemble »).
 
-- `src/template.html` : page et code du jeu (textes FR/EN dans l'objet `T`).
-- `src/base.css` (styles hérités de Quatuor) et `src/extra.css` (grandes formations, mobile).
-- `src/answers.json` : solutions par langue et longueur, intégrées à la page.
-- `public/dict/<langue>-<n>.txt` : mots acceptés comme essais, chargés à la demande.
-- `src/outils/listes.py` : produit ces deux jeux de listes à partir des dictionnaires du solveur Wordle
-  (`../solveur-wordle/public/dict`), en écartant noms propres, pluriels, féminins et verbes conjugués.
-  Les 5 lettres françaises restent celles de Quatuor (`src/quatuor-fr-5.txt`, tirées de Lexique 3.83).
-- `public/index.html` : la page construite, à ne pas modifier à la main.
+- **Sans compte**, on joue tout de suite : les parties et les statistiques restent dans le navigateur.
+- **Avec le compte de descaps.ca** (le même que [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon), [Popote](https://github.com/jocgir/popote) et [Pep](https://github.com/jocgir/pep)), elles suivent la personne sur tous ses appareils.
+- **L'interface est en douze langues** (le menu des langues de descaps-common) ; les **mots à trouver** sont en français ou en anglais, un réglage du jeu.
+- **Installable** sur un téléphone ou un ordinateur, et jouable **hors ligne** une fois ouverte.
+- L'entête reste petit : un seul bouton dit ce qu'on joue (« Quatuor · 5 · FR ») et ouvre le choix de la formation, de la longueur, du mode, de la variante et de la langue des mots.
 
-## Construire et publier
+Ensemble est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots ont leurs propres licences : les mots français viennent de [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) et de listes libres du français ; les mots anglais, de la liste ENABLE (domaine public).
+
+## Comment ça marche
+
+### Le jeu
+
+Le jeu tourne entièrement dans la page : les règles sont dans `shared/game.ts` (couleurs d'un essai, nombre d'essais, tirage du jour, mode difficile, statistiques), communes à la page, au serveur et aux tests. Le défi du jour est tiré d'une graine fixe par jour, langue, formation, longueur et variante : le Quatuor français à 5 lettres garde le tirage de Quatuor, et les tests vérifient que le tirage ne change jamais. Le jour change à minuit, à l'heure de la personne.
+
+En fin de partie, « Partager » ouvre la feuille de partage du système (Messages, Messenger, Mail…) sur iPhone, iPad, Android et dans Safari ; ailleurs, le bouton copie le résultat. Le texte (`shared/share.ts`) donne le nombre d'essais de chaque grille, l'adresse, puis, jusqu'à 4 grilles, chaque grille en couleurs, côte à côte, complétée en noir une fois le mot trouvé.
+
+Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme essais, bien plus nombreux, sont dans `public/dict/<langue>-<n>.txt`, chargés à la première partie de cette langue et de cette longueur, et gardés par le navigateur (Cache API) pour jouer hors ligne.
+
+### La progression : le navigateur, puis le compte
+
+`shared/progress.ts` décrit ce qui est gardé : la partie en cours de chaque sorte de partie (clé `fr-4-5-daily-classic` : langue, formation, longueur, mode, variante), ses statistiques, et les préférences. La page la garde dans `localStorage` (`ensemble:progress`). Connectée, elle l'envoie au compte (`POST /api/progress`, table `ensemble_progress` de la base des jeux `games`) au démarrage, un instant après chaque changement, quand la page est cachée et au retour du réseau, et garde la fusion qu'elle reçoit. La fusion se fait entrée par entrée, si bien que deux appareils s'accordent sans rien perdre :
+
+- une partie : le défi le plus récent ; pour le même défi (ou les mêmes mots d'entraînement), celle qui a le plus d'essais, puis celle qui est finie, puis la plus récente ;
+- des statistiques : celles qui comptent le plus de parties, puis les plus récentes ;
+- les préférences : les plus récentes.
+
+Se connecter verse dans le compte ce qui a été joué sans compte. Un autre compte qui se connecte sur le même appareil repart de sa propre progression. Se déconnecter (ici ou dans une autre app de descaps.ca) efface la copie de l'appareil ; elle reste sur le compte.
+
+Au premier lancement, Ensemble reprend les parties et statistiques de sa première version (`ensemble-v1`).
+
+### Les comptes
+
+Ensemble utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)) : la connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre d'Ensemble ; le serveur monte leurs gestionnaires sous `/api/auth` et `/api/account` (`server/auth.ts`). Le menu du compte (l'icône en haut à droite) liste les autres apps.
+
+Ce qu'il faut :
+
+- `wrangler.toml` relie la base commune (celle de Potluck, `PL`) : comptes, sessions, adresses, codes. Ensemble n'en change jamais le schéma.
+- Le **secret `ACCOUNTS_SECRET`**, le même dans toutes les apps de descaps.ca (`npx wrangler pages secret put ACCOUNTS_SECRET`).
+- **`COOKIE_DOMAIN = "descaps.ca"`** : le témoin de session vaut dans toutes les apps.
+- Sur une autre adresse (`*.pages.dev`), la page renvoie vers `ENSEMBLE_URL`.
+
+Sans base commune ni secret, le jeu marche quand même, sans connexion.
+
+## Organisation
+
+| Fichier | Rôle |
+|---|---|
+| `public/index.html`, `public/style.css`, `public/icons/` | Le cadre de la page, ses styles et les icônes de l'app installable (tirées de `scripts/pwa.mjs` par `pwa-icons.mjs` de descaps-common) |
+| `public/dict/` | Les mots acceptés comme essais, par langue et longueur |
+| `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`), les autres apps (`apps`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
+| `functions/api/[[path]].ts` | Le routeur de l'API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), avec une taille maximale |
+| `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
+| `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
+| `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
+| `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
+| `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
+| `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les listes de mots (`listes.py`), un compte local (`dev-account.mjs`) |
+
+## Les listes de mots
+
+`scripts/listes.py` produit `data/answers.json` et `public/dict/` à partir des dictionnaires du solveur Wordle (`../solveur-wordle/public/dict`), en écartant noms propres, pluriels, féminins et verbes conjugués. Ne le relancez que si les listes changent : changer les solutions change les défis du jour.
 
 ```bash
-python3 -I src/outils/listes.py   # seulement si les listes changent
-python3 -I src/build.py
-npm run deploy
+python3 -I scripts/listes.py
 ```
 
-## Reprise des données de Quatuor
+## L'essayer en local
 
-Au premier lancement, Ensemble reprend les parties et statistiques de `quatuor-v1` (même adresse) ou reçues dans `#import=` depuis la page de redirection de Quatuor (`../quatuor/redirection/`).
+Pas besoin de compte Cloudflare.
+
+```bash
+npm install
+cp wrangler.example.toml wrangler.toml
+printf 'ACCOUNTS_SECRET=local-secret\nDEV=1\n' > .dev.vars
+npm run db:local
+npm run dev:account
+npm run dev
+```
+
+Ouvrez ensuite http://localhost:8792. Pour vous connecter, utilisez n'importe quelle adresse : avec `DEV=1`, le code s'affiche sur la page. `npm run dev:account` crée un compte prêt à l'emploi (`play@example.test`) et dit quel témoin régler.
+
+## Tests
+
+```bash
+npm test
+npm run typecheck
+```
+
+- `test/game.test.ts` : les couleurs, le tirage du jour identique à celui d'avant (chaque langue, formation, longueur et variante), le Solo, le nombre d'essais, le mode difficile, le clavier et les statistiques.
+- `test/progress.test.ts` : ce qui est accepté, la fusion de deux appareils, la reprise des données de la première version.
+- `test/i18n.test.ts` : les catalogues complets et valides dans chaque langue, traduits, et l'app s'appelle Ensemble partout.
+- `test/migrations.test.ts` : la migration s'applique sur une base SQLite vide, avec ses contraintes.
+- `test/api.test.mjs` démarre l'app sur des bases locales jetables (la migration d'Ensemble et le vrai schéma de la base commune, des comptes inventés) : la page sans compte, la session, l'inscription par code, les écritures en JSON seulement, deux appareils qui fusionnent leur progression, les entrées invalides écartées, et la confidentialité entre comptes.
+
+Les tests roulent aussi sur GitHub pour chaque PR.
+
+## Publier
+
+1. `cp wrangler.example.toml wrangler.toml`, mettez l'identifiant de la base commune (celle de Potluck) dans le bloc `PL`.
+2. La base des jeux, `games`, commune à tous les jeux de descaps.ca : créez-la une seule fois (`npx wrangler d1 create games`) et copiez son `database_id` dans le bloc `DB`. Chaque jeu y a ses propres tables, préfixées par son nom.
+3. `npm run db:remote`.
+4. `npx wrangler pages secret put ACCOUNTS_SECRET` (le même que dans les autres apps).
+5. `npm run deploy`.
+
+## Contribuer
+
+Faites une copie (fork), une branche, puis une PR ; `npm test` et `npm run typecheck` doivent passer. N'ajoutez jamais de vraies données (noms, courriels) au dépôt : `test/` n'utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue, le français d'abord.

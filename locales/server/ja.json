@@ -1,0 +1,10 @@
+{
+  "request.tooBig": "リクエストが大きすぎます。",
+  "request.badJson": "リクエストを読み取れません（JSON が不正です）。",
+  "request.jsonExpected": "リクエストは JSON で送信してください。",
+  "request.badLang": "この言語には対応していません。",
+  "request.notFound": "このアドレスは存在しません。",
+  "request.serverError": "エラーが発生しました。しばらくしてからもう一度お試しください。",
+  "account.loginRequired": "続けるにはログインしてください。",
+  "mail.appName": "Ensemble"
+}

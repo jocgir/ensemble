@@ -1,0 +1,115 @@
+# Ensemble: the word game, 1 to 16 words at once
+
+*[Version française : LISEZMOI.md](LISEZMOI.md)*
+
+Find 1, 2, 4, 8 or 16 words of 4 to 8 letters at once, in French or in English: **Solo** (a plain Wordle, 6 guesses), **Duet**, **Quartet**, **Octet** and **Orchestra**. Every word you enter goes into all the boards, and each board colours it against its own word. A **daily challenge**, the same for everyone, and **practice** as often as you like; in the **Sequence** variant, one board at a time. The successor of Quatuor.
+
+Online: https://ensemble.descaps.ca (Cloudflare Pages project « ensemble »).
+
+- **No account needed**: games and statistics stay in the browser.
+- **With a descaps.ca account** (the same as [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon), [Popote](https://github.com/jocgir/popote) and [Pep](https://github.com/jocgir/pep)), they follow the player on every device.
+- **The interface is in twelve languages** (descaps-common's language menu); the **words to find** are French or English, a game setting.
+- **Installable** on a phone or a computer, and playable **offline** once opened.
+- The top bar stays small: one button says what is being played (« Quartet · 5 · EN ») and opens the choice of formation, length, mode, variant and language of the words.
+
+Ensemble is free software ([AGPL-3.0](LICENSE)). The word lists have their own licences: French words come from [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) and free French word lists; English words from the ENABLE list (public domain).
+
+## How it works
+
+### The game
+
+The game runs entirely in the page: the rules are in `shared/game.ts` (a guess's colours, the guesses allowed, the daily draw, hard mode, statistics), shared by the page, the server and the tests. The daily challenge is drawn from a fixed seed per day, language, formation, length and variant: the French 5-letter Quartet keeps Quatuor's draw, and the tests check that the draw never changes. The day changes at midnight, in the player's time zone.
+
+When a game ends, « Share » opens the system's share sheet (Messages, Messenger, Mail…) on iPhone, iPad, Android and in Safari; elsewhere, the button copies the result. The text (`shared/share.ts`) gives each board's guess count, the address, then, up to 4 boards, each board in colour, side by side, filled in black once its word is found.
+
+The answers are in the page (`data/answers.json`); the words accepted as guesses, many more, are in `public/dict/<lang>-<n>.txt`, loaded the first time that language and length are played, and kept by the browser (Cache API) for offline play.
+
+### Progress: the browser, then the account
+
+`shared/progress.ts` describes what is kept: the game in progress of each kind of game (key `fr-4-5-daily-classic`: language, formation, length, mode, variant), its statistics, and the preferences. The page keeps it in `localStorage` (`ensemble:progress`). Signed in, it sends it to the account (`POST /api/progress`, table `ensemble_progress` in the games' database `games`) on start, a moment after each change, when the page is hidden and when the network comes back, and keeps the merge it gets back. Merging is entry by entry, so two devices agree without losing anything:
+
+- a game: the latest challenge; for the same challenge (or the same practice words), the one with more guesses, then the finished one, then the newer;
+- statistics: the ones counting more games, then the newer;
+- preferences: the newer.
+
+Signing in pours what was played without an account into the account. Another account signing in on the same device starts from its own progress. Signing out (here or in another app of descaps.ca) clears the device's copy; it stays on the account.
+
+On first start, Ensemble takes over its first version's games and statistics (`ensemble-v1`).
+
+### Accounts
+
+Ensemble uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)): sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Ensemble's frame; the server mounts their handlers under `/api/auth` and `/api/account` (`server/auth.ts`). The account menu (the icon at the top right) lists the other apps.
+
+What it needs:
+
+- `wrangler.toml` binds the shared database (Potluck's, `PL`): accounts, sessions, addresses, codes. Ensemble never changes its schema.
+- The **`ACCOUNTS_SECRET` secret**, the same in every app of descaps.ca (`npx wrangler pages secret put ACCOUNTS_SECRET`).
+- **`COOKIE_DOMAIN = "descaps.ca"`**: the session cookie is valid in every app.
+- On another address (`*.pages.dev`), the page sends people to `ENSEMBLE_URL`.
+
+Without the shared database or the secret, the game still works, without sign-in.
+
+## Layout
+
+| File | Role |
+|---|---|
+| `public/index.html`, `public/style.css`, `public/icons/` | The page's frame, its styles and the installable app's icons (drawn from `scripts/pwa.mjs` by descaps-common's `pwa-icons.mjs`) |
+| `public/dict/` | The words accepted as guesses, by language and length |
+| `src/ui/*.ts` | The interface: the game and its dialogs (`game`), the words (`words`), the progress and its sync (`store`), the session and the account menu (`session`), sign-in and the account (`signin`, `account`), the frame (`layout`), languages (`lang`), the other apps (`apps`); `main.ts` starts it all. `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
+| `functions/api/[[path]].ts` | The API's router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), with a maximum size |
+| `server/*.ts` | The API: the session (`account`), the sign-in and account mounts (`auth`), the progress (`progress`) |
+| `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
+| `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
+| `data/answers.json`, `data/quatuor-fr-5.txt` | The answers; Quatuor's French 5-letter words (from Lexique 3.83) |
+| `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
+| `scripts/` | The build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), the word lists (`listes.py`), a local account (`dev-account.mjs`) |
+
+## The word lists
+
+`scripts/listes.py` makes `data/answers.json` and `public/dict/` from the Wordle solver's dictionaries (`../solveur-wordle/public/dict`), leaving out proper nouns, plurals, feminine forms and conjugated verbs. Only run it when the lists change: changing the answers changes the daily challenges.
+
+```bash
+python3 -I scripts/listes.py
+```
+
+## Try it locally
+
+No Cloudflare account needed.
+
+```bash
+npm install
+cp wrangler.example.toml wrangler.toml
+printf 'ACCOUNTS_SECRET=local-secret\nDEV=1\n' > .dev.vars
+npm run db:local
+npm run dev:account
+npm run dev
+```
+
+Then open http://localhost:8792. To sign in, use any address: with `DEV=1`, the code shows on the page. `npm run dev:account` makes a ready-made account (`play@example.test`) and says which cookie to set.
+
+## Tests
+
+```bash
+npm test
+npm run typecheck
+```
+
+- `test/game.test.ts`: colours, the daily draw unchanged from before (every language, formation, length and variant), Solo, the guesses allowed, hard mode, the keyboard and statistics.
+- `test/progress.test.ts`: what is accepted, merging two devices, taking over the first version's data.
+- `test/i18n.test.ts`: the catalogs complete and valid in every language, translated, and the app is called Ensemble everywhere.
+- `test/migrations.test.ts`: the migration applies to an empty SQLite database, with its constraints.
+- `test/api.test.mjs` starts the app on throwaway local databases (Ensemble's migration and the shared database's real schema, made-up accounts): the page without an account, the session, sign-up by code, JSON-only writes, two devices merging their progress, invalid entries dropped, and privacy between accounts.
+
+The tests also run on GitHub for each PR.
+
+## Deploy
+
+1. `cp wrangler.example.toml wrangler.toml`, put the shared database's id (Potluck's) in the `PL` block.
+2. The games' database, `games`, shared by every game of descaps.ca: create it once (`npx wrangler d1 create games`) and copy its `database_id` into the `DB` block. Each game has its own tables there, prefixed with its name.
+3. `npm run db:remote`.
+4. `npx wrangler pages secret put ACCOUNTS_SECRET` (the same as in the other apps).
+5. `npm run deploy`.
+
+## Contributing
+
+Fork, branch, then open a PR; `npm test` and `npm run typecheck` must pass. Never add real data (names, emails) to the repository: `test/` only uses made-up data. A new text gets a key in every catalog, French first.

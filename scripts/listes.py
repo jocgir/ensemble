@@ -1,12 +1,12 @@
 """Construit les listes de mots d'Ensemble à partir des dictionnaires du solveur Wordle.
 
-- src/answers.json : solutions par langue et longueur (mots courants, sans noms propres,
+- data/answers.json : solutions par langue et longueur (mots courants, sans noms propres,
   pluriels, féminins ni verbes conjugués). Les 5 lettres françaises restent celles de Quatuor.
 - public/dict/<langue>-<n>.txt : mots acceptés comme essais (chargés à la demande).
 Indicateurs des fichiers .f.txt : 1 féminin, 2 pluriel, 4 conjugué, 8 nom propre.
 """
 import json, pathlib, shutil
-ens = pathlib.Path(__file__).resolve().parents[2]
+ens = pathlib.Path(__file__).resolve().parents[1]
 dic = ens.parent / 'solveur-wordle/public/dict'
 LENS = range(4, 9)
 COUNT = {'fr': {4: 500}, 'en': {4: 700}}
@@ -23,7 +23,7 @@ def load(lang, n):
     return W, [ord(c) - 48 for c in f]
 
 allw = {l: {n: load(l, n) for n in range(3, 9) if (dic / f'{l}-{n}.txt').exists()} for l in ('fr', 'en')}
-quat = (ens / 'src/quatuor-fr-5.txt').read_text().strip()
+quat = (ens / 'data/quatuor-fr-5.txt').read_text().strip()
 
 def en_inflected(x, B):
     if x.endswith('IED') and x[:-3] + 'Y' in B: return True
@@ -49,5 +49,5 @@ for lang in ('fr', 'en'):
         print(lang, n, len(ans), ans[:12], ans[-8:])
     for n in LENS:
         shutil.copyfile(dic / f'{lang}-{n}.txt', ens / f'public/dict/{lang}-{n}.txt')
-(ens / 'src/answers.json').write_text(json.dumps(out), encoding='utf-8')
+(ens / 'data/answers.json').write_text(json.dumps(out), encoding='utf-8')
 print('answers.json', len(json.dumps(out)))

@@ -1,0 +1,10 @@
+{
+  "request.tooBig": "La richiesta è troppo grande.",
+  "request.badJson": "La richiesta è illeggibile (JSON non valido).",
+  "request.jsonExpected": "La richiesta deve essere inviata in JSON.",
+  "request.badLang": "Questa lingua non è disponibile.",
+  "request.notFound": "Questo indirizzo non esiste.",
+  "request.serverError": "Si è verificato un errore. Riprova tra un istante.",
+  "account.loginRequired": "Accedi per continuare.",
+  "mail.appName": "Ensemble"
+}
