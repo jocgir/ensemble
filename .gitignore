@@ -5,6 +5,8 @@ dist/
 .dev.vars
 public/app.js
 public/chunks/
+# Copied from descaps-words by scripts/build-ui.mjs
+public/dict/
 # Your deployment configuration: start from wrangler.example.toml
 wrangler.toml
 # Local tools (preview in the Claude app)

@@ -1,13 +1,15 @@
-"""Construit les listes de mots d'Ensemble à partir des dictionnaires du solveur Wordle.
+"""Makes Ensemble's answers, data/answers.json, from descaps-words (the word lists shared with Pigment).
 
-- data/answers.json : solutions par langue et longueur (mots courants, sans noms propres,
-  pluriels, féminins ni verbes conjugués). Les 5 lettres françaises restent celles de Quatuor.
-- public/dict/<langue>-<n>.txt : mots acceptés comme essais (chargés à la demande).
-Indicateurs des fichiers .f.txt : 1 féminin, 2 pluriel, 4 conjugué, 8 nom propre.
+The answers of each language and length are its common words with no flag (no proper noun, plural, feminine form or
+conjugated verb), minus a few rude words; the French 5-letter answers stay Quatuor's. The words accepted as guesses
+are descaps-words' own lists, copied into public/dict/ by scripts/build-ui.mjs.
+Flags of the .f.txt files: 1 feminine, 2 plural, 4 conjugated, 8 proper noun.
+Only run it when the answers must change: changing them changes the daily challenges.
+Usage: python3 -I scripts/answers.py (after npm install)
 """
-import json, pathlib, shutil
+import json, pathlib
 ens = pathlib.Path(__file__).resolve().parents[1]
-dic = ens.parent / 'solveur-wordle/public/dict'
+dic = ens / 'node_modules/descaps-words/dict'
 LENS = range(4, 9)
 COUNT = {'fr': {4: 500}, 'en': {4: 700}}
 DEFAULT = {'fr': 1200, 'en': 1500}
@@ -47,7 +49,5 @@ for lang in ('fr', 'en'):
         ans = [x for x, f in zip(W, F) if f == 0 and x not in BAD and not (lang == 'en' and en_inflected(x, B))][:k]
         out[lang][n] = ''.join(ans)
         print(lang, n, len(ans), ans[:12], ans[-8:])
-    for n in LENS:
-        shutil.copyfile(dic / f'{lang}-{n}.txt', ens / f'public/dict/{lang}-{n}.txt')
 (ens / 'data/answers.json').write_text(json.dumps(out), encoding='utf-8')
 print('answers.json', len(json.dumps(out)))

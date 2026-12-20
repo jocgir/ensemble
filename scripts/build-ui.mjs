@@ -1,10 +1,14 @@
 // Bundles the UI (src/ui/main.ts and what it imports) into public/app.js, an ES module. French, the UI's source
 // language and fallback, is in app.js; each other language's catalog (locales/ui/<lang>.json) becomes its own chunk in
 // public/chunks/, named by its content's hash, which the page loads only when it uses that language.
-// public/app.js and public/chunks/ are generated: they are git-ignored. npm run dev and npm run deploy build them first.
+// The words accepted as guesses are descaps-words' lists (the version package.json pins, shared with Pigment), copied
+// into public/dict/ for the languages and lengths Ensemble plays (those of data/answers.json).
+// public/app.js, public/chunks/ and public/dict/ are generated: they are git-ignored. npm run dev and npm run deploy build them first.
 // Usage: node scripts/build-ui.mjs [--watch]
 import * as esbuild from 'esbuild';
-import { rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 
 const options = {
   entryPoints: { app: new URL('../src/ui/main.ts', import.meta.url).pathname },
@@ -18,7 +22,18 @@ const options = {
   logLevel: 'warning'
 };
 
+/** Copies descaps-words' lists of the languages and lengths Ensemble plays into public/dict/. */
+export function copyGuessLists() {
+  const from = dirname(createRequire(import.meta.url).resolve('descaps-words/meta.json'));
+  const to = new URL('../public/dict/', import.meta.url).pathname;
+  const answers = JSON.parse(readFileSync(new URL('../data/answers.json', import.meta.url), 'utf8'));
+  rmSync(to, { recursive: true, force: true });
+  mkdirSync(to, { recursive: true });
+  for (const [lang, lengths] of Object.entries(answers)) for (const n of Object.keys(lengths)) copyFileSync(join(from, `${lang}-${n}.txt`), join(to, `${lang}-${n}.txt`));
+}
+
 export async function buildUi() {
+  copyGuessLists();
   rmSync(new URL('../public/chunks/', import.meta.url), { recursive: true, force: true });
   await esbuild.build(options);
 }
