@@ -1,4 +1,4 @@
-// The result to share (Messages, Messenger…): a title line, each board's guess count (emoji up to 10), the address, then, for
+// The result to share (Messages, Messenger…): a title line, each board's guess count (emoji up to 10, then circled), the address, then, for
 // up to four boards, every board in colour, side by side. A board solved early is filled with black squares below its
 // last guess, so the boards of a line stay aligned. Eight or sixteen boards would make a message far too long: they
 // get the counts only.
@@ -7,8 +7,12 @@ import { feedback, solvedAt, type Game } from './game.ts';
 const KEYCAPS = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
 /** A number as a keycap emoji, up to 10 (🔟). */
 export const keycap = (n: number): string => KEYCAPS[n]!;
-/** A figure space: as wide as a digit, so that plain numbers line up. */
-const FIGURE = '\u2007';
+/** A number in a circle, one character from 1 to 50 (①, ⑪, ㉑, ㊿): as wide as each other in a font, so the columns
+ *  line up even in a proportional font (Messages). */
+export const circled = (n: number): string =>
+  String.fromCodePoint(n <= 20 ? 0x245f + n : n <= 35 ? 0x3250 + n - 20 : 0x32b0 + n - 35);
+/** A missed board, among circled numbers. */
+const CIRCLED_X = 'ⓧ';
 const SQUARES = ['⬜', '🟨', '🟩'];
 const FILL = '⬛', MISSED = '🟥';
 /** The most boards drawn in colour. */
@@ -24,11 +28,11 @@ const boardLines = (g: Game, b: number, solved: number): string[] =>
  */
 export function shareText(g: Game, { title, score, cols, site }: { title: string; score: string; cols: number; site: string }): string {
   const s = solvedAt(g), n = g.answers.length, out = [`${title} · ${score}`];
-  // Each board's guess count: keycaps up to 10; past 10, two keycaps would read as two numbers (« 1 1 » for 11), so
-  // every count is then a plain number, padded to line up, and a missed board is an X.
-  const plain = s.some(x => x + 1 > 10);
-  const count = (x: number): string => (plain ? (x >= 0 ? String(x + 1) : 'X').padStart(2, FIGURE) : x >= 0 ? keycap(x + 1) : MISSED);
-  if (n > 1) for (let i = 0; i < n; i += cols) out.push(s.slice(i, i + cols).map(count).join(plain ? '  ' : ' '));
+  // Each board's guess count: keycaps up to 10; past 10, two keycaps would read as two numbers (« 1 1 » for 11), and
+  // plain numbers don't line up in a proportional font, so every count is then a circled number (⑪), a missed board ⓧ.
+  const big = s.some(x => x + 1 > 10);
+  const count = (x: number): string => (x < 0 ? (big ? CIRCLED_X : MISSED) : big ? circled(x + 1) : keycap(x + 1));
+  if (n > 1) for (let i = 0; i < n; i += cols) out.push(s.slice(i, i + cols).map(count).join(' '));
   out.push(site);
   if (n > MAX_GRIDS) return out.join('\n');
   const blocks: string[] = [];
