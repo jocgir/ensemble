@@ -11,6 +11,7 @@ import { h, tx, lang } from './lang.ts';
 import { progress, save } from './store.ts';
 import { answerList, guessList } from './words.ts';
 import { langMenu, renderFooter } from './layout.ts';
+import { shareText } from '../../shared/share.ts';
 
 /** The words' languages, each named in itself. */
 const WORD_LANG_NAMES: Record<WordLang, string> = { fr: 'Français', en: 'English' };
@@ -215,21 +216,27 @@ function helpHtml(): string {
 }
 export function openHelp(): void { open(helpHtml(), 'help'); }
 
-const KC = ['0️⃣', '1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
-const em = (n: number): string => (n <= 10 ? KC[n]! : [...String(n)].map(d => KC[+d]).join(''));
-/** The result to share: the formation, the challenge's number, and each board's guess count as emoji. */
-function shareText(): string {
-  const s = setup(), sa = solvedAt(G), C = cols();
-  const head = `Ensemble ${sizeName(s.size)} ${s.lang.toUpperCase()}${s.len !== 5 ? ' · ' + tx('chip.letters', { n: s.len }) : ''}`
+/** The address to play, in the shared text (the same wherever the page runs: a test server, pages.dev). */
+const SITE = 'ensemble.descaps.ca';
+/** The result to share: the formation and the challenge, each board's guess count, then the boards in colour. */
+function resultText(): string {
+  const s = setup();
+  const title = `Ensemble ${sizeName(s.size)} ${s.lang.toUpperCase()}${s.len !== 5 ? ' · ' + tx('chip.letters', { n: s.len }) : ''}`
     + (s.mode === 'daily' ? ` · ${tx('game.no', { day: G.day! })}` : ` · ${tx('mode.practice').toLowerCase()}`)
     + (s.variant === 'seq' ? ` · ${tx('variant.seq')}` : '');
-  if (s.size === 1) {
-    const grid = G.guesses.map(g => feedback(g, G.answers[0]!).map(x => ['⬜', '🟨', '🟩'][x]).join('')).join('\n');
-    return `${head} · ${isWon(G) ? G.guesses.length : 'X'}/${rows()}\n${grid}`;
+  return shareText(G, { title, score: `${isWon(G) ? G.guesses.length : 'X'}/${rows()}`, cols: cols(), site: SITE });
+}
+/** The system's share sheet (iPhone, iPad, Android, Safari on a Mac, Chrome and Edge on Windows): Messages,
+ *  Messenger, Mail… Elsewhere, the result is copied. */
+const canShare = (): boolean => typeof navigator.share === 'function';
+async function shareResult(): Promise<void> {
+  const text = resultText();
+  if (canShare()) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if ((e as Error).name === 'AbortError') return; }
   }
-  let g = '';
-  for (let i = 0; i < sa.length; i += C) g += '\n' + sa.slice(i, i + C).map(x => (x >= 0 ? em(x + 1) : '🟥')).join(' ');
-  return `${head} · ${isWon(G) ? G.guesses.length : 'X'}/${rows()}${g}`;
+  try { await navigator.clipboard.writeText(text); toast(tx('end.copied'), 1600); }
+  catch { $('#resBox').insertAdjacentHTML('beforeend', `<textarea readonly class="share">${esc(text)}</textarea>`); }
 }
 const wiki = (w: string): string => `https://${setup().lang}.wiktionary.org/w/index.php?search=${encodeURIComponent(w.toLowerCase())}`;
 
@@ -240,7 +247,7 @@ export function openStats(): void {
     const k = sa.filter(x => x >= 0).length;
     top += `<p>${won ? h('end.won', { total: M, n: G.guesses.length }) : h('end.lost', { total: M, k })}</p>`;
     top += `<div class="res${M > 4 ? ' big' : ''}${M === 1 ? ' one' : ''}">${G.answers.map((a, b) => `<a class="${sa[b]! < 0 ? 'lost' : ''}" href="${esc(wiki(a))}" target="_blank" rel="noopener">${a}<small>${sa[b]! >= 0 ? h('end.inN', { n: sa[b]! + 1 }) : h('end.missed')}</small></a>`).join('')}</div>`;
-    top += `<div class="acts"><button class="btn" type="button" data-share>${h('end.copy')}</button>${s.mode === 'practice' ? `<button class="btn alt" type="button" data-again>${h('end.again')}</button>` : `<button class="btn alt" type="button" data-train>${h('end.train')}</button>`}</div>`;
+    top += `<div class="acts"><button class="btn" type="button" data-share>${h(canShare() ? 'end.share' : 'end.copy')}</button>${s.mode === 'practice' ? `<button class="btn alt" type="button" data-again>${h('end.again')}</button>` : `<button class="btn alt" type="button" data-train>${h('end.train')}</button>`}</div>`;
     if (s.mode === 'daily') top += '<div class="next" id="next"></div>';
     top += `<p class="hint">${h('end.wikiNote')}</p>`;
   }
@@ -313,12 +320,7 @@ export function startGame(): void {
       if (name === 'size') { $('#dlgBody').innerHTML = setupHtml(); document.querySelector<HTMLElement>(`[data-set=size] [data-v="${v}"]`)?.focus(); }
       return;
     }
-    if (t.closest('[data-share]')) {
-      const x = shareText();
-      navigator.clipboard.writeText(x).then(() => toast(tx('end.copied'), 1600), () => {
-        $('#resBox').insertAdjacentHTML('beforeend', `<textarea readonly class="share">${esc(x)}</textarea>`);
-      });
-    }
+    if (t.closest('[data-share]')) void shareResult();
     if (t.closest('[data-again]')) { close(); newGame(); }
     if (t.closest('[data-train]')) { close(); change({ mode: 'practice' }); }
   });

@@ -20,6 +20,8 @@ Ensemble is free software ([AGPL-3.0](LICENSE)). The word lists have their own l
 
 The game runs entirely in the page: the rules are in `shared/game.ts` (a guess's colours, the guesses allowed, the daily draw, hard mode, statistics), shared by the page, the server and the tests. The daily challenge is drawn from a fixed seed per day, language, formation, length and variant: the French 5-letter Quartet keeps Quatuor's draw, and the tests check that the draw never changes. The day changes at midnight, in the player's time zone.
 
+When a game ends, « Share » opens the system's share sheet (Messages, Messenger, Mail…) on iPhone, iPad, Android and in Safari; elsewhere, the button copies the result. The text (`shared/share.ts`) gives each board's guess count, the address, then, up to 4 boards, each board in colour, side by side, filled in black once its word is found.
+
 The answers are in the page (`data/answers.json`); the words accepted as guesses, many more, are in `public/dict/<lang>-<n>.txt`, loaded the first time that language and length are played, and kept by the browser (Cache API) for offline play.
 
 ### Progress: the browser, then the account
@@ -56,7 +58,7 @@ Without the shared database or the secret, the game still works, without sign-in
 | `src/ui/*.ts` | The interface: the game and its dialogs (`game`), the words (`words`), the progress and its sync (`store`), the session and the account menu (`session`), sign-in and the account (`signin`, `account`), the frame (`layout`), languages (`lang`), the other apps (`apps`); `main.ts` starts it all. `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
 | `functions/api/[[path]].ts` | The API's router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), with a maximum size |
 | `server/*.ts` | The API: the session (`account`), the sign-in and account mounts (`auth`), the progress (`progress`) |
-| `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the API's types (`api`) |
+| `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | The answers; Quatuor's French 5-letter words (from Lexique 3.83) |
 | `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |

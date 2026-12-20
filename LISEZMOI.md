@@ -20,6 +20,8 @@ Ensemble est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots ont leu
 
 Le jeu tourne entièrement dans la page : les règles sont dans `shared/game.ts` (couleurs d'un essai, nombre d'essais, tirage du jour, mode difficile, statistiques), communes à la page, au serveur et aux tests. Le défi du jour est tiré d'une graine fixe par jour, langue, formation, longueur et variante : le Quatuor français à 5 lettres garde le tirage de Quatuor, et les tests vérifient que le tirage ne change jamais. Le jour change à minuit, à l'heure de la personne.
 
+En fin de partie, « Partager » ouvre la feuille de partage du système (Messages, Messenger, Mail…) sur iPhone, iPad, Android et dans Safari ; ailleurs, le bouton copie le résultat. Le texte (`shared/share.ts`) donne le nombre d'essais de chaque grille, l'adresse, puis, jusqu'à 4 grilles, chaque grille en couleurs, côte à côte, complétée en noir une fois le mot trouvé.
+
 Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme essais, bien plus nombreux, sont dans `public/dict/<langue>-<n>.txt`, chargés à la première partie de cette langue et de cette longueur, et gardés par le navigateur (Cache API) pour jouer hors ligne.
 
 ### La progression : le navigateur, puis le compte
@@ -56,7 +58,7 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`), les autres apps (`apps`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
 | `functions/api/[[path]].ts` | Le routeur de l'API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), avec une taille maximale |
 | `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
-| `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), les types de l'API (`api`) |
+| `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
 | `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
