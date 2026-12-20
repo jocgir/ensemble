@@ -1,7 +1,7 @@
 // The result to share: the counts, the address, and the boards in colour, aligned. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { shareText, keycaps } from '../shared/share.ts';
+import { shareText, keycap } from '../shared/share.ts';
 
 const opts = (title: string, score: string, cols: number) => ({ title, score, cols, site: 'ensemble.descaps.ca' });
 
@@ -27,6 +27,13 @@ test('eight or sixteen boards: the counts only', () => {
   const answers = ['SORTE', 'LAPIN', 'MIEUX', 'TABLE', 'ARBRE', 'MONDE', 'POMME', 'FLEUR'];
   const text = shareText({ answers, guesses: [...answers], done: true }, opts('Ensemble Octuor FR', '8/13', 4));
   assert.deepEqual(text.split('\n'), ['Ensemble Octuor FR · 8/13', '1️⃣ 2️⃣ 3️⃣ 4️⃣', '5️⃣ 6️⃣ 7️⃣ 8️⃣', 'ensemble.descaps.ca']);
-  assert.equal(keycaps(12), '1️⃣2️⃣');
-  assert.equal(keycaps(10), '🔟');
+  assert.equal(keycap(10), '🔟');
+});
+
+test('past 10 guesses, the counts are plain numbers that line up: no « 1 1 » for 11', () => {
+  const answers = ['SORTE', 'LAPIN', 'MIEUX', 'TABLE', 'ARBRE', 'MONDE', 'POMME', 'FLEUR'];
+  const guesses = ['SALUT', 'PORTE', 'MONDE', 'TARIE', 'CORAN', 'NEIGE', 'RIVAL', 'VOTRE', 'MEULE', 'GENER', 'SORTE', 'LAPIN'];
+  const lines = shareText({ answers, guesses, done: true }, opts('Ensemble Octuor FR', 'X/13', 4)).split('\n');
+  const F = '\u2007';
+  assert.deepEqual(lines.slice(1, 3), [`11  12  ${F}X  ${F}X`, `${F}X  ${F}3  ${F}X  ${F}X`]);
 });
