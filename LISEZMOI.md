@@ -12,7 +12,7 @@ En ligne : https://ensemble.descaps.ca (projet Cloudflare Pages « ensemble »).
 - **Installable** sur un téléphone ou un ordinateur, et jouable **hors ligne** une fois ouverte.
 - L'entête reste petit : un seul bouton dit ce qu'on joue (« Quatuor · 5 · FR ») et ouvre le choix de la formation, de la longueur, du mode, de la variante et de la langue des mots.
 
-Ensemble est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots ont leurs propres licences : les mots français viennent de [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) et de listes libres du français ; les mots anglais, de la liste ENABLE (domaine public).
+Ensemble est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), partagé avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, et ont leurs propres licences : les mots français viennent de [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) et de listes libres du français ; les mots anglais, de la liste ENABLE (domaine public).
 
 ## Comment ça marche
 
@@ -22,7 +22,7 @@ Le jeu tourne entièrement dans la page : les règles sont dans `shared/game.ts`
 
 En fin de partie, « Partager » ouvre la feuille de partage du système (Messages, Messenger, Mail…) sur iPhone, iPad, Android et dans Safari ; ailleurs, le bouton copie le résultat. Le texte (`shared/share.ts`) donne le nombre d'essais de chaque grille, l'adresse, puis, jusqu'à 4 grilles, chaque grille en couleurs, côte à côte, complétée en noir une fois le mot trouvé.
 
-Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme essais, bien plus nombreux, sont dans `public/dict/<langue>-<n>.txt`, chargés à la première partie de cette langue et de cette longueur, et gardés par le navigateur (Cache API) pour jouer hors ligne.
+Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme essais, bien plus nombreux, sont dans `public/dict/<langue>-<n>.txt` (copiés depuis descaps-words par le build), chargés à la première partie de cette langue et de cette longueur, et gardés par le navigateur (Cache API) pour jouer hors ligne.
 
 ### La progression : le navigateur, puis le compte
 
@@ -54,7 +54,7 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | Fichier | Rôle |
 |---|---|
 | `public/index.html`, `public/style.css`, `public/icons/` | Le cadre de la page, ses styles et les icônes de l'app installable (tirées de `scripts/pwa.mjs` par `pwa-icons.mjs` de descaps-common) |
-| `public/dict/` | Les mots acceptés comme essais, par langue et longueur |
+| `public/dict/` | Les mots acceptés comme essais, par langue et longueur (copiés depuis descaps-words par le build) |
 | `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`), les autres apps (`apps`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
 | `functions/api/[[path]].ts` | Le routeur de l'API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), avec une taille maximale |
 | `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
@@ -62,15 +62,20 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
 | `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
-| `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les listes de mots (`listes.py`), un compte local (`dev-account.mjs`) |
+| `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les solutions (`answers.py`), un compte local (`dev-account.mjs`) |
 
 ## Les listes de mots
 
-`scripts/listes.py` produit `data/answers.json` et `public/dict/` à partir des dictionnaires du solveur Wordle (`../solveur-wordle/public/dict`), en écartant noms propres, pluriels, féminins et verbes conjugués. Ne le relancez que si les listes changent : changer les solutions change les défis du jour.
+Les mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), les listes qu'Ensemble partage avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, si bien que toute partie d'Ensemble se résout avec Pigment. `package.json` épingle une version taguée.
+
+- **Essais** : `scripts/build-ui.mjs` copie dans `public/dict/` (ignoré par git) les listes de descaps-words des langues et longueurs que joue Ensemble.
+- **Solutions** : `data/answers.json` est figé : les défis du jour en sont tirés et ne doivent jamais changer. `scripts/answers.py` l'a produit à partir de descaps-words, en écartant noms propres, pluriels, féminins et verbes conjugués. Ne le relancez que pour changer les solutions, volontairement :
 
 ```bash
-python3 -I scripts/listes.py
+python3 -I scripts/answers.py
 ```
+
+Passer à une nouvelle version de descaps-words ne change que les essais ; `test/words.test.ts` vérifie que chaque solution reste l'un de ses mots.
 
 ## L'essayer en local
 

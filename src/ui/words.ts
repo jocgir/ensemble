@@ -1,5 +1,5 @@
-// The words: the answers of each language and length are in the page (data/answers.json, made by scripts/listes.py);
-// the words accepted as guesses (public/dict/<lang>-<n>.txt, much bigger) are loaded when first needed, and kept by
+// The words: the answers of each language and length are in the page (data/answers.json, frozen; made by scripts/answers.py);
+// the words accepted as guesses (public/dict/<lang>-<n>.txt, much bigger, copied from descaps-words by the build) are loaded when first needed, and kept by
 // the browser (Cache API), so the game also checks guesses offline once a list has been used.
 import ANSWERS from '../../data/answers.json' with { type: 'json' };
 import { cut, type Len, type WordLang } from '../../shared/game.ts';
