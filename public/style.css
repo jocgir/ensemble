@@ -170,7 +170,7 @@ header.top{flex-wrap:nowrap;gap:8px}
 .dlg .seg.wide button[aria-pressed=true]{background:var(--g);color:#fff}
 .dlg .seg.sizes button small{opacity:.7;font-weight:400;margin-left:4px}
 .dlg .hint{font-size:13px;margin:6px 0 14px}
-.dlg.setup h3{margin:14px 0 6px}
+.dlg-setup h3{margin:14px 0 6px}
 .opt .grow{flex:1}
 .legend li:nth-child(1) b{color:var(--g)}.legend li:nth-child(2) b{color:var(--y)}
 .share{width:100%;height:110px;margin-top:10px;font:15px Rubik,sans-serif}

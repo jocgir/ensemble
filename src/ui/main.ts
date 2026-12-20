@@ -52,7 +52,7 @@ bindLangPickers(async l => {
   describe();
   renderTop();
   renderFooter(wordLang());
-  const opts = document.querySelector('#ov.on .dlg.opts');
+  const opts = document.querySelector('#ov.on .dlg-opts');
   redraw();
   if (opts) document.querySelector<HTMLButtonElement>('#bOpts')?.click();
 });
