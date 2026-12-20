@@ -171,7 +171,7 @@ let lastFocus: Element | null = null, tick: ReturnType<typeof setInterval> | und
 function open(html: string, cls = ''): void {
   if (!$('#ov').classList.contains('on')) lastFocus = document.activeElement;
   clearInterval(tick);
-  $('#dlg').className = 'dlg ' + cls;
+  $('#dlg').className = 'dlg' + (cls ? ' dlg-' + cls : '');
   $('#dlgBody').innerHTML = html;
   $('#ov').classList.add('on');
   $<HTMLButtonElement>('#ov .x').setAttribute('aria-label', tx('common.close'));
