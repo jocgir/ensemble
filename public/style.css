@@ -120,7 +120,7 @@ body.big{--maxw:1100px}
 .res.big{grid-template-columns:repeat(4,minmax(0,1fr))}
 .res.big a{padding:7px 8px;font-size:13px;letter-spacing:.5px;flex-direction:column;align-items:flex-start}
 @media(max-width:520px){#size button{padding:0 8px}#size button small{display:none}.boards.big{--t:clamp(12px,calc((100vw - 24px - var(--cols)*13px)/(var(--cols)*5.3)),30px);gap:4px}.res.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){header{gap:6px}.logo{gap:7px}h1{font-size:25px}.ico{width:38px;height:38px;border-radius:10px}.ico svg{width:20px;height:20px}.lang{padding:0 9px;font-size:13px}
+@media(max-width:520px){header{gap:6px}.logo{gap:7px}.ico{width:38px;height:38px;border-radius:10px}.ico svg{width:20px;height:20px}.lang{padding:0 9px;font-size:13px}
 .bar{gap:5px;margin:8px 0 6px}.seg{border-radius:10px;padding:2px}.seg button,#size button{height:32px;padding:0 8px;font-size:13px;border-radius:8px}}
 /* ---- longueur des mots variable (--L) ---- */
 .row{grid-template-columns:repeat(var(--L,5),var(--t))}
@@ -137,7 +137,9 @@ body.big{--maxw:1100px}
 :root{--tint:var(--empty);--edge:var(--bg)}
 header.top{flex-wrap:nowrap;gap:8px}
 .logo{color:#fff;text-decoration:none;margin-right:0;flex:none}
-.logo h1{font-size:28px}
+.logo .name{font:900 28px/1.05 Rubik,sans-serif;letter-spacing:-.5px}
+.as-menu{--as-bg:var(--card);--as-ink:var(--ink);--as-muted:var(--soft);--as-line:var(--line);--as-active:var(--empty);border-radius:14px;box-shadow:0 12px 32px rgba(6,9,40,.35)}
+.as-item svg{color:light-dark(#2433b8,#c6cbff)}
 .chip{display:flex;align-items:center;gap:6px;min-width:0;height:40px;border:0;border-radius:99px;background:#fff;color:#1b2894;padding:0 12px 0 14px;font-size:15px;white-space:nowrap;overflow:hidden;margin-right:auto}
 .chip b{font-weight:800;overflow:hidden;text-overflow:ellipsis}
 .chip .dot{opacity:.45}
@@ -152,7 +154,7 @@ header.top{flex-wrap:nowrap;gap:8px}
 .status .new{height:32px;padding:0 12px;border-radius:9px;font-size:14px}
 @media(min-width:700px){.chip .n{display:none}.chip .w{display:inline}}
 @media(max-width:699px){#langTop{display:none}}
-@media(max-width:520px){header.top{gap:6px}.logo h1{display:none}.chip{height:38px;padding:0 10px 0 12px;font-size:14px}.ico{width:36px;height:36px}.tools{gap:4px}.status{margin:6px 2px 4px;font-size:13px}}
+@media(max-width:520px){header.top{gap:6px}.logo .name{display:none}.chip{height:38px;padding:0 10px 0 12px;font-size:14px}.ico{width:36px;height:36px}.tools{gap:4px}.status{margin:6px 2px 4px;font-size:13px}}
 @media(max-width:420px){.chip{gap:4px;padding:0 8px 0 11px}.chip .d2,.chip .wl{display:none}.chip b{flex:none}}
 
 /* ---- Solo: one board, larger tiles, with the empty rows ---- */
@@ -188,20 +190,6 @@ details.menu .face{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .pop .who{margin:2px 8px 8px;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .pop .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
 .pop .mi:hover{background:var(--empty)}
-.apps-h{margin:10px 8px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
-.apps ul{list-style:none;margin:0;padding:0}
-.apps a{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;text-decoration:none;color:var(--ink)}
-.apps a:hover{background:var(--empty)}
-.apps a svg{flex:none;color:var(--bg);margin-top:2px}
-.apps a span{display:flex;flex-direction:column}
-.apps small{color:var(--soft);font-size:13px;line-height:1.35}
-.pop .apps{border-top:1px solid var(--line);margin-top:6px}
-.apps.foot{margin-top:10px}
-.apps.foot .apps-h{margin:0 0 4px;text-transform:none;letter-spacing:0;font-weight:400;color:#bfc4f5;font-size:13px}
-.apps.foot ul{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px}
-.apps.foot a{padding:2px 4px;color:#fff;align-items:center;gap:6px}
-.apps.foot a:hover{background:rgba(255,255,255,.1)}
-.apps.foot a svg{width:18px;height:18px;margin:0;color:#fff}
 footer p{margin:4px 0}
 
 /* ---- The language menu (descaps-common/ui) ---- */

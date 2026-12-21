@@ -38,7 +38,7 @@ On first start, Ensemble takes over its first version's games and statistics (`e
 
 ### Accounts
 
-Ensemble uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)): sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Ensemble's frame; the server mounts their handlers under `/api/auth` and `/api/account` (`server/auth.ts`). The account menu (the icon at the top right) lists the other apps.
+Ensemble uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)): sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Ensemble's frame; the server mounts their handlers under `/api/auth` and `/api/account` (`server/auth.ts`). The logo opens the other apps of descaps.ca, for everyone (descaps-common's app switcher; Ensemble's home first).
 
 What it needs:
 
@@ -55,7 +55,7 @@ Without the shared database or the secret, the game still works, without sign-in
 |---|---|
 | `public/index.html`, `public/style.css`, `public/icons/` | The page's frame, its styles and the installable app's icons (drawn from `scripts/pwa.mjs` by descaps-common's `pwa-icons.mjs`) |
 | `public/dict/` | The words accepted as guesses, by language and length (copied from descaps-words by the build) |
-| `src/ui/*.ts` | The interface: the game and its dialogs (`game`), the words (`words`), the progress and its sync (`store`), the session and the account menu (`session`), sign-in and the account (`signin`, `account`), the frame (`layout`), languages (`lang`), the other apps (`apps`); `main.ts` starts it all. `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
+| `src/ui/*.ts` | The interface: the game and its dialogs (`game`), the words (`words`), the progress and its sync (`store`), the session and the account menu (`session`), sign-in and the account (`signin`, `account`), the frame (`layout`), languages (`lang`); `main.ts` starts it all. `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
 | `functions/api/[[path]].ts` | The API's router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), with a maximum size |
 | `server/*.ts` | The API: the session (`account`), the sign-in and account mounts (`auth`), the progress (`progress`) |
 | `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |

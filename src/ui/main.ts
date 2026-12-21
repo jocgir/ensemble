@@ -3,6 +3,7 @@
 // The service worker (descaps-common's, built into dist/) keeps the page and its files for offline use.
 import { langOf } from 'descaps-common/i18n';
 import { bindLangPickers } from 'descaps-common/ui';
+import { bindAppSwitchers } from 'descaps-common/ui/apps';
 import { startPwa } from 'descaps-common/ui/pwa';
 import { setRouter, redraw } from './nav.ts';
 import { lang, setLang, useLang, tx } from './lang.ts';
@@ -45,6 +46,7 @@ await useLang(lang());
 const pwa = startPwa({ lang: lang(), name: 'Ensemble', classes: { button: 'btn sm', secondary: 'btn sm alt' } });
 // The language menus (the top bar's, the options'): the page is drawn again in the chosen language (the API answers in
 // it too). Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
+bindAppSwitchers();
 bindLangPickers(async l => {
   await setLang(l);
   pwa.setLang(l, 'Ensemble');

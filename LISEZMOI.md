@@ -38,7 +38,7 @@ Au premier lancement, Ensemble reprend les parties et statistiques de sa premiè
 
 ### Les comptes
 
-Ensemble utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)) : la connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre d'Ensemble ; le serveur monte leurs gestionnaires sous `/api/auth` et `/api/account` (`server/auth.ts`). Le menu du compte (l'icône en haut à droite) liste les autres apps.
+Ensemble utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)) : la connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre d'Ensemble ; le serveur monte leurs gestionnaires sous `/api/auth` et `/api/account` (`server/auth.ts`). Le logo ouvre les autres apps de descaps.ca, pour tout le monde (le sélecteur d'apps de descaps-common ; l'accueil d'Ensemble en premier).
 
 Ce qu'il faut :
 
@@ -55,7 +55,7 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 |---|---|
 | `public/index.html`, `public/style.css`, `public/icons/` | Le cadre de la page, ses styles et les icônes de l'app installable (tirées de `scripts/pwa.mjs` par `pwa-icons.mjs` de descaps-common) |
 | `public/dict/` | Les mots acceptés comme essais, par langue et longueur (copiés depuis descaps-words par le build) |
-| `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`), les autres apps (`apps`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
+| `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
 | `functions/api/[[path]].ts` | Le routeur de l'API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), avec une taille maximale |
 | `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
 | `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |

@@ -8,7 +8,6 @@ import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
 import { esc } from './dom.ts';
 import { go } from './nav.ts';
-import { appList } from './apps.ts';
 import { h, lang, choose, useLang } from './lang.ts';
 
 const KEEP = 'ensemble:session';
@@ -89,13 +88,14 @@ document.addEventListener('click', e => {
 
 const PERSON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></svg>`;
 /** The account menu of the top bar, an icon: signed in, the account's image (if any), who is signed in, My account,
- *  Sign out; signed out, Sign in (when offered). Then the other apps of descaps.ca. */
+ *  Sign out; signed out, Sign in (when offered). Without accounts, nothing. */
 export function accountMenu(s: SessionView | null): string {
   const face = s?.image ? `<img class="face" src="${esc(s.image)}" alt="" width="30" height="30">` : PERSON;
   let items: string;
   if (s?.signedIn) items = `${s.email ? `<p class="who">${esc(s.email)}</p>` : ''}
     ${offline ? '' : `<a class="mi" href="#account">${h('nav.account')}</a><button class="mi" type="button" data-signout>${h('nav.signOut')}</button>`}`;
   else items = s?.enabled ? `<p class="who">${h('nav.why')}</p><a class="mi" href="${esc(loginUrl())}">${h('nav.login')}</a>` : '';
+  if (!items) return '';
   return `<details class="menu"><summary class="ico${s?.signedIn ? ' in' : ''}" aria-label="${h('nav.accountMenu')}">${face}</summary>
-    <div class="pop">${items}${appList(true)}</div></details>`;
+    <div class="pop">${items}</div></details>`;
 }
