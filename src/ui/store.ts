@@ -8,7 +8,6 @@
 // The first time, Ensemble takes over its first version's copy (`ensemble-v1`).
 import { emptyProgress, fromV1, merge, sanitize, type Progress } from '../../shared/progress.ts';
 import type { ProgressView, SessionView } from '../../shared/api.ts';
-import { api } from './api.ts';
 
 const KEY = 'ensemble:progress',
   OWNER = 'ensemble:owner';
