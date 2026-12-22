@@ -697,6 +697,12 @@ export function startGame(): void {
     if ($('#ov').classList.contains('on') || $('#game').hidden) return;
     const t = e.target as Element;
     if (t.closest?.('input,textarea,select,details')) return;
+    // Typing leaves the button that has the focus (closing a dialog gives it back to the one that opened it): Enter
+    // then plays the word instead of pressing that button again.
+    const type = (c: string): void => {
+      t.closest?.<HTMLElement>('button')?.blur();
+      key(c);
+    };
     if (e.key === 'Enter') {
       if (t.closest?.('button') && !t.closest('[data-k]')) return;
       e.preventDefault();
@@ -705,7 +711,7 @@ export function startGame(): void {
     }
     if (e.key === 'Backspace') {
       e.preventDefault();
-      key('BACK');
+      type('BACK');
       return;
     }
     if (
@@ -714,7 +720,7 @@ export function startGame(): void {
       !t.closest?.('[data-app-switcher],[data-lang-picker],[role=menu]')
     ) {
       e.preventDefault();
-      key(e.key === 'ArrowLeft' ? 'LEFT' : 'RIGHT');
+      type(e.key === 'ArrowLeft' ? 'LEFT' : 'RIGHT');
       return;
     }
     if (e.key === ' ' && !t.closest?.('button,a,[role=menu]')) {
@@ -723,7 +729,7 @@ export function startGame(): void {
       return;
     }
     const c = e.key.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-    if (/^[A-Z]$/.test(c)) key(c);
+    if (/^[A-Z]$/.test(c)) type(c);
   });
   addEventListener('resize', () => {
     if (String(cols()) !== $('#boards').style.getPropertyValue('--cols')) renderBoards();
