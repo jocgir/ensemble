@@ -19,7 +19,7 @@ const options = {
   format: 'esm',
   target: 'es2022',
   charset: 'utf8',
-  logLevel: 'warning'
+  logLevel: 'warning',
 };
 
 /** Copies descaps-words' lists of the languages and lengths Ensemble plays into public/dict/. */
@@ -29,7 +29,8 @@ export function copyGuessLists() {
   const answers = JSON.parse(readFileSync(new URL('../data/answers.json', import.meta.url), 'utf8'));
   rmSync(to, { recursive: true, force: true });
   mkdirSync(to, { recursive: true });
-  for (const [lang, lengths] of Object.entries(answers)) for (const n of Object.keys(lengths)) copyFileSync(join(from, `${lang}-${n}.txt`), join(to, `${lang}-${n}.txt`));
+  for (const [lang, lengths] of Object.entries(answers))
+    for (const n of Object.keys(lengths)) copyFileSync(join(from, `${lang}-${n}.txt`), join(to, `${lang}-${n}.txt`));
 }
 
 export async function buildUi() {

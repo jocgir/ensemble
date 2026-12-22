@@ -16,9 +16,13 @@ test('the server and UI catalogs are complete and consistent in every language',
 function sample(text: string, into: Record<string, unknown> = {}): Record<string, unknown> {
   const walk = (els: MessageFormatElement[]): void => {
     for (const el of els) {
-      if (el.type === TYPE.tag) { into[el.value] = (chunks: string[]) => chunks.join(''); walk(el.children); }
-      else if (el.type === TYPE.plural || el.type === TYPE.select) { into[el.value] = 2; for (const o of Object.values(el.options)) walk(o.value); }
-      else if (el.type !== TYPE.literal && el.type !== TYPE.pound) into[el.value] = 2;
+      if (el.type === TYPE.tag) {
+        into[el.value] = (chunks: string[]) => chunks.join('');
+        walk(el.children);
+      } else if (el.type === TYPE.plural || el.type === TYPE.select) {
+        into[el.value] = 2;
+        for (const o of Object.values(el.options)) walk(o.value);
+      } else if (el.type !== TYPE.literal && el.type !== TYPE.pound) into[el.value] = 2;
     }
   };
   walk(parse(text));
@@ -39,20 +43,31 @@ test('every message formats in every language (no argument left, no stray ICU qu
 });
 
 test('the catalogs are translated: only names and numbers may stay as in French', () => {
-  const same = (lang: string) => Object.entries(UI_CATALOGS.fr).filter(([k, v]) => (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v && /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')));
-  for (const lang of LANGS.filter(l => l !== 'fr')) assert.ok(same(lang).length < 6, `${lang}: ${same(lang).map(([k]) => k).join(', ')}`);
+  const same = (lang: string) =>
+    Object.entries(UI_CATALOGS.fr).filter(
+      ([k, v]) => (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v && /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')),
+    );
+  for (const lang of LANGS.filter(l => l !== 'fr'))
+    assert.ok(
+      same(lang).length < 6,
+      `${lang}: ${same(lang)
+        .map(([k]) => k)
+        .join(', ')}`,
+    );
 });
 
 test('the app is Ensemble in every language; Popote is Pie outside French', () => {
   for (const lang of LANGS) {
     assert.equal(uiText(lang)('layout.appName'), 'Ensemble', lang);
     assert.equal(t(lang, 'mail.appName'), 'Ensemble', lang);
-    if (lang !== 'fr') for (const [key, text] of Object.entries(UI_CATALOGS[lang])) assert.ok(!/\bPopote\b/.test(text), `${lang} ${key} names Popote`);
+    if (lang !== 'fr')
+      for (const [key, text] of Object.entries(UI_CATALOGS[lang])) assert.ok(!/\bPopote\b/.test(text), `${lang} ${key} names Popote`);
   }
 });
 
 test('params are replaced, counts pick the right form', () => {
-  const fr = uiText('fr'), en = uiText('en');
+  const fr = uiText('fr'),
+    en = uiText('en');
   assert.equal(fr('game.left', { n: 1 }), '1 essai restant');
   assert.equal(fr('game.left', { n: 9 }), '9 essais restants');
   const b = (chunks: string[]) => chunks.join('');

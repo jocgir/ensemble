@@ -35,7 +35,8 @@ const auth: Handler = (env, req, b, p, lang) => authRoute(env, req, new URL(req.
 on('POST', '/auth(?:/.*)?', auth);
 // « My account » (descaps-common): any path under /account, its handler answers its own routes (404 otherwise).
 // An account image added comes as a data URL: up to 70,000 characters.
-const myAccount: Handler = (env, req, b, p, lang) => accountRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/account/, ''), b, lang);
+const myAccount: Handler = (env, req, b, p, lang) =>
+  accountRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/account/, ''), b, lang);
 for (const m of ['GET', 'POST', 'PUT']) on(m, '/account(?:/.*)?', myAccount);
 
 on('GET', '/progress', (env, req) => progressView(env, req));
@@ -56,7 +57,11 @@ export async function onRequest({ request, env, params }: EventContext<Env, 'pat
         if (!(request.headers.get('content-type') || '').startsWith('application/json')) fail(415, 'request.jsonExpected');
         const text = await request.text();
         if (text.length > r.max) fail(413, 'request.tooBig');
-        try { body = text ? JSON.parse(text) : {}; } catch { fail(400, 'request.badJson'); }
+        try {
+          body = text ? JSON.parse(text) : {};
+        } catch {
+          fail(400, 'request.badJson');
+        }
         if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
       }
       const groups = Object.fromEntries(Object.entries(m.groups || {}).map(([k, v]) => [k, decodeURIComponent(v)]));

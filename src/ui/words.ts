@@ -8,7 +8,7 @@ const answers: Partial<Record<string, string[]>> = {};
 /** The words that can be drawn, for a language and a length. */
 export function answerList(lang: WordLang, len: Len): string[] {
   const k = `${lang}-${len}`;
-  return answers[k] ??= cut((ANSWERS as Record<string, Record<string, string>>)[lang]![String(len)]!, len);
+  return (answers[k] ??= cut((ANSWERS as Record<string, Record<string, string>>)[lang]![String(len)]!, len));
 }
 
 const CACHE = 'ensemble-dict';
@@ -21,7 +21,11 @@ async function fetchList(url: string): Promise<string | null> {
   const cache = 'caches' in self ? await caches.open(CACHE).catch(() => null) : null;
   try {
     const r = await fetch(url);
-    if (r.ok) { const text = (await r.text()).trim(); if (cache) void cache.put(url, new Response(text)); return text; }
+    if (r.ok) {
+      const text = (await r.text()).trim();
+      if (cache) void cache.put(url, new Response(text));
+      return text;
+    }
   } catch {}
   const hit = await cache?.match(url);
   return hit ? (await hit.text()).trim() : null;
@@ -32,11 +36,11 @@ async function fetchList(url: string): Promise<string | null> {
 export function guessList(lang: WordLang, len: Len): Promise<Set<string> | null> {
   const k = `${lang}-${len}`;
   if (lists[k]) return Promise.resolve(lists[k]);
-  return pending[k] ??= fetchList(`/dict/${k}.txt`).then(x => {
+  return (pending[k] ??= fetchList(`/dict/${k}.txt`).then(x => {
     pending[k] = undefined;
     if (!x || !valid(x, len)) return null;
     const w = new Set(cut(x, len));
     for (const a of answerList(lang, len)) w.add(a);
-    return lists[k] = w;
-  });
+    return (lists[k] = w);
+  }));
 }

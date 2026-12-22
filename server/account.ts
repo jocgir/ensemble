@@ -3,7 +3,17 @@
 // app. Ensemble serves sign-up and sign-in itself (server/auth.ts). Playing needs no account; signed in, the progress is kept on the account (server/progress.ts).
 // Ensemble never changes the shared database's schema: descaps-common's migrations do, applied from Potluck.
 import type { SessionView } from '../shared/api.ts';
-import { appImageIds, imageUrl, isLang, needsEmail, sessionAccount, sessionCookies, setAccountLang, type Lang, type SessionAccount } from 'descaps-common';
+import {
+  appImageIds,
+  imageUrl,
+  isLang,
+  needsEmail,
+  sessionAccount,
+  sessionCookies,
+  setAccountLang,
+  type Lang,
+  type SessionAccount,
+} from 'descaps-common';
 import { json, fail } from './util.ts';
 import { IMAGE_BASE } from './auth.ts';
 import type { Body, Env } from './types.ts';
@@ -11,8 +21,12 @@ import type { Body, Env } from './types.ts';
 /** The session of this browser, with what sign-in and the account page need, or null. */
 export async function signedIn(env: Env, req: Request): Promise<SessionAccount | null> {
   if (!env.PL) return null;
-  try { return await sessionAccount(env.PL, req); }
-  catch (e) { console.log('Accounts:', (e as Error).message); return null; }
+  try {
+    return await sessionAccount(env.PL, req);
+  } catch (e) {
+    console.log('Accounts:', (e as Error).message);
+    return null;
+  }
 }
 /** The signed-in account's id, or 401. */
 export async function needAccount(env: Env, req: Request): Promise<string> {
@@ -24,8 +38,17 @@ export const accountsOn = (env: Env): boolean => !!(env.PL && env.ACCOUNTS_SECRE
 
 /** GET /api/session */
 export async function sessionView(env: Env, req: Request, _lang: Lang): Promise<Response> {
-  const out: SessionView = { enabled: accountsOn(env), site: env.ENSEMBLE_URL || null, signedIn: false, email: null, lang: null,
-    password: false, needsEmail: false, image: null, account: null };
+  const out: SessionView = {
+    enabled: accountsOn(env),
+    site: env.ENSEMBLE_URL || null,
+    signedIn: false,
+    email: null,
+    lang: null,
+    password: false,
+    needsEmail: false,
+    image: null,
+    account: null,
+  };
   const a = await signedIn(env, req);
   if (!a || !env.PL) return json(out);
   out.signedIn = true;

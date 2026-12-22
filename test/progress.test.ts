@@ -6,21 +6,44 @@ import { sanitize, merge, pickGame, pickStats, fromV1, emptyProgress, MAX_ENTRIE
 import type { Game, Stats } from '../shared/game.ts';
 
 const K = 'fr-4-5-daily-classic';
-const game = (o: Partial<Game> = {}): Game => ({ day: 354, answers: ['SORTE', 'LAPIN', 'MIEUX', 'TABLE'], guesses: [], done: false, t: 1, ...o });
+const game = (o: Partial<Game> = {}): Game => ({
+  day: 354,
+  answers: ['SORTE', 'LAPIN', 'MIEUX', 'TABLE'],
+  guesses: [],
+  done: false,
+  t: 1,
+  ...o,
+});
 
 test('sanitize keeps valid entries only', () => {
   const p = sanitize({
-    games: { [K]: game({ guesses: ['SALUT'] }), 'fr-4-5-daily-seq': game({ answers: ['SORTE'] }), 'xx-4-5-daily-classic': game(),
+    games: {
+      [K]: game({ guesses: ['SALUT'] }),
+      'fr-4-5-daily-seq': game({ answers: ['SORTE'] }),
+      'xx-4-5-daily-classic': game(),
       'fr-4-5-practice-classic': { answers: ['SORTE', 'LAPIN', 'MIEUX', 'TABLE'], guesses: ['<img>'], done: false },
-      'en-1-5-practice-classic': { answers: ['STORE'], guesses: [], done: false } },
-    stats: { [K]: { played: 3, won: 2, streak: 1, best: 2, dist: { 4: 2, x: 1 }, last: 353 }, 'fr-4-5-daily-seq': { played: 1, won: 2, streak: 0, best: 0, dist: {} } },
-    prefs: { lang: 'en', size: 1, len: 6, mode: 'practice', variant: 'seq', opts: { count: true, layout: 'dvorak' }, seen: 1, t: 5 }
+      'en-1-5-practice-classic': { answers: ['STORE'], guesses: [], done: false },
+    },
+    stats: {
+      [K]: { played: 3, won: 2, streak: 1, best: 2, dist: { 4: 2, x: 1 }, last: 353 },
+      'fr-4-5-daily-seq': { played: 1, won: 2, streak: 0, best: 0, dist: {} },
+    },
+    prefs: { lang: 'en', size: 1, len: 6, mode: 'practice', variant: 'seq', opts: { count: true, layout: 'dvorak' }, seen: 1, t: 5 },
   });
   assert.deepEqual(Object.keys(p.games).sort(), ['en-1-5-practice-classic', K]);
   assert.deepEqual(p.games[K]!.guesses, ['SALUT']);
   assert.deepEqual(Object.keys(p.stats), [K], 'more wins than games is refused');
   assert.deepEqual(p.stats[K]!.dist, { 4: 2 });
-  assert.deepEqual(p.prefs, { lang: 'en', size: 1, len: 6, mode: 'practice', variant: 'seq', opts: { count: true, hard: false, layout: 'qwerty' }, seen: true, t: 5 });
+  assert.deepEqual(p.prefs, {
+    lang: 'en',
+    size: 1,
+    len: 6,
+    mode: 'practice',
+    variant: 'seq',
+    opts: { count: true, hard: false, layout: 'qwerty' },
+    seen: true,
+    t: 5,
+  });
   assert.deepEqual(sanitize('nonsense'), emptyProgress());
   assert.deepEqual(sanitize({ games: [1, 2] }), emptyProgress());
 });
@@ -52,8 +75,20 @@ test('merging statistics: more games counted wins, then the newer', () => {
 });
 test('merge: entry by entry, and the newer preferences', () => {
   const a = { ...emptyProgress(), games: { [K]: game({ guesses: ['SALUT'] }) } };
-  const b = { games: { 'en-2-5-practice-classic': { answers: ['STORE', 'HOUSE'], guesses: [], done: false, t: 3 } }, stats: {},
-    prefs: { lang: 'en' as const, size: 2 as const, len: 5 as const, mode: 'practice' as const, variant: 'classic' as const, opts: { count: false, hard: false, layout: 'qwerty' as const }, seen: true, t: 7 } };
+  const b = {
+    games: { 'en-2-5-practice-classic': { answers: ['STORE', 'HOUSE'], guesses: [], done: false, t: 3 } },
+    stats: {},
+    prefs: {
+      lang: 'en' as const,
+      size: 2 as const,
+      len: 5 as const,
+      mode: 'practice' as const,
+      variant: 'classic' as const,
+      opts: { count: false, hard: false, layout: 'qwerty' as const },
+      seen: true,
+      t: 7,
+    },
+  };
   const m = merge(a, b);
   assert.deepEqual(Object.keys(m.games).sort(), ['en-2-5-practice-classic', K]);
   assert.equal(m.prefs?.lang, 'en');
@@ -61,9 +96,16 @@ test('merge: entry by entry, and the newer preferences', () => {
 });
 
 test("the first Ensemble's data: keys without a length are 5-letter games", () => {
-  const p = fromV1({ lang: 'en', size: 8, mode: 'daily', variant: 'classic', opts: { hard: true }, seen: 1,
+  const p = fromV1({
+    lang: 'en',
+    size: 8,
+    mode: 'daily',
+    variant: 'classic',
+    opts: { hard: true },
+    seen: 1,
     games: { 'en-2-daily-classic': { day: 350, answers: ['STORE', 'HOUSE'], guesses: [], done: false } },
-    stats: { 'fr-4-6-daily-classic': { played: 1, won: 1, streak: 1, best: 1, dist: { 5: 1 }, last: 350 } } })!;
+    stats: { 'fr-4-6-daily-classic': { played: 1, won: 1, streak: 1, best: 1, dist: { 5: 1 }, last: 350 } },
+  })!;
   assert.deepEqual(Object.keys(p.games), ['en-2-5-daily-classic']);
   assert.deepEqual(Object.keys(p.stats), ['fr-4-6-daily-classic']);
   assert.deepEqual([p.prefs!.lang, p.prefs!.size, p.prefs!.len, p.prefs!.opts.hard], ['en', 8, 5, true]);

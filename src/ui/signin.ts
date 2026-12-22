@@ -21,15 +21,26 @@ const back = (): string => new URLSearchParams(location.hash.slice(1)).get('back
 let mounted: { destroy: () => void } | null = null;
 let signedIn: () => void = () => {};
 /** What signing in does besides (main.ts: the session is read again, the progress follows the account). */
-export const whenSignedIn = (fn: () => void): void => { signedIn = fn; };
+export const whenSignedIn = (fn: () => void): void => {
+  signedIn = fn;
+};
 /** Takes the form away (back to the game). */
-export const unmountSignIn = (): void => { mounted?.destroy(); mounted = null; };
+export const unmountSignIn = (): void => {
+  mounted?.destroy();
+  mounted = null;
+};
 
 export async function viewSignIn(): Promise<void> {
   const s = await getSession();
   if (s === 'away') return;
-  if (s.signedIn) { go(back()); return; }
-  if (!s.enabled) { fatal(tx('home.noLogin')); return; }
+  if (s.signedIn) {
+    go(back());
+    return;
+  }
+  if (!s.enabled) {
+    fatal(tx('home.noLogin'));
+    return;
+  }
   // The form still on screen: this is a redraw (a change of language), which keeps the step; else a new visit.
   const resume = !!document.querySelector('form.si');
   mounted?.destroy();
@@ -46,8 +57,15 @@ export async function viewSignIn(): Promise<void> {
       // Ensemble's toast; a refusal shown nowhere else comes in red.
       notify: (text: string, error?: boolean) => toast(text, error ? 6000 : 4000, error),
       // Signed in: the session is read again, and the page goes back to where it was.
-      onSignedIn: () => { forget(); signedIn(); go(back()); }
+      onSignedIn: () => {
+        forget();
+        signedIn();
+        go(back());
+      },
     });
-  } catch (e) { fatal((e as Error).message); return; }
+  } catch (e) {
+    fatal((e as Error).message);
+    return;
+  }
   title(el.querySelector('h1')?.textContent || tx('nav.login'));
 }
