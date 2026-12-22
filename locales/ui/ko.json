@@ -8,8 +8,6 @@
   "common.serverDown": "서버가 응답하지 않습니다. 연결을 확인한 뒤 다시 시도하세요.",
   "common.close": "닫기",
   "nav.account": "내 계정",
-  "nav.accountMenu": "계정 메뉴",
-  "nav.signOut": "로그아웃",
   "nav.login": "로그인",
   "nav.why": "로그인하면 모든 기기에서 게임 기록과 통계를 볼 수 있어요. Potluck, Pigeon, Pie, Pep과 같은 계정입니다.",
   "home.noLogin": "이 서버에서는 로그인을 지원하지 않습니다.",

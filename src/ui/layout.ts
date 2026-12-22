@@ -4,7 +4,7 @@ import { langPicker } from 'descaps-common/ui';
 import { appSwitcher } from 'descaps-common/ui/apps';
 import { $, esc } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
-import { known, accountMenu } from './session.ts';
+import { accountSlot } from './session.ts';
 import type { WordLang } from '../../shared/game.ts';
 
 /** The language menu: every language with its flag, named in itself (descaps-common/ui; main.ts handles the choice).
@@ -19,7 +19,7 @@ const LOGO = '<i><b></b><b></b><b></b><b></b></i><span class="name">Ensemble</sp
 export function renderTop(): void {
   $('#logo').innerHTML = appSwitcher('ensemble', { lang: lang(), logo: LOGO, home: '#', className: 'logo' });
   $('#langTop').innerHTML = langMenu('top');
-  $('#acct').innerHTML = accountMenu(known());
+  $('#acct').innerHTML = accountSlot();
   for (const [id, key] of [['bHelp', 'tool.help'], ['bStats', 'tool.stats'], ['bOpts', 'tool.opts']] as const) $(`#${id}`).setAttribute('aria-label', tx(key));
 }
 /** The footer: where the words come from, Ensemble's licence. */

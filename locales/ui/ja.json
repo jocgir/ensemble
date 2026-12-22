@@ -8,8 +8,6 @@
   "common.serverDown": "サーバーが応答しません。接続を確認して、もう一度お試しください。",
   "common.close": "閉じる",
   "nav.account": "マイアカウント",
-  "nav.accountMenu": "アカウントメニュー",
-  "nav.signOut": "ログアウト",
   "nav.login": "ログイン",
   "nav.why": "ログインすると、すべての端末でプレイ履歴と統計を見られます。Potluck、Pigeon、Pie、Pep と同じアカウントです。",
   "home.noLogin": "このサーバーではログインできません。",

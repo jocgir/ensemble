@@ -8,8 +8,6 @@
   "common.serverDown": "The server is not answering. Check your connection, then try again.",
   "common.close": "Close",
   "nav.account": "My account",
-  "nav.accountMenu": "Account menu",
-  "nav.signOut": "Sign out",
   "nav.login": "Sign in",
   "nav.why": "Sign in to find your games and statistics on all your devices. The same account as Potluck, Pigeon, Pie and Pep.",
   "home.noLogin": "Signing in is not offered on this server.",

@@ -8,8 +8,6 @@
   "common.serverDown": "服务器没有响应。请检查网络连接，然后重试。",
   "common.close": "关闭",
   "nav.account": "我的账户",
-  "nav.accountMenu": "账户菜单",
-  "nav.signOut": "退出登录",
   "nav.login": "登录",
   "nav.why": "登录后，可在所有设备上查看你的对局和统计数据。与 Potluck、Pigeon、Pie 和 Pep 共用同一账户。",
   "home.noLogin": "此服务器不提供登录功能。",

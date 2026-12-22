@@ -180,16 +180,6 @@ header.top{flex-wrap:nowrap;gap:8px}
 .btn.ghost{background:var(--empty);color:var(--ink)}
 .ex .tile{width:34px}
 
-/* ---- The account menu ---- */
-details.menu{position:relative}
-details.menu summary{list-style:none;cursor:pointer}
-details.menu summary::-webkit-details-marker{display:none}
-details.menu summary.in{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
-details.menu .face{width:30px;height:30px;border-radius:50%;object-fit:cover}
-.pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(310px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:14px;padding:10px;box-shadow:0 12px 32px rgba(6,9,40,.35);text-align:left}
-.pop .who{margin:2px 8px 8px;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
-.pop .mi{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 8px;border-radius:8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
-.pop .mi:hover{background:var(--empty)}
 footer p{margin:4px 0}
 
 /* ---- The language menu (descaps-common/ui) ---- */

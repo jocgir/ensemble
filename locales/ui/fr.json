@@ -8,8 +8,6 @@
   "common.serverDown": "Le serveur ne répond pas. Vérifiez votre connexion, puis réessayez.",
   "common.close": "Fermer",
   "nav.account": "Mon compte",
-  "nav.accountMenu": "Menu du compte",
-  "nav.signOut": "Me déconnecter",
   "nav.login": "Me connecter",
   "nav.why": "Connectez-vous pour retrouver vos parties et vos statistiques sur tous vos appareils. Le même compte que Potluck, Pigeon, Popote et Pep.",
   "home.noLogin": "La connexion n'est pas offerte sur ce serveur.",

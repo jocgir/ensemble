@@ -8,8 +8,6 @@
   "common.serverDown": "Der Server antwortet nicht. Prüfe deine Verbindung und versuche es erneut.",
   "common.close": "Schließen",
   "nav.account": "Mein Konto",
-  "nav.accountMenu": "Kontomenü",
-  "nav.signOut": "Abmelden",
   "nav.login": "Anmelden",
   "nav.why": "Melde dich an, um deine Spiele und Statistiken auf all deinen Geräten zu haben. Dasselbe Konto wie für Potluck, Pigeon, Pie und Pep.",
   "home.noLogin": "Die Anmeldung ist auf diesem Server nicht verfügbar.",
