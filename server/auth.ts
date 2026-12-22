@@ -7,27 +7,46 @@
 // - « My account » is descaps-common's page and handler, the same in every app: addresses, password, language,
 //   images and « Sign out of all my devices ». Ensemble only mounts it under /api/account and emails its codes.
 // Locally (DEV=1) without a saved mail key, nothing is emailed: the code comes back as `devCode`, shown on the page.
-import { accountApi, accountsConfig, accountMail, sendAccountMail, signInApi, type AccountsConfig, type CodePurpose, type Lang } from 'descaps-common';
+import {
+  accountApi,
+  accountsConfig,
+  accountMail,
+  sendAccountMail,
+  signInApi,
+  type AccountsConfig,
+  type CodePurpose,
+  type Lang,
+} from 'descaps-common';
 import { t } from './i18n.ts';
 import { fail } from './util.ts';
 import type { Body, Env } from './types.ts';
 
 /** The accounts' settings. The breached-password check is skipped only on a local run that asks for it (the tests). */
-const config = (env: Env): AccountsConfig => accountsConfig(env.PL, env.ACCOUNTS_SECRET, env.DEV === '1',
-  env.DEV === '1' && env.OFFLINE === '1' ? { breachCheck: false } : {});
+const config = (env: Env): AccountsConfig =>
+  accountsConfig(env.PL, env.ACCOUNTS_SECRET, env.DEV === '1', env.DEV === '1' && env.OFFLINE === '1' ? { breachCheck: false } : {});
 const ip = (req: Request): string | null => req.headers.get('cf-connecting-ip');
 
-const esc = (s: string): string => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const esc = (s: string): string =>
+  s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 /** Emails a code in Ensemble's frame (its name in the person's language, its colours). Locally, without a mail key,
  *  nothing is sent and the code is returned ({ devCode }) to show on the page. */
-async function mailCode(cfg: AccountsConfig, req: Request, lang: Lang, purpose: CodePurpose, to: string, code: string): Promise<{ devCode?: string }> {
-  const app = t(lang, 'mail.appName'), host = new URL(req.url).host;
+async function mailCode(
+  cfg: AccountsConfig,
+  req: Request,
+  lang: Lang,
+  purpose: CodePurpose,
+  to: string,
+  code: string,
+): Promise<{ devCode?: string }> {
+  const app = t(lang, 'mail.appName'),
+    host = new URL(req.url).host;
   const mail = accountMail(purpose, { code, app, host }, lang);
-  const html = `<div style="background:#f4f7fa;padding:24px 12px;font-family:Rubik,system-ui,sans-serif;color:#14212e">`
-    + `<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #dde4ea;border-radius:18px;overflow:hidden">`
-    + `<div style="background:#2433b8;color:#fff;padding:16px 22px;font:700 24px Rubik,system-ui,sans-serif">${esc(app)}</div>`
-    + `<div style="padding:8px 22px 18px;font-size:16px;line-height:1.5">${mail.html}</div></div>`
-    + `<p style="text-align:center;color:#5a6b7b;font-size:13px;margin:14px 0 0">${esc(host)}</p></div>`;
+  const html =
+    `<div style="background:#f4f7fa;padding:24px 12px;font-family:Rubik,system-ui,sans-serif;color:#14212e">` +
+    `<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #dde4ea;border-radius:18px;overflow:hidden">` +
+    `<div style="background:#2433b8;color:#fff;padding:16px 22px;font:700 24px Rubik,system-ui,sans-serif">${esc(app)}</div>` +
+    `<div style="padding:8px 22px 18px;font-size:16px;line-height:1.5">${mail.html}</div></div>` +
+    `<p style="text-align:center;color:#5a6b7b;font-size:13px;margin:14px 0 0">${esc(host)}</p></div>`;
   const sent = await sendAccountMail(cfg, to, { ...mail, html }, app);
   return sent.simulated ? { devCode: code } : {};
 }
@@ -38,8 +57,11 @@ async function mailCode(cfg: AccountsConfig, req: Request, lang: Lang, purpose: 
 export async function authRoute(env: Env, req: Request, path: string, body: Body, lang: Lang): Promise<Response> {
   const cfg = config(env);
   const r = await signInApi(cfg, req, {
-    path, body, domain: env.COOKIE_DOMAIN ?? null, ip: ip(req),
-    sendCode: (purpose, to, code) => mailCode(cfg, req, lang, purpose, to, code)
+    path,
+    body,
+    domain: env.COOKIE_DOMAIN ?? null,
+    ip: ip(req),
+    sendCode: (purpose, to, code) => mailCode(cfg, req, lang, purpose, to, code),
   });
   return r ?? fail(404, 'request.notFound');
 }
@@ -52,8 +74,13 @@ export const IMAGE_BASE = '/api/account/images';
 export async function accountRoute(env: Env, req: Request, path: string, body: Body, lang: Lang): Promise<Response> {
   const cfg = config(env);
   const r = await accountApi(cfg, req, {
-    app: 'ensemble', path, body, domain: env.COOKIE_DOMAIN ?? null, imageBase: IMAGE_BASE, ip: ip(req),
-    sendCode: (purpose, to, code) => mailCode(cfg, req, lang, purpose, to, code)
+    app: 'ensemble',
+    path,
+    body,
+    domain: env.COOKIE_DOMAIN ?? null,
+    imageBase: IMAGE_BASE,
+    ip: ip(req),
+    sendCode: (purpose, to, code) => mailCode(cfg, req, lang, purpose, to, code),
   });
   return r ?? fail(404, 'request.notFound');
 }

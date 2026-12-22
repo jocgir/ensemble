@@ -7,8 +7,10 @@ const opts = (title: string, score: string, cols: number) => ({ title, score, co
 
 test('Solo: the score, the address, then the grid', () => {
   const g = { answers: ['SORTE'], guesses: ['SALUT', 'SORTE'], done: true };
-  assert.equal(shareText(g, opts('Ensemble Solo FR · N° 354', '2/6', 1)),
-    'Ensemble Solo FR · N° 354 · 2/6\nensemble.descaps.ca\n\n🟩⬜⬜⬜🟨\n🟩🟩🟩🟩🟩');
+  assert.equal(
+    shareText(g, opts('Ensemble Solo FR · N° 354', '2/6', 1)),
+    'Ensemble Solo FR · N° 354 · 2/6\nensemble.descaps.ca\n\n🟩⬜⬜⬜🟨\n🟩🟩🟩🟩🟩',
+  );
 });
 
 test('a Quartet: the counts two by two, then the boards side by side, filled in black once solved', () => {

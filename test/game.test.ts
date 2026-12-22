@@ -3,8 +3,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import ANSWERS from '../data/answers.json' with { type: 'json' };
-import { cut, dailyAnswers, dayNum, feedback, hardOk, isOver, keyStates, maxRows, record, emptyStats, gameKey, parseKey,
-  SIZES, LENS, variantOf, type Game, type Setup, type Len, type WordLang } from '../shared/game.ts';
+import {
+  cut,
+  dailyAnswers,
+  dayNum,
+  feedback,
+  hardOk,
+  isOver,
+  keyStates,
+  maxRows,
+  record,
+  emptyStats,
+  gameKey,
+  parseKey,
+  SIZES,
+  LENS,
+  variantOf,
+  type Game,
+  type Setup,
+  type Len,
+  type WordLang,
+} from '../shared/game.ts';
 
 const list = (lang: WordLang, len: Len): string[] => cut((ANSWERS as Record<string, Record<string, string>>)[lang]![String(len)]!, len);
 
@@ -18,16 +37,34 @@ test('colours: right place, elsewhere, absent, and repeated letters counted once
 /** The first Ensemble's draw, as it was written in its page: the daily words must never change. */
 function oldDaily(d: number, S: { lang: string; size: number; len: number; variant: string }): string[] {
   const A = list(S.lang as WordLang, S.len as Len);
-  const rng = (a: number) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-  const r = rng(d * 7919 + (S.variant === 'seq' ? 104729 : 0) + 20260101 + (S.lang === 'en' ? 7777 : 0) + (S.size === 4 ? 0 : S.size * 31337) + (S.len === 5 ? 0 : S.len * 1000003));
-  const s = new Set<string>(); while (s.size < S.size) s.add(A[Math.floor(r() * A.length)]!); return [...s];
+  const rng = (a: number) => () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+  const r = rng(
+    d * 7919 +
+      (S.variant === 'seq' ? 104729 : 0) +
+      20260101 +
+      (S.lang === 'en' ? 7777 : 0) +
+      (S.size === 4 ? 0 : S.size * 31337) +
+      (S.len === 5 ? 0 : S.len * 1000003),
+  );
+  const s = new Set<string>();
+  while (s.size < S.size) s.add(A[Math.floor(r() * A.length)]!);
+  return [...s];
 }
 test('the daily challenge is the same as before, for every language, formation, length and variant', () => {
-  for (const lang of ['fr', 'en'] as const) for (const size of SIZES) for (const len of LENS) for (const variant of ['classic', 'seq'] as const) {
-    if (size === 1) continue;
-    const s: Setup = { lang, size, len, mode: 'daily', variant };
-    for (const d of [1, 120, 354, 1000]) assert.deepEqual(dailyAnswers(list(lang, len), s, d), oldDaily(d, s), gameKey(s) + ' ' + d);
-  }
+  for (const lang of ['fr', 'en'] as const)
+    for (const size of SIZES)
+      for (const len of LENS)
+        for (const variant of ['classic', 'seq'] as const) {
+          if (size === 1) continue;
+          const s: Setup = { lang, size, len, mode: 'daily', variant };
+          for (const d of [1, 120, 354, 1000]) assert.deepEqual(dailyAnswers(list(lang, len), s, d), oldDaily(d, s), gameKey(s) + ' ' + d);
+        }
 });
 test('Solo: one word a day, its own draw, always classic, 6 guesses (7 with 4 letters)', () => {
   const s: Setup = { lang: 'fr', size: 1, len: 5, mode: 'daily', variant: 'classic' };

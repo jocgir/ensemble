@@ -97,7 +97,10 @@ Ouvrez ensuite http://localhost:8792. Pour vous connecter, utilisez n'importe qu
 ```bash
 npm test
 npm run typecheck
+npm run lint
 ```
+
+`npm run lint` vérifie le style du code et les erreurs courantes avec [Biome](https://biomejs.dev) (`biome.json`) ; `npm run format` corrige ce qui peut l'être.
 
 - `test/entry.test.ts` : le mot en cours de saisie : le curseur, les trous, l'effacement.
 - `test/game.test.ts` : les couleurs, le tirage du jour identique à celui d'avant (chaque langue, formation, longueur et variante), le Solo, le nombre d'essais, le mode difficile, le clavier et les statistiques.
@@ -118,4 +121,4 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 
 ## Contribuer
 
-Faites une copie (fork), une branche, puis une PR ; `npm test` et `npm run typecheck` doivent passer. N'ajoutez jamais de vraies données (noms, courriels) au dépôt : `test/` n'utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue, le français d'abord.
+Faites une copie (fork), une branche, puis une PR ; `npm test`, `npm run typecheck` et `npm run lint` doivent passer. N'ajoutez jamais de vraies données (noms, courriels) au dépôt : `test/` n'utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue, le français d'abord.

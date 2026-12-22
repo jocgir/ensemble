@@ -8,10 +8,16 @@
 // The first time, Ensemble takes over its first version's copy (`ensemble-v1`).
 import { emptyProgress, fromV1, merge, sanitize, type Progress } from '../../shared/progress.ts';
 import type { ProgressView, SessionView } from '../../shared/api.ts';
-import { api } from './api.ts';
 
-const KEY = 'ensemble:progress', OWNER = 'ensemble:owner';
-const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+const KEY = 'ensemble:progress',
+  OWNER = 'ensemble:owner';
+const read = (k: string): unknown => {
+  try {
+    return JSON.parse(localStorage.getItem(k) || 'null');
+  } catch {
+    return null;
+  }
+};
 
 /** The progress kept by this browser; the first time, what Ensemble's first version left. */
 function load(): Progress {
@@ -20,7 +26,11 @@ function load(): Progress {
   return fromV1(read('ensemble-v1')) ?? emptyProgress();
 }
 let P: Progress = load();
-const write = (): void => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+const write = (): void => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(P));
+  } catch {}
+};
 write();
 
 /** The progress: the page reads and changes it in place, then calls save(). */
@@ -29,7 +39,9 @@ export const progress = (): Progress => P;
 let account: string | null = null;
 let listener: () => void = () => {};
 /** Called when a sync brought changes from another device. */
-export const onRemote = (fn: () => void): void => { listener = fn; };
+export const onRemote = (fn: () => void): void => {
+  listener = fn;
+};
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 /** Keeps the progress in this browser, and on the account a moment later. */
@@ -47,16 +59,25 @@ export function sync(keepalive = false): Promise<void> {
   const sent = JSON.stringify(P);
   running = (async () => {
     try {
-      const r = await fetch('/api/progress', { method: 'POST', headers: { 'content-type': 'application/json' }, body: sent, credentials: 'same-origin', keepalive: keepalive && sent.length < 60_000 });
+      const r = await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: sent,
+        credentials: 'same-origin',
+        keepalive: keepalive && sent.length < 60_000,
+      });
       if (!r.ok) return;
-      const theirs = sanitize(await r.json() as ProgressView);
+      const theirs = sanitize((await r.json()) as ProgressView);
       // What changed here while the request was out is merged too.
       const next = merge(theirs, P);
       const changed = JSON.stringify(next) !== JSON.stringify(P);
       P = next;
       write();
       if (changed && JSON.stringify(next) !== sent) listener();
-    } catch {} finally { running = null; }
+    } catch {
+    } finally {
+      running = null;
+    }
   })();
   return running;
 }
@@ -65,8 +86,14 @@ export function sync(keepalive = false): Promise<void> {
 export function useAccount(s: SessionView, offline: boolean): void {
   const owner = read(OWNER) as string | null;
   if (s.signedIn && s.account) {
-    if (owner && owner !== s.account) { P = emptyProgress(); write(); listener(); }
-    try { localStorage.setItem(OWNER, JSON.stringify(s.account)); } catch {}
+    if (owner && owner !== s.account) {
+      P = emptyProgress();
+      write();
+      listener();
+    }
+    try {
+      localStorage.setItem(OWNER, JSON.stringify(s.account));
+    } catch {}
     account = s.account;
     if (!offline) void sync();
   } else {
@@ -78,10 +105,15 @@ export function useAccount(s: SessionView, offline: boolean): void {
 export function forgetAccount(): void {
   account = null;
   P = emptyProgress();
-  try { localStorage.removeItem(OWNER); } catch {}
+  try {
+    localStorage.removeItem(OWNER);
+  } catch {}
   write();
   listener();
 }
 
 addEventListener('online', () => void sync());
-document.addEventListener('visibilitychange', () => { if (document.hidden) void sync(true); else void sync(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) void sync(true);
+  else void sync();
+});
