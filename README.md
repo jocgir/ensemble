@@ -58,7 +58,7 @@ Without the shared database or the secret, the game still works, without sign-in
 | `src/ui/*.ts` | The interface: the game and its dialogs (`game`), the words (`words`), the progress and its sync (`store`), the session and the account menu (`session`), sign-in and the account (`signin`, `account`), the frame (`layout`), languages (`lang`); `main.ts` starts it all. `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
 | `functions/api/[[path]].ts` | The API's router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), with a maximum size |
 | `server/*.ts` | The API: the session (`account`), the sign-in and account mounts (`auth`), the progress (`progress`) |
-| `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
+| `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), the word being typed (`entry`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | The answers; Quatuor's French 5-letter words (from Lexique 3.83) |
 | `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
@@ -99,6 +99,7 @@ npm test
 npm run typecheck
 ```
 
+- `test/entry.test.ts`: the word being typed: the cursor, the gaps, erasing.
 - `test/game.test.ts`: colours, the daily draw unchanged from before (every language, formation, length and variant), Solo, the guesses allowed, hard mode, the keyboard and statistics.
 - `test/progress.test.ts`: what is accepted, merging two devices, taking over the first version's data.
 - `test/i18n.test.ts`: the catalogs complete and valid in every language, translated, and the app is called Ensemble everywhere.

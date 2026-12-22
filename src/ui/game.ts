@@ -5,6 +5,7 @@
 import { activeBoard, dailyAnswers, dayNum, draw, emptyStats, feedback, gameKey, hardOk, isOver, isWon, keyStates, LENS,
   maxRows, record, remaining, SIZES, solvedAt, variantOf, type Game, type Len, type Mode, type Setup, type Size, type Variant,
   type WordLang } from '../../shared/game.ts';
+import { emptyEntry, erase, firstGap, moveTo, typeLetter, type Entry } from '../../shared/entry.ts';
 import { defaultOptions, type Prefs } from '../../shared/progress.ts';
 import { $, esc, toast } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
@@ -41,7 +42,12 @@ let G: Game;
 /** Keeps the game in the progress, then saves. A sync replaces the progress with the merge of both copies (new
  *  objects): without this, the game played here would no longer be the one saved, and its guesses would be lost. */
 function keep(): void { progress().games[gameKey(setup())] = G; save(); }
-let cur = '', reveal = -1, busy = false;
+/** The word being typed; `clear` starts it again, at the length being played. */
+let cur: Entry = emptyEntry(5), reveal = -1, busy = false;
+const clear = (): void => { cur = emptyEntry(setup().len); };
+/** A tile of the word being typed: its letter, and the cursor. */
+const curTile = (i: number): { cls: string; c: string } => { const c = cur.letters[i]!.trim(); return { c, cls: `tile${c ? ' f' : ''}${i === cur.at ? ' at' : ''}` }; };
+const curTiles = (): string => [...cur.letters].map((_, i) => { const t = curTile(i); return `<div class="${t.cls}">${t.c}</div>`; }).join('');
 const rows = (): number => { const s = setup(); return maxRows(s.size, s.len, s.variant); };
 const over = (): boolean => isOver(G, rows());
 const big = (): boolean => setup().size >= 8;
@@ -66,7 +72,7 @@ function renderBoards(): void {
         const g = shown[r]!, p = feedback(g, a);
         lines += `<div class="row">${[...g].map((c, i) => `<div class="tile s${p[i]}${r === reveal ? ' flip' : ''}"${r === reveal ? ` style="animation-delay:${i * 90}ms"` : ''}>${c}</div>`).join('')}</div>`;
       } else if (r === shown.length && !found && !done) {
-        lines += `<div class="row cur">${[...Array(len).keys()].map(i => `<div class="tile${cur[i] ? ' f' : ''}">${cur[i] || ''}</div>`).join('')}</div>`;
+        lines += `<div class="row cur">${curTiles()}</div>`;
       } else if (size === 1) lines += `<div class="row blank">${'<div class="tile"></div>'.repeat(len)}</div>`;
       // Several boards: no empty rows (the guesses left are in the status line), so the boards stay small.
     }
@@ -91,7 +97,9 @@ function renderKb(): void {
   // Each key is cut in small squares, one per board.
   const qc = n === 1 ? 1 : n <= 4 ? 2 : 4, qr = Math.max(1, n / qc), idx = G.answers.map((_, b) => b);
   const kb = $('#kb'); kb.style.setProperty('--qc', String(qc)); kb.style.setProperty('--qr', String(qr));
-  kb.innerHTML = LAYOUTS[prefs().opts.layout].map(r => `<div class="kr">${r.map(k => {
+  // Many boards: their tiles are too small to tap, so the word being typed is also shown large, above the keys.
+  const word = big() && !over() ? `<div class="word" style="--L:${cur.letters.length}" aria-hidden="true"><div class="row cur">${curTiles()}</div></div>` : '';
+  kb.innerHTML = word + LAYOUTS[prefs().opts.layout].map(r => `<div class="kr">${r.map(k => {
     if (k === 'ENTER') return `<button class="key wide" data-k="ENTER">${h('kb.enter')}</button>`;
     if (k === 'BACK') return `<button class="key wide" data-k="BACK" aria-label="${h('kb.back')}">${BACK_SVG}</button>`;
     const v = st[k]!;
@@ -124,17 +132,23 @@ export function render(): void { renderChip(); renderStatus(); renderBoards(); r
 function shake(): void { document.querySelectorAll('.row.cur').forEach(r => { r.classList.remove('bad'); void (r as HTMLElement).offsetWidth; r.classList.add('bad'); }); }
 const reduced = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** A light update: only the rows being typed. */
+function renderWord(): void {
+  document.querySelectorAll('.row.cur').forEach(r => [...r.children].forEach((e, i) => { const t = curTile(i); e.textContent = t.c; e.className = t.cls; }));
+}
+
 async function submit(): Promise<void> {
   const s = setup();
   if (busy || over()) return;
-  if (cur.length < s.len) { toast(tx('msg.missing'), 1600); shake(); return; }
+  const gap = firstGap(cur), word = cur.letters;
+  if (gap >= 0) { cur = moveTo(cur, gap); renderWord(); toast(tx('msg.missing'), 1600); shake(); return; }
   const W = await guessList(s.lang, s.len);
-  if (!W && !answerList(s.lang, s.len).includes(cur)) { toast(tx('msg.dictErr'), 2600); shake(); return; }
-  if (W && !W.has(cur)) { toast(tx('msg.unknown'), 1600); shake(); return; }
-  if (G.guesses.includes(cur)) { toast(tx('msg.already'), 1600); shake(); return; }
-  if (prefs().opts.hard && !hardOk(G, cur)) { toast(tx('msg.hard'), 2400); shake(); return; }
+  if (!W && !answerList(s.lang, s.len).includes(word)) { toast(tx('msg.dictErr'), 2600); shake(); return; }
+  if (W && !W.has(word)) { toast(tx('msg.unknown'), 1600); shake(); return; }
+  if (G.guesses.includes(word)) { toast(tx('msg.already'), 1600); shake(); return; }
+  if (prefs().opts.hard && !hardOk(G, word)) { toast(tx('msg.hard'), 2400); shake(); return; }
   const before = solvedAt(G);
-  G.guesses.push(cur); touch(G); reveal = G.guesses.length - 1; cur = '';
+  G.guesses.push(word); touch(G); reveal = G.guesses.length - 1; clear();
   const after = solvedAt(G);
   render(); keep();
   busy = true;
@@ -154,11 +168,12 @@ function key(k: string): void {
   if (document.querySelector('.ov.on') || $('#game').hidden) return;
   if (k === 'ENTER') { void submit(); return; }
   if (over() || busy) return;
-  if (k === 'BACK') cur = cur.slice(0, -1);
-  else if (/^[A-Z]$/.test(k) && cur.length < setup().len) cur += k;
+  if (k === 'BACK') cur = erase(cur);
+  else if (k === 'LEFT') cur = moveTo(cur, cur.at - 1);
+  else if (k === 'RIGHT') cur = moveTo(cur, cur.at + 1);
+  else if (/^[A-Z]$/.test(k)) cur = typeLetter(cur, k);
   else return;
-  // A light update: only the rows being typed.
-  document.querySelectorAll('.row.cur').forEach(r => [...r.children].forEach((e, i) => { e.textContent = cur[i] || ''; e.classList.toggle('f', !!cur[i]); }));
+  renderWord();
 }
 
 /** Counts the game in its statistics (once). */
@@ -210,6 +225,7 @@ function helpHtml(): string {
     ${s.size > 1 ? `<p>${h('help.each')}</p>` : ''}
     <div class="ex">${[...ex].map((c, i) => `<div class="tile s${pat[i]}">${c}</div>`).join('')}</div>
     <ul class="legend"><li>${h('help.green')}</li><li>${h('help.yellow')}</li><li>${h('help.grey')}</li></ul>
+    <p>${h('help.edit')}</p>
     ${s.size > 1 ? `<p>${h('help.boards')}</p>` : ''}
     <p>${h('help.setup')}</p>
     <h3>${h('help.formations')}</h3><ul>${formations}</ul>
@@ -292,20 +308,20 @@ function newGame(): void {
   const g: Game = { answers: draw(answerList(s.lang, s.len), s.size, Math.random), guesses: [], done: false };
   touch(g);
   progress().games[gameKey(s)] = g;
-  G = g; cur = ''; keep(); render();
+  G = g; clear(); keep(); render();
 }
 function change(ch: Partial<{ lang: WordLang; size: Size; len: Len; mode: Mode; variant: Variant }>): void {
   const p = prefs();
   Object.assign(p, ch); touch(p);
-  G = currentGame(); cur = ''; keep(); render();
+  G = currentGame(); clear(); keep(); render();
   if (ch.lang) renderFooter(ch.lang);
 }
 /** The progress changed (another device, signing in or out): the game is drawn again. */
-export function reload(): void { G = currentGame(); cur = ''; render(); }
+export function reload(): void { G = currentGame(); clear(); render(); }
 
 /** Sets the game's handlers, once. */
 export function startGame(): void {
-  G = currentGame(); keep();
+  G = currentGame(); clear(); keep();
   $('#bSetup').addEventListener('click', openSetup);
   $('#bHelp').addEventListener('click', openHelp);
   $('#bStats').addEventListener('click', () => openStats());
@@ -340,7 +356,15 @@ export function startGame(): void {
     }
     newGame();
   });
-  $('#kb').addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-k]'); if (b) { key(b.dataset.k!); b.blur(); } });
+  // A tap on a tile of the word being typed puts the cursor there.
+  const place = (e: Event): boolean => {
+    const t = (e.target as Element).closest('.row.cur .tile');
+    if (!t || over() || busy) return false;
+    cur = moveTo(cur, [...t.parentElement!.children].indexOf(t)); renderWord();
+    return true;
+  };
+  $('#boards').addEventListener('click', place);
+  $('#kb').addEventListener('click', e => { if (place(e)) return; const b = (e.target as Element).closest<HTMLElement>('[data-k]'); if (b) { key(b.dataset.k!); b.blur(); } });
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'Escape' && $('#ov').classList.contains('on')) { close(); return; }
@@ -349,6 +373,8 @@ export function startGame(): void {
     if (t.closest?.('input,textarea,select,details')) return;
     if (e.key === 'Enter') { if (t.closest?.('button') && !t.closest('[data-k]')) return; e.preventDefault(); key('ENTER'); return; }
     if (e.key === 'Backspace') { e.preventDefault(); key('BACK'); return; }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.defaultPrevented && !t.closest?.('[data-app-switcher],[data-lang-picker],[role=menu]')) { e.preventDefault(); key(e.key === 'ArrowLeft' ? 'LEFT' : 'RIGHT'); return; }
+    if (e.key === ' ' && !t.closest?.('button,a,[role=menu]')) { e.preventDefault(); key('RIGHT'); return; }
     const c = e.key.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
     if (/^[A-Z]$/.test(c)) key(c);
   });

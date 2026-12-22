@@ -207,3 +207,9 @@ label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
 .toast.bad{background:#b3261e}
 .dlg .seg.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:2px}
 .dlg .seg.sizes button{padding:0 6px;white-space:nowrap}
+
+/* ---- The word being typed: the cursor, and with many boards the word shown large above the keys ---- */
+.row.cur .tile{cursor:pointer}
+.boards .row.cur .tile.at,.word .row.cur .tile.at{box-shadow:inset 0 0 0 2px var(--acc)}
+.word{--t:clamp(30px,calc((min(100vw,480px) - 24px)/(var(--L,5)*1.12)),38px);display:grid;justify-content:center}
+.word .tile{border-radius:7px}

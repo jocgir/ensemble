@@ -87,6 +87,7 @@
   "help.green": "<b>Grün</b>: richtiger Buchstabe, richtige Stelle.",
   "help.yellow": "<b>Gelb</b>: Der Buchstabe kommt im Wort vor, aber woanders.",
   "help.grey": "<b>Grau</b>: Der Buchstabe kommt nicht vor (oder nicht so oft).",
+  "help.edit": "Um einen Buchstaben zu korrigieren oder eine Lücke zu lassen, tippe auf ein Feld des aktuellen Worts: Der nächste Buchstabe kommt dorthin. Am Computer bewegen auch die Pfeiltasten ← und → den Cursor.",
   "help.boards": "Ein gelöstes Raster stoppt, die anderen laufen weiter. Jede Taste der Tastatur ist in kleine Felder geteilt, eins pro Raster, damit du auf einen Blick siehst, was du über jedes Wort weißt.",
   "help.setup": "Mit dem Knopf oben auf der Seite wählst du das Spiel: die Besetzung, die Wortlänge (4 bis 8 Buchstaben), den Modus und die Sprache der Wörter.",
   "help.formations": "Die Besetzungen",

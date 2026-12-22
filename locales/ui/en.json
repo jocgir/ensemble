@@ -87,6 +87,7 @@
   "help.green": "<b>Green</b>: right letter, right spot.",
   "help.yellow": "<b>Yellow</b>: the letter is in the word, elsewhere.",
   "help.grey": "<b>Grey</b>: the letter isn't there (or not that many times).",
+  "help.edit": "To fix a letter or leave a gap, tap a tile of the word you are typing: the next letter goes there. On a computer, the ← and → keys move the cursor too.",
   "help.boards": "A solved board stops; the others keep going. Each key on the keyboard is split into small squares, one per board, so you can see at a glance what you know about each word.",
   "help.setup": "The button at the top of the page chooses the game: the formation, the word length (4 to 8 letters), the mode and the language of the words.",
   "help.formations": "Formations",

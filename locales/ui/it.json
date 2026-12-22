@@ -87,6 +87,7 @@
   "help.green": "<b>Verde</b>: lettera giusta, al posto giusto.",
   "help.yellow": "<b>Giallo</b>: la lettera è nella parola, ma altrove.",
   "help.grey": "<b>Grigio</b>: la lettera non c’è (o non così tante volte).",
+  "help.edit": "Per correggere una lettera o lasciare uno spazio, tocca una casella della parola in corso: la prossima lettera andrà lì. Al computer, anche le frecce ← e → spostano il cursore.",
   "help.boards": "Una griglia risolta si ferma; le altre continuano. Ogni tasto della tastiera è diviso in piccole caselle, una per griglia, per vedere a colpo d’occhio cosa sai di ogni parola.",
   "help.setup": "Il pulsante in cima alla pagina sceglie la partita: la formazione, la lunghezza delle parole (da 4 a 8 lettere), la modalità e la lingua delle parole.",
   "help.formations": "Le formazioni",
