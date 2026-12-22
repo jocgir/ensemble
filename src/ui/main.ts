@@ -19,9 +19,20 @@ import { progress, onRemote, useAccount, forgetAccount } from './store.ts';
 const wordLang = () => progress().prefs?.lang ?? null;
 async function route(): Promise<void> {
   const q = new URLSearchParams(location.hash.slice(1));
-  if (q.has('signin')) { unmountAccount(); close(); void viewSignIn(); return; }
-  if (q.has('account')) { unmountSignIn(); close(); void viewAccount(); return; }
-  unmountSignIn(); unmountAccount();
+  if (q.has('signin')) {
+    unmountAccount();
+    close();
+    void viewSignIn();
+    return;
+  }
+  if (q.has('account')) {
+    unmountSignIn();
+    close();
+    void viewAccount();
+    return;
+  }
+  unmountSignIn();
+  unmountAccount();
   showGame();
   title();
   render();
@@ -34,14 +45,31 @@ async function session(): Promise<void> {
   renderTop();
   renderFooter(wordLang());
 }
-setRouter(() => { void route(); });
-addEventListener('hashchange', () => { void route(); });
-onRemote(() => { reload(); renderFooter(wordLang()); });
-whenSignedIn(() => { void session(); });
-whenSignedOut(() => { forgetAccount(); void session(); });
-whenSignedOutHere(() => { forgetAccount(); void session(); });
+setRouter(() => {
+  void route();
+});
+addEventListener('hashchange', () => {
+  void route();
+});
+onRemote(() => {
+  reload();
+  renderFooter(wordLang());
+});
+whenSignedIn(() => {
+  void session();
+});
+whenSignedOut(() => {
+  forgetAccount();
+  void session();
+});
+whenSignedOutHere(() => {
+  forgetAccount();
+  void session();
+});
 
-const describe = (): void => { document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description')); };
+const describe = (): void => {
+  document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description'));
+};
 await useLang(lang());
 const pwa = startPwa({ lang: lang(), name: 'Ensemble', classes: { button: 'btn sm', secondary: 'btn sm alt' } });
 // The language menus (the top bar's, the options'): the page is drawn again in the chosen language (the API answers in
@@ -66,4 +94,9 @@ startGame();
 void route();
 void session();
 // After signing in elsewhere (another tab, another app), coming back reads the session again.
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !known()?.signedIn && !isOffline()) { forget(); void session(); } });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !known()?.signedIn && !isOffline()) {
+    forget();
+    void session();
+  }
+});

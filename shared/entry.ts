@@ -16,9 +16,11 @@ const put = (s: string, i: number, c: string): string => s.slice(0, i) + c + s.s
  *  already placed are kept; over a letter, which it replaces, it goes on to the next tile. */
 export function typeLetter(e: Entry, c: string): Entry {
   if (e.at >= e.letters.length) return e;
-  const gap = e.letters[e.at] === ' ', letters = put(e.letters, e.at, c);
+  const gap = e.letters[e.at] === ' ',
+    letters = put(e.letters, e.at, c);
   if (!gap) return { letters, at: e.at + 1 };
-  const after = letters.indexOf(' ', e.at), first = after < 0 ? letters.indexOf(' ') : after;
+  const after = letters.indexOf(' ', e.at),
+    first = after < 0 ? letters.indexOf(' ') : after;
   return { letters, at: first < 0 ? letters.length : first };
 }
 

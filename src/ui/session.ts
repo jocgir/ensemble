@@ -25,15 +25,29 @@ export const loginUrl = (): string => {
 /** The session's cookie is for the shared domain (descaps.ca): on another address (pages.dev), go to Ensemble's own. */
 const sameDomain = (url: string): boolean => {
   const tail = (x: string) => x.split('.').slice(-2).join('.');
-  try { return tail(new URL(url).hostname) === tail(location.hostname); } catch { return false; }
+  try {
+    return tail(new URL(url).hostname) === tail(location.hostname);
+  } catch {
+    return false;
+  }
 };
 /** Locally (npm run dev) or on a preview (« <branch>.ensemble-xyz.pages.dev »), the page stays where it is: a preview
  *  is there to be tried, without the shared domain's session. */
-const local = (): boolean => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
-  || /^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname);
+const local = (): boolean =>
+  /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /^[^.]+\.[^.]+\.pages\.dev$/.test(location.hostname);
 
 /** Signed out, offline and never signed in here: nobody, and no sign-in offered until the network is back. */
-const NOBODY: SessionView = { enabled: false, site: null, signedIn: false, email: null, lang: null, password: false, needsEmail: false, image: null, account: null };
+const NOBODY: SessionView = {
+  enabled: false,
+  site: null,
+  signedIn: false,
+  email: null,
+  lang: null,
+  password: false,
+  needsEmail: false,
+  image: null,
+  account: null,
+};
 
 /**
  * The session: 'away' when the page is leaving (to Ensemble's own address, or to the account page), else the session
@@ -43,37 +57,54 @@ export async function getSession(): Promise<SessionView | 'away'> {
   if (session) return session;
   let s = await api<SessionView>('GET', '/session').catch(() => null);
   if (!s) {
-    try { s = JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch { s = null; }
+    try {
+      s = JSON.parse(localStorage.getItem(KEEP) || 'null');
+    } catch {
+      s = null;
+    }
     offline = true;
     s ??= NOBODY;
   } else {
     offline = false;
-    try { if (s.signedIn) localStorage.setItem(KEEP, JSON.stringify(s)); else localStorage.removeItem(KEEP); } catch {}
+    try {
+      if (s.signedIn) localStorage.setItem(KEEP, JSON.stringify(s));
+      else localStorage.removeItem(KEEP);
+    } catch {}
   }
   if (!offline && s.site && !local() && !sameDomain(s.site) && new URL(s.site).origin !== location.origin) {
-    location.replace(s.site + '/' + location.hash); return 'away';
+    location.replace(s.site + '/' + location.hash);
+    return 'away';
   }
   // Signed in: without a lang cookie, the language chosen on the account (on another device) wins over the browser's.
   if (s.signedIn && choose(s.lang) !== lang()) await useLang(choose(s.lang));
   session = s;
   // An old account without a confirmed address: first, add one (the account page says why).
-  if (!offline && s.signedIn && s.needsEmail && !/^#(account|signin)\b/.test(location.hash)) { location.hash = 'account'; return 'away'; }
+  if (!offline && s.signedIn && s.needsEmail && !/^#(account|signin)\b/.test(location.hash)) {
+    location.hash = 'account';
+    return 'away';
+  }
   return s;
 }
 /** The session already read, if any. */
 export const known = (): SessionView | null => session;
 /** Forgets the session read: the next getSession() asks again (after signing in or out, or a change on the account). */
-export const forget = (): void => { session = null; };
+export const forget = (): void => {
+  session = null;
+};
 
 let onSignOut: () => void = () => {};
 /** What else signing out clears (the progress kept on this device: store.ts). */
-export const whenSignedOut = (fn: () => void): void => { onSignOut = fn; };
+export const whenSignedOut = (fn: () => void): void => {
+  onSignOut = fn;
+};
 
 /** Signs out of every app of descaps.ca (the server removes the cookie for the whole domain and this host), then back
  *  to the game. This device forgets its copy of the session and of the account's progress. */
 export async function signOutNow(): Promise<void> {
   await signOut('/api/auth');
-  try { localStorage.removeItem(KEEP); } catch {}
+  try {
+    localStorage.removeItem(KEEP);
+  } catch {}
   session = null;
   onSignOut();
   go('');
@@ -90,6 +121,12 @@ document.addEventListener('click', e => {
  *  account and Sign out; signed out, why and where to sign in (when offered). Offline or without accounts, nothing. */
 export function accountSlot(): string {
   if (offline || !session) return '';
-  if (session.signedIn) return accountMenu({ lang: lang(), image: session.image, email: session.email, account: { href: '#account', current: /^#account\b/.test(location.hash) } });
+  if (session.signedIn)
+    return accountMenu({
+      lang: lang(),
+      image: session.image,
+      email: session.email,
+      account: { href: '#account', current: /^#account\b/.test(location.hash) },
+    });
   return session.enabled ? signInMenu({ lang: lang(), href: loginUrl(), note: tx('nav.why') }) : '';
 }

@@ -6,8 +6,22 @@
 // - statistics: the one that counts more games (counts only grow), then the newer;
 // - preferences: the newer.
 // sanitize() reads untrusted JSON (the server's request body, an old browser copy) and keeps only valid entries.
-import { isGameKey, isLen, isMode, isSize, isVariant, isWordLang, parseKey, type Game, type Len, type Mode, type Size,
-  type Stats, type Variant, type WordLang } from './game.ts';
+import {
+  isGameKey,
+  isLen,
+  isMode,
+  isSize,
+  isVariant,
+  isWordLang,
+  parseKey,
+  type Game,
+  type Len,
+  type Mode,
+  type Size,
+  type Stats,
+  type Variant,
+  type WordLang,
+} from './game.ts';
 
 export interface Options {
   /** Show above each board how many words still fit. */
@@ -18,7 +32,11 @@ export interface Options {
   layout: 'qwerty' | 'azerty';
 }
 export interface Prefs {
-  lang: WordLang; size: Size; len: Len; mode: Mode; variant: Variant;
+  lang: WordLang;
+  size: Size;
+  len: Len;
+  mode: Mode;
+  variant: Variant;
   opts: Options;
   /** The help was shown once. */
   seen: boolean;
@@ -37,29 +55,42 @@ export const emptyProgress = (): Progress => ({ games: {}, stats: {}, prefs: nul
 export const MAX_ENTRIES = 2 * 5 * 5 * 2 * 2;
 const MAX_GUESSES = 30;
 
-const int = (x: unknown, max = 1e9): number | null => (Number.isInteger(x) && (x as number) >= 0 && (x as number) <= max ? x as number : null);
+const int = (x: unknown, max = 1e9): number | null =>
+  Number.isInteger(x) && (x as number) >= 0 && (x as number) <= max ? (x as number) : null;
 const time = (x: unknown): number => (typeof x === 'number' && Number.isFinite(x) && x > 0 ? Math.floor(x) : 0);
-const obj = (x: unknown): Record<string, unknown> | null => (x && typeof x === 'object' && !Array.isArray(x) ? x as Record<string, unknown> : null);
+const obj = (x: unknown): Record<string, unknown> | null =>
+  x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null;
 
 /** A game, if it is one of this kind (its words have the key's count and length), else null. */
 export function cleanGame(key: string, raw: unknown): Game | null {
-  const k = parseKey(key), o = obj(raw);
+  const k = parseKey(key),
+    o = obj(raw);
   if (!k || !o || !Array.isArray(o.answers) || !Array.isArray(o.guesses)) return null;
   const word = (w: unknown): w is string => typeof w === 'string' && w.length === k.len && /^[A-Z]+$/.test(w);
   if (o.answers.length !== k.size || !o.answers.every(word) || new Set(o.answers).size !== k.size) return null;
   if (o.guesses.length > MAX_GUESSES || !o.guesses.every(word)) return null;
   const g: Game = { answers: [...o.answers], guesses: [...o.guesses], done: o.done === true, t: time(o.t) };
-  if (k.mode === 'daily') { const d = int(o.day, 1e6); if (!d) return null; g.day = d; }
+  if (k.mode === 'daily') {
+    const d = int(o.day, 1e6);
+    if (!d) return null;
+    g.day = d;
+  }
   return g;
 }
 /** Statistics, cleaned (counts are whole numbers, wins never more than games), or null. */
 export function cleanStats(raw: unknown): Stats | null {
   const o = obj(raw);
   if (!o) return null;
-  const played = int(o.played), won = int(o.won), streak = int(o.streak), best = int(o.best);
+  const played = int(o.played),
+    won = int(o.won),
+    streak = int(o.streak),
+    best = int(o.best);
   if (played === null || won === null || streak === null || best === null || won > played) return null;
   const dist: Record<string, number> = {};
-  for (const [n, v] of Object.entries(obj(o.dist) || {})) { const c = int(v); if (c && int(+n, MAX_GUESSES) && +n > 0) dist[String(+n)] = c; }
+  for (const [n, v] of Object.entries(obj(o.dist) || {})) {
+    const c = int(v);
+    if (c && int(+n, MAX_GUESSES) && +n > 0) dist[String(+n)] = c;
+  }
   const last = o.last == null ? null : int(o.last, 1e6);
   const st: Stats = { played, won, streak, best, dist, last, t: time(o.t) };
   const lr = int(o.lastResult, MAX_GUESSES);
@@ -70,15 +101,30 @@ export function cleanPrefs(raw: unknown): Prefs | null {
   const o = obj(raw);
   if (!o || !isWordLang(o.lang) || !isSize(o.size) || !isLen(o.len) || !isMode(o.mode) || !isVariant(o.variant)) return null;
   const op = obj(o.opts) || {};
-  return { lang: o.lang, size: o.size, len: o.len, mode: o.mode, variant: o.variant,
+  return {
+    lang: o.lang,
+    size: o.size,
+    len: o.len,
+    mode: o.mode,
+    variant: o.variant,
     opts: { count: op.count === true, hard: op.hard === true, layout: op.layout === 'azerty' ? 'azerty' : 'qwerty' },
-    seen: o.seen === true || o.seen === 1, t: time(o.t) };
+    seen: o.seen === true || o.seen === 1,
+    t: time(o.t),
+  };
 }
 /** Untrusted JSON as progress: invalid entries are dropped, and at most MAX_ENTRIES of each kind are kept. */
 export function sanitize(raw: unknown): Progress {
-  const o = obj(raw) || {}, out = emptyProgress();
-  for (const [k, v] of Object.entries(obj(o.games) || {}).slice(0, MAX_ENTRIES)) { const g = cleanGame(k, v); if (g) out.games[k] = g; }
-  for (const [k, v] of Object.entries(obj(o.stats) || {}).slice(0, MAX_ENTRIES)) { if (!isGameKey(k)) continue; const s = cleanStats(v); if (s) out.stats[k] = s; }
+  const o = obj(raw) || {},
+    out = emptyProgress();
+  for (const [k, v] of Object.entries(obj(o.games) || {}).slice(0, MAX_ENTRIES)) {
+    const g = cleanGame(k, v);
+    if (g) out.games[k] = g;
+  }
+  for (const [k, v] of Object.entries(obj(o.stats) || {}).slice(0, MAX_ENTRIES)) {
+    if (!isGameKey(k)) continue;
+    const s = cleanStats(v);
+    if (s) out.stats[k] = s;
+  }
   out.prefs = cleanPrefs(o.prefs);
   return out;
 }
@@ -95,7 +141,7 @@ export function pickGame(a: Game, b: Game): Game {
 }
 /** The statistics to keep, of two devices' copies. */
 export const pickStats = (a: Stats, b: Stats): Stats =>
-  a.played !== b.played ? (a.played > b.played ? a : b) : ((b.t ?? 0) > (a.t ?? 0) ? b : a);
+  a.played !== b.played ? (a.played > b.played ? a : b) : (b.t ?? 0) > (a.t ?? 0) ? b : a;
 export const pickPrefs = (a: Prefs | null, b: Prefs | null): Prefs | null => (!a ? b : !b ? a : b.t > a.t ? b : a);
 
 /** Two copies merged, entry by entry. */
@@ -113,7 +159,10 @@ export function fromV1(raw: unknown): Progress | null {
   if (!o) return null;
   const fix = (m: unknown): Record<string, unknown> => {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(obj(m) || {})) { const q = k.split('-'); out[q.length === 4 ? `${q[0]}-${q[1]}-5-${q[2]}-${q[3]}` : k] = v; }
+    for (const [k, v] of Object.entries(obj(m) || {})) {
+      const q = k.split('-');
+      out[q.length === 4 ? `${q[0]}-${q[1]}-5-${q[2]}-${q[3]}` : k] = v;
+    }
     return out;
   };
   const p = sanitize({ games: fix(o.games), stats: fix(o.stats), prefs: { ...o, len: o.len ?? 5, t: 0 } });

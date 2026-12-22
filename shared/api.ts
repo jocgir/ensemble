@@ -1,8 +1,13 @@
 // The API's response types, shared by the server and the page.
 import type { Progress } from './progress.ts';
 
-export interface Ok { ok: true }
-export interface ErrorResponse { error: string; code: string }
+export interface Ok {
+  ok: true;
+}
+export interface ErrorResponse {
+  error: string;
+  code: string;
+}
 
 /** GET /api/session */
 export interface SessionView {
