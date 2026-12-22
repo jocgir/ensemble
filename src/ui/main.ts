@@ -4,6 +4,7 @@
 import { langOf } from 'descaps-common/i18n';
 import { bindLangPickers } from 'descaps-common/ui';
 import { bindAppSwitchers } from 'descaps-common/ui/apps';
+import { bindAccountMenus } from 'descaps-common/ui/account-menu';
 import { startPwa } from 'descaps-common/ui/pwa';
 import { setRouter, redraw } from './nav.ts';
 import { lang, setLang, useLang, tx } from './lang.ts';
@@ -18,7 +19,6 @@ import { progress, onRemote, useAccount, forgetAccount } from './store.ts';
 const wordLang = () => progress().prefs?.lang ?? null;
 async function route(): Promise<void> {
   const q = new URLSearchParams(location.hash.slice(1));
-  for (const m of document.querySelectorAll<HTMLDetailsElement>('details.menu[open]')) m.open = false;
   if (q.has('signin')) { unmountAccount(); close(); void viewSignIn(); return; }
   if (q.has('account')) { unmountSignIn(); close(); void viewAccount(); return; }
   unmountSignIn(); unmountAccount();
@@ -38,7 +38,7 @@ setRouter(() => { void route(); });
 addEventListener('hashchange', () => { void route(); });
 onRemote(() => { reload(); renderFooter(wordLang()); });
 whenSignedIn(() => { void session(); });
-whenSignedOut(() => { forgetAccount(); renderTop(); renderFooter(wordLang()); });
+whenSignedOut(() => { forgetAccount(); void session(); });
 whenSignedOutHere(() => { forgetAccount(); void session(); });
 
 const describe = (): void => { document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description')); };
@@ -47,6 +47,7 @@ const pwa = startPwa({ lang: lang(), name: 'Ensemble', classes: { button: 'btn s
 // The language menus (the top bar's, the options'): the page is drawn again in the chosen language (the API answers in
 // it too). Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
 bindAppSwitchers();
+bindAccountMenus();
 bindLangPickers(async l => {
   await setLang(l);
   pwa.setLang(l, 'Ensemble');

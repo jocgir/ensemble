@@ -8,8 +8,6 @@
   "common.serverDown": "Il server non risponde. Controlla la connessione e riprova.",
   "common.close": "Chiudi",
   "nav.account": "Il mio account",
-  "nav.accountMenu": "Menu dell’account",
-  "nav.signOut": "Esci",
   "nav.login": "Accedi",
   "nav.why": "Accedi per ritrovare partite e statistiche su tutti i tuoi dispositivi. Lo stesso account di Potluck, Pigeon, Pie e Pep.",
   "home.noLogin": "L’accesso non è disponibile su questo server.",
