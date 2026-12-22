@@ -58,7 +58,7 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `src/ui/*.ts` | L'interface : le jeu et ses fenêtres (`game`), les mots (`words`), la progression et sa synchronisation (`store`), la session et le menu du compte (`session`), la connexion et le compte (`signin`, `account`), le cadre (`layout`), les langues (`lang`) ; `main.ts` démarre le tout. `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
 | `functions/api/[[path]].ts` | Le routeur de l'API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), avec une taille maximale |
 | `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
-| `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
+| `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), le mot en cours de saisie (`entry`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
 | `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
 | `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
@@ -99,6 +99,7 @@ npm test
 npm run typecheck
 ```
 
+- `test/entry.test.ts` : le mot en cours de saisie : le curseur, les trous, l'effacement.
 - `test/game.test.ts` : les couleurs, le tirage du jour identique à celui d'avant (chaque langue, formation, longueur et variante), le Solo, le nombre d'essais, le mode difficile, le clavier et les statistiques.
 - `test/progress.test.ts` : ce qui est accepté, la fusion de deux appareils, la reprise des données de la première version.
 - `test/i18n.test.ts` : les catalogues complets et valides dans chaque langue, traduits, et l'app s'appelle Ensemble partout.

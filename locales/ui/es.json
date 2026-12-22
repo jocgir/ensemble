@@ -87,6 +87,7 @@
   "help.green": "<b>Verde</b>: letra correcta, en su sitio.",
   "help.yellow": "<b>Amarillo</b>: la letra está en la palabra, en otro sitio.",
   "help.grey": "<b>Gris</b>: la letra no está (o no tantas veces).",
+  "help.edit": "Para corregir una letra o dejar un hueco, toca una casilla de la palabra en curso: la próxima letra irá ahí. En el ordenador, las flechas ← y → también mueven el cursor.",
   "help.boards": "Un tablero resuelto se detiene; los demás siguen. Cada tecla del teclado se divide en casillas pequeñas, una por tablero, para ver de un vistazo lo que sabes de cada palabra.",
   "help.setup": "El botón de arriba de la página elige la partida: la formación, la longitud de las palabras (de 4 a 8 letras), el modo y el idioma de las palabras.",
   "help.formations": "Las formaciones",

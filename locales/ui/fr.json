@@ -87,6 +87,7 @@
   "help.green": "<b>Vert</b> : bonne lettre, bonne place.",
   "help.yellow": "<b>Jaune</b> : la lettre est dans le mot, ailleurs.",
   "help.grey": "<b>Gris</b> : la lettre n'y est pas (ou pas autant de fois).",
+  "help.edit": "Pour corriger une lettre ou laisser un trou, touchez une case du mot en cours : la prochaine lettre ira là. À l’ordinateur, les flèches ← et → déplacent aussi le curseur.",
   "help.boards": "Une grille trouvée s'arrête ; les autres continuent. Chaque touche du clavier est découpée en petites cases, une par grille, pour voir d'un coup d'œil ce que vous savez de chaque mot.",
   "help.setup": "Le bouton en haut de la page choisit la partie : la formation, la longueur des mots (de 4 à 8 lettres), le mode et la langue des mots.",
   "help.formations": "Les formations",

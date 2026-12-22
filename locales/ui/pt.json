@@ -87,6 +87,7 @@
   "help.green": "<b>Verde</b>: letra certa, no lugar certo.",
   "help.yellow": "<b>Amarelo</b>: a letra está na palavra, em outro lugar.",
   "help.grey": "<b>Cinza</b>: a letra não está lá (ou não tantas vezes).",
+  "help.edit": "Para corrigir uma letra ou deixar um espaço, toque numa casa da palavra em curso: a próxima letra vai para lá. No computador, as setas ← e → também movem o cursor.",
   "help.boards": "Uma grade resolvida para; as outras continuam. Cada tecla do teclado é dividida em quadradinhos, um por grade, para você ver num relance o que sabe de cada palavra.",
   "help.setup": "O botão no topo da página escolhe a partida: a formação, o tamanho das palavras (de 4 a 8 letras), o modo e o idioma das palavras.",
   "help.formations": "As formações",
