@@ -371,12 +371,15 @@ export function startGame(): void {
     if ($('#ov').classList.contains('on') || $('#game').hidden) return;
     const t = e.target as Element;
     if (t.closest?.('input,textarea,select,details')) return;
+    // Typing leaves the button that has the focus (closing a dialog gives it back to the one that opened it): Enter
+    // then plays the word instead of pressing that button again.
+    const type = (c: string): void => { t.closest?.<HTMLElement>('button')?.blur(); key(c); };
     if (e.key === 'Enter') { if (t.closest?.('button') && !t.closest('[data-k]')) return; e.preventDefault(); key('ENTER'); return; }
-    if (e.key === 'Backspace') { e.preventDefault(); key('BACK'); return; }
-    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.defaultPrevented && !t.closest?.('[data-app-switcher],[data-lang-picker],[role=menu]')) { e.preventDefault(); key(e.key === 'ArrowLeft' ? 'LEFT' : 'RIGHT'); return; }
+    if (e.key === 'Backspace') { e.preventDefault(); type('BACK'); return; }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.defaultPrevented && !t.closest?.('[data-app-switcher],[data-lang-picker],[role=menu]')) { e.preventDefault(); type(e.key === 'ArrowLeft' ? 'LEFT' : 'RIGHT'); return; }
     if (e.key === ' ' && !t.closest?.('button,a,[role=menu]')) { e.preventDefault(); key('RIGHT'); return; }
     const c = e.key.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-    if (/^[A-Z]$/.test(c)) key(c);
+    if (/^[A-Z]$/.test(c)) type(c);
   });
   addEventListener('resize', () => { if (String(cols()) !== $('#boards').style.getPropertyValue('--cols')) renderBoards(); });
   // A new day while the page stays open: today's challenge.
