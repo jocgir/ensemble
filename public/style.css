@@ -155,7 +155,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  --t: clamp(24px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 290px) / (var(--rows) * 2 + 1))), 44px);
+  --want: clamp(24px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 290px) / (var(--rows) * 2 + 1))), 44px);
 }
 .board {
   background: var(--card);
@@ -624,14 +624,14 @@ body.big {
 }
 .boards {
   grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
-  --t: clamp(24px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 290px) / (var(--rows) * var(--brows, 2) + 1))), 44px);
+  --want: clamp(24px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 290px) / (var(--rows) * var(--brows, 2) + 1))), 44px);
 }
 .boards.duo {
-  --t: clamp(26px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 300px) / (var(--rows) + 1))), 48px);
+  --want: clamp(26px, min(calc((min(100vw, 780px) - 92px) / 10.6), calc((100dvh - 300px) / (var(--rows) + 1))), 48px);
 }
 .boards.big {
   gap: 6px;
-  --t: clamp(13px, calc((min(100vw, 1100px) - 30px - var(--cols) * 18px) / (var(--cols) * 5.45)), 34px);
+  --want: clamp(13px, calc((min(100vw, 1100px) - 30px - var(--cols) * 18px) / (var(--cols) * 5.45)), 34px);
 }
 .boards.big .board {
   padding: 4px 4px 6px;
@@ -708,7 +708,7 @@ body.big {
     display: none;
   }
   .boards.big {
-    --t: clamp(12px, calc((100vw - 24px - var(--cols) * 13px) / (var(--cols) * 5.3)), 30px);
+    --want: clamp(12px, calc((100vw - 24px - var(--cols) * 13px) / (var(--cols) * 5.3)), 30px);
     gap: 4px;
   }
   .res.big {
@@ -756,17 +756,17 @@ body.big {
   grid-template-columns: repeat(var(--L, 5), var(--t));
 }
 .boards {
-  --t: clamp(
+  --want: clamp(
     20px,
     min(calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), calc((100dvh - 290px) / (var(--rows) * var(--brows, 2) + 1))),
     44px
   );
 }
 .boards.duo {
-  --t: clamp(22px, min(calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), calc((100dvh - 300px) / (var(--rows) + 1))), 48px);
+  --want: clamp(22px, min(calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), calc((100dvh - 300px) / (var(--rows) + 1))), 48px);
 }
 .boards.big {
-  --t: clamp(11px, calc((min(100vw, 1100px) - 30px - var(--cols) * 18px) / (var(--cols) * (var(--L, 5) + 0.45))), 34px);
+  --want: clamp(11px, calc((min(100vw, 1100px) - 30px - var(--cols) * 18px) / (var(--cols) * (var(--L, 5) + 0.45))), 34px);
 }
 #len button {
   padding: 0 9px;
@@ -774,7 +774,7 @@ body.big {
 }
 @media (max-width: 520px) {
   .boards.big {
-    --t: clamp(11px, calc((100vw - 24px - var(--cols) * 13px) / (var(--cols) * (var(--L, 5) + 0.3))), 30px);
+    --want: clamp(11px, calc((100vw - 24px - var(--cols) * 13px) / (var(--cols) * (var(--L, 5) + 0.3))), 30px);
   }
   #len button {
     padding: 0 6px;
@@ -783,10 +783,10 @@ body.big {
 }
 /* ---- sans lignes vides : la taille des cases ne dépend que de la largeur ---- */
 .boards {
-  --t: clamp(20px, calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), 44px);
+  --want: clamp(20px, calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), 44px);
 }
 .boards.duo {
-  --t: clamp(22px, calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), 48px);
+  --want: clamp(22px, calc((min(100vw, 780px) - 92px) / (var(--L, 5) * 2.12)), 48px);
 }
 
 /* ---- Compact top bar: the logo, one button for the game being played, and icons ---- */
@@ -946,7 +946,7 @@ header.top {
 .boards.solo {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  --t: clamp(34px, min(calc((min(100vw, 780px) - 60px) / (var(--L, 5) * 1.15)), calc((100dvh - 330px) / (var(--rows) * 1.12))), 62px);
+  --want: clamp(34px, min(calc((min(100vw, 780px) - 60px) / (var(--L, 5) * 1.15)), calc((100dvh - 330px) / (var(--rows) * 1.12))), 62px);
 }
 .boards.solo .board {
   width: fit-content;
@@ -1172,4 +1172,44 @@ label.f {
 }
 .word .tile {
   border-radius: 7px;
+}
+
+/* ---- The tiles never stick out of their board: --want is the size a formation would like, --fit the largest that fits
+   the board's width (100cqw, the game's; the gaps between boards --bgap, the board's padding --bp, the gaps --tg) ---- */
+#game {
+  container-type: inline-size;
+}
+.boards {
+  --bgap: 10px;
+  --bp: 8px;
+  --tg: 4px;
+  --fit: calc(
+    (((100cqw - (var(--cols, 2) - 1) * var(--bgap)) / var(--cols, 2)) - 2 * var(--bp) - (var(--L, 5) - 1) * var(--tg)) /
+    var(--L, 5) -
+    0.1px
+  );
+  --t: min(var(--fit), var(--want));
+}
+.boards.solo {
+  --bp: 12px;
+  --tg: 6px;
+}
+.boards.big {
+  --bgap: 6px;
+  --bp: 4px;
+  --tg: 2px;
+}
+@media (max-width: 520px) {
+  .boards:not(.solo, .big) {
+    --bgap: 7px;
+    --bp: 5px;
+    --tg: 3px;
+  }
+  .boards.big {
+    --bgap: 4px;
+  }
+}
+/* Duo with long words on a narrow screen: one board above the other, as large as the height allows. */
+.boards.duo.stack {
+  --want: clamp(20px, calc((100dvh - 330px) / (var(--rows) * 2) - 3px), 40px);
 }
