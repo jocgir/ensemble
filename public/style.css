@@ -28,7 +28,7 @@ h1{font:900 34px/1.05 Rubik,sans-serif;margin:0;letter-spacing:-.5px}
 .seg button[aria-pressed=true]{background:#fff;color:#1b2894}
 .info{margin-left:auto;color:#d9dcff;font-size:14px;display:flex;gap:10px;align-items:center}
 .new{border:0;background:var(--acc);color:#fff;font-weight:700;height:38px;padding:0 14px;border-radius:10px}
-.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--t:clamp(24px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 290px)/(var(--rows)*2 + 1))),44px)}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--want:clamp(24px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 290px)/(var(--rows)*2 + 1))),44px)}
 .board{background:var(--card);border-radius:16px;padding:8px 8px 10px;position:relative;box-shadow:0 6px 0 var(--bg2);transition:opacity .3s}
 .bh{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--soft);height:22px;padding:0 2px 4px}
 .bh b{font-weight:800;color:var(--ink)}
@@ -102,9 +102,9 @@ footer a{color:#fff}
 .wrap{max-width:var(--maxw,780px)}
 body.big{--maxw:1100px}
 .boards{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));
-  --t:clamp(24px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 290px)/(var(--rows)*var(--brows,2) + 1))),44px)}
-.boards.duo{--t:clamp(26px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 300px)/(var(--rows) + 1))),48px)}
-.boards.big{gap:6px;--t:clamp(13px,calc((min(100vw,1100px) - 30px - var(--cols)*18px)/(var(--cols)*5.45)),34px)}
+  --want:clamp(24px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 290px)/(var(--rows)*var(--brows,2) + 1))),44px)}
+.boards.duo{--want:clamp(26px,min(calc((min(100vw,780px) - 92px)/10.6),calc((100dvh - 300px)/(var(--rows) + 1))),48px)}
+.boards.big{gap:6px;--want:clamp(13px,calc((min(100vw,1100px) - 30px - var(--cols)*18px)/(var(--cols)*5.45)),34px)}
 .boards.big .board{padding:4px 4px 6px;border-radius:10px;box-shadow:0 4px 0 var(--bg2)}
 .boards.big .grid,.boards.big .row{gap:2px}
 .boards.big .bh{font-size:11px;height:17px;padding:0 1px 2px}
@@ -119,19 +119,19 @@ body.big{--maxw:1100px}
 .lang{width:auto;padding:0 12px;font-weight:800;font-size:15px;letter-spacing:.5px}
 .res.big{grid-template-columns:repeat(4,minmax(0,1fr))}
 .res.big a{padding:7px 8px;font-size:13px;letter-spacing:.5px;flex-direction:column;align-items:flex-start}
-@media(max-width:520px){#size button{padding:0 8px}#size button small{display:none}.boards.big{--t:clamp(12px,calc((100vw - 24px - var(--cols)*13px)/(var(--cols)*5.3)),30px);gap:4px}.res.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#size button{padding:0 8px}#size button small{display:none}.boards.big{--want:clamp(12px,calc((100vw - 24px - var(--cols)*13px)/(var(--cols)*5.3)),30px);gap:4px}.res.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){header{gap:6px}.logo{gap:7px}.ico{width:38px;height:38px;border-radius:10px}.ico svg{width:20px;height:20px}.lang{padding:0 9px;font-size:13px}
 .bar{gap:5px;margin:8px 0 6px}.seg{border-radius:10px;padding:2px}.seg button,#size button{height:32px;padding:0 8px;font-size:13px;border-radius:8px}}
 /* ---- longueur des mots variable (--L) ---- */
 .row{grid-template-columns:repeat(var(--L,5),var(--t))}
-.boards{--t:clamp(20px,min(calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),calc((100dvh - 290px)/(var(--rows)*var(--brows,2) + 1))),44px)}
-.boards.duo{--t:clamp(22px,min(calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),calc((100dvh - 300px)/(var(--rows) + 1))),48px)}
-.boards.big{--t:clamp(11px,calc((min(100vw,1100px) - 30px - var(--cols)*18px)/(var(--cols)*(var(--L,5) + .45))),34px)}
+.boards{--want:clamp(20px,min(calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),calc((100dvh - 290px)/(var(--rows)*var(--brows,2) + 1))),44px)}
+.boards.duo{--want:clamp(22px,min(calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),calc((100dvh - 300px)/(var(--rows) + 1))),48px)}
+.boards.big{--want:clamp(11px,calc((min(100vw,1100px) - 30px - var(--cols)*18px)/(var(--cols)*(var(--L,5) + .45))),34px)}
 #len button{padding:0 9px;min-width:30px}
-@media(max-width:520px){.boards.big{--t:clamp(11px,calc((100vw - 24px - var(--cols)*13px)/(var(--cols)*(var(--L,5) + .3))),30px)}#len button{padding:0 6px;min-width:24px}}
+@media(max-width:520px){.boards.big{--want:clamp(11px,calc((100vw - 24px - var(--cols)*13px)/(var(--cols)*(var(--L,5) + .3))),30px)}#len button{padding:0 6px;min-width:24px}}
 /* ---- sans lignes vides : la taille des cases ne dépend que de la largeur ---- */
-.boards{--t:clamp(20px,calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),44px)}
-.boards.duo{--t:clamp(22px,calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),48px)}
+.boards{--want:clamp(20px,calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),44px)}
+.boards.duo{--want:clamp(22px,calc((min(100vw,780px) - 92px)/(var(--L,5)*2.12)),48px)}
 
 /* ---- Compact top bar: the logo, one button for the game being played, and icons ---- */
 :root{--tint:var(--empty);--edge:var(--bg)}
@@ -158,7 +158,7 @@ header.top{flex-wrap:nowrap;gap:8px}
 @media(max-width:420px){.chip{gap:4px;padding:0 8px 0 11px}.chip .d2,.chip .wl{display:none}.chip b{flex:none}}
 
 /* ---- Solo: one board, larger tiles, with the empty rows ---- */
-.boards.solo{grid-template-columns:minmax(0,1fr);justify-items:center;--t:clamp(34px,min(calc((min(100vw,780px) - 60px)/(var(--L,5)*1.15)),calc((100dvh - 330px)/(var(--rows)*1.12))),62px)}
+.boards.solo{grid-template-columns:minmax(0,1fr);justify-items:center;--want:clamp(34px,min(calc((min(100vw,780px) - 60px)/(var(--L,5)*1.15)),calc((100dvh - 330px)/(var(--rows)*1.12))),62px)}
 .boards.solo .board{width:fit-content;padding:12px}
 .boards.solo .grid,.boards.solo .row{gap:6px}
 .boards.solo .bh{justify-content:flex-end}
@@ -213,3 +213,15 @@ label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
 .boards .row.cur .tile.at,.word .row.cur .tile.at{box-shadow:inset 0 0 0 2px var(--acc)}
 .word{--t:clamp(30px,calc((min(100vw,480px) - 24px)/(var(--L,5)*1.12)),38px);display:grid;justify-content:center}
 .word .tile{border-radius:7px}
+
+/* ---- The tiles never stick out of their board: --want is the size a formation would like, --fit the largest that fits
+   the board's width (100cqw, the game's; the gaps between boards --bgap, the board's padding --bp, the gaps --tg) ---- */
+#game{container-type:inline-size}
+.boards{--bgap:10px;--bp:8px;--tg:4px;
+  --fit:calc((((100cqw - (var(--cols,2) - 1)*var(--bgap))/var(--cols,2)) - 2*var(--bp) - (var(--L,5) - 1)*var(--tg))/var(--L,5) - .1px);
+  --t:min(var(--fit),var(--want))}
+.boards.solo{--bp:12px;--tg:6px}
+.boards.big{--bgap:6px;--bp:4px;--tg:2px}
+@media(max-width:520px){.boards:not(.solo,.big){--bgap:7px;--bp:5px;--tg:3px}.boards.big{--bgap:4px}}
+/* Duo with long words on a narrow screen: one board above the other, as large as the height allows. */
+.boards.duo.stack{--want:clamp(20px,calc((100dvh - 330px)/(var(--rows)*2) - 3px),40px)}

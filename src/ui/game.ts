@@ -51,8 +51,16 @@ const curTiles = (): string => [...cur.letters].map((_, i) => { const t = curTil
 const rows = (): number => { const s = setup(); return maxRows(s.size, s.len, s.variant); };
 const over = (): boolean => isOver(G, rows());
 const big = (): boolean => setup().size >= 8;
-/** The boards' columns: 8 and 16 boards in 4 columns, except on a narrow screen with long words. */
-const cols = (): number => { const { size, len } = setup(); return size === 1 ? 1 : size <= 4 ? 2 : (innerWidth < 600 && len >= 7 ? 2 : 4); };
+/** A narrow screen with long words: the boards go on fewer columns. */
+const tight = (): boolean => innerWidth < 600 && setup().len >= 7;
+/** The boards' columns: 8 and 16 boards in 4 columns, 2 when it is tight; a duo's one above the other then. */
+const cols = (): number => {
+  const { size, len } = setup();
+  if (size <= 2) return size === 1 || tight() ? 1 : 2;
+  return size === 4 || tight() || (innerWidth < 360 && len >= 6) ? 2 : 4;
+};
+/** Tiles too small to tap: the word being typed is also shown large, above the keys. */
+const showWord = (): boolean => !over() && (big() || (setup().size === 4 && tight()));
 const sizeName = (z: Size): string => tx(`size.${z}`);
 
 /* ---------- Drawing ---------- */
@@ -60,7 +68,7 @@ function renderBoards(): void {
   const { size, len, variant } = setup(), R = rows(), s = solvedAt(G), act = activeBoard(G), done = over(), el = $('#boards'), B = big();
   el.style.setProperty('--rows', String(R)); el.style.setProperty('--L', String(len));
   el.style.setProperty('--cols', String(cols())); el.style.setProperty('--brows', String(Math.ceil(size / cols())));
-  el.className = 'boards' + (B ? ' big' : '') + (size === 2 ? ' duo' : '') + (size === 1 ? ' solo' : '');
+  el.className = 'boards' + (B ? ' big' : '') + (size === 2 ? ' duo' + (cols() === 1 ? ' stack' : '') : '') + (size === 1 ? ' solo' : '');
   document.body.classList.toggle('big', B);
   const count = prefs().opts.count;
   el.innerHTML = G.answers.map((a, b) => {
@@ -97,8 +105,7 @@ function renderKb(): void {
   // Each key is cut in small squares, one per board.
   const qc = n === 1 ? 1 : n <= 4 ? 2 : 4, qr = Math.max(1, n / qc), idx = G.answers.map((_, b) => b);
   const kb = $('#kb'); kb.style.setProperty('--qc', String(qc)); kb.style.setProperty('--qr', String(qr));
-  // Many boards: their tiles are too small to tap, so the word being typed is also shown large, above the keys.
-  const word = big() && !over() ? `<div class="word" style="--L:${cur.letters.length}" aria-hidden="true"><div class="row cur">${curTiles()}</div></div>` : '';
+  const word = showWord() ? `<div class="word" style="--L:${cur.letters.length}" aria-hidden="true"><div class="row cur">${curTiles()}</div></div>` : '';
   kb.innerHTML = word + LAYOUTS[prefs().opts.layout].map(r => `<div class="kr">${r.map(k => {
     if (k === 'ENTER') return `<button class="key wide" data-k="ENTER">${h('kb.enter')}</button>`;
     if (k === 'BACK') return `<button class="key wide" data-k="BACK" aria-label="${h('kb.back')}">${BACK_SVG}</button>`;
@@ -381,7 +388,9 @@ export function startGame(): void {
     const c = e.key.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
     if (/^[A-Z]$/.test(c)) type(c);
   });
-  addEventListener('resize', () => { if (String(cols()) !== $('#boards').style.getPropertyValue('--cols')) renderBoards(); });
+  addEventListener('resize', () => {
+    if (String(cols()) !== $('#boards').style.getPropertyValue('--cols') || showWord() !== !!document.querySelector('.word')) render();
+  });
   // A new day while the page stays open: today's challenge.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && setup().mode === 'daily' && G.day !== dayNum()) reload(); });
   render();
