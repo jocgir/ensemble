@@ -4,6 +4,7 @@
 // sign-in in another app of descaps.ca is valid here too. Signed in, the progress follows the account (store.ts).
 // Offline, the last session read on this device is used (kept in localStorage): the game goes on, and the progress
 // is sent to the account when the network is back.
+import { signOut } from 'descaps-common/ui/signin';
 import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
 import { esc } from './dom.ts';
@@ -71,7 +72,7 @@ export const whenSignedOut = (fn: () => void): void => { onSignOut = fn; };
 /** Signs out of every app of descaps.ca (the server removes the cookie for the whole domain and this host), then back
  *  to the game. This device forgets its copy of the session and of the account's progress. */
 export async function signOutNow(): Promise<void> {
-  await api('POST', '/auth/signout').catch(() => {});
+  await signOut('/api/auth');
   try { localStorage.removeItem(KEEP); } catch {}
   session = null;
   onSignOut();
