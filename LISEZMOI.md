@@ -119,6 +119,12 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 4. `npx wrangler pages secret put ACCOUNTS_SECRET` (le même que dans les autres apps).
 5. `npm run deploy`.
 
+## Déploiement automatique
+
+Chaque fusion dans `main` est déployée par GitHub Actions (la tâche `deploy` de `.github/workflows/tests.yml`) une fois les tests réussis. `npm run deploy` fonctionne toujours à la main. Le dépôt a besoin de ces secrets Actions : `CLOUDFLARE_API_TOKEN` (permissions : Cloudflare Pages Edit et D1 Read) et `CLOUDFLARE_ACCOUNT_ID`, plus `WRANGLER_TOML`, le contenu de votre `wrangler.toml` : après avoir modifié ce fichier, lancez `gh secret set WRANGLER_TOML < wrangler.toml`.
+
+Les migrations restent manuelles : une fusion qui en apporte une n’est pas déployée tant qu’elle n’est pas appliquée (`npm run db:remote`) ; relancez ensuite la tâche échouée.
+
 ## Contribuer
 
 Faites une copie (fork), une branche, puis une PR ; `npm test`, `npm run typecheck` et `npm run lint` doivent passer. N'ajoutez jamais de vraies données (noms, courriels) au dépôt : `test/` n'utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue, le français d'abord.
