@@ -13,6 +13,7 @@ import {
   keyStates,
   maxRows,
   record,
+  remaining,
   emptyStats,
   gameKey,
   parseKey,
@@ -117,4 +118,11 @@ test('statistics: counted once, streaks follow consecutive days', () => {
   assert.equal(st.streak, 1);
   record({ day: 14, answers: ['SORTE'], guesses: ['LAPIN'], done: false }, st, 'daily');
   assert.deepEqual([st.played, st.won, st.streak, st.best, st.lastResult], [4, 3, 0, 2, 0]);
+});
+
+test('words still possible: counted board by board, among all the words given', () => {
+  const g: Game = { answers: ['ODDLY', 'WEAVE'], guesses: ['LUNCH', 'SHOOK'], done: false };
+  const words = ['ODDLY', 'DOYLY', 'JOLLY', 'WEAVE', 'AWAKE', 'LUNCH', 'SHOOK'];
+  assert.deepEqual(remaining(g, new Set(words)), [3, 1], 'DOYLY and JOLLY fit the first board too; K rules AWAKE out');
+  assert.deepEqual(remaining({ ...g, guesses: [] }, words), [7, 7], 'no guess: every word');
 });

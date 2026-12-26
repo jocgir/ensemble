@@ -60,20 +60,17 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `server/*.ts` | L'API : la session (`account`), les montages de connexion et de compte (`auth`), la progression (`progress`) |
 | `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), le mot en cours de saisie (`entry`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
-| `data/answers.json`, `data/quatuor-fr-5.txt` | Les solutions ; les 5 lettres françaises de Quatuor (tirées de Lexique 3.83) |
+| `data/answers.json`, `data/word-rules.json`, `data/quatuor-fr-5.txt` | Les solutions ; les règles qui les choisissent ; les 5 lettres françaises de Quatuor, sa première liste (au moins 2 occurrences par million de mots dans les livres de Lexique 3.83) |
 | `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
-| `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les solutions (`answers.py`), un compte local (`dev-account.mjs`) |
+| `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les solutions (`answers.mjs`, `word-rules.mjs`), un compte local (`dev-account.mjs`) |
 
 ## Les listes de mots
 
 Les mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), les listes qu'Ensemble partage avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, si bien que toute partie d'Ensemble se résout avec Pigment. `package.json` épingle une version taguée.
 
 - **Essais** : `scripts/build-ui.mjs` copie dans `public/dict/` (ignoré par git) les listes de descaps-words des langues et longueurs que joue Ensemble.
-- **Solutions** : `data/answers.json` est figé : les défis du jour en sont tirés et ne doivent jamais changer. `scripts/answers.py` l'a produit à partir de descaps-words, en écartant noms propres, pluriels, féminins et verbes conjugués. Ne le relancez que pour changer les solutions, volontairement :
-
-```bash
-python3 -I scripts/answers.py
-```
+- **Solutions** : `data/answers.json`, des mots courants au singulier, produits par `npm run answers` à partir de descaps-words et de `data/word-rules.json`. Ne sont jamais tirés : les noms propres, les pluriels, les verbes conjugués (sauf s'ils sont aussi un nom ou un adjectif), les mots offensants et les mots peu courants. Le fichier de règles dit combien de mots de chaque longueur sont assez courants, corrige les étiquettes de descaps-words et ajoute des mots à la main : des féminins courants, des mots courants que la liste de Quatuor avait laissés de côté, des mots du Québec. Les défis du jour sont tirés des solutions : les changer change tous les défis pas encore commencés.
+- **Raisons** : à côté de chaque liste d'essais, le build écrit pourquoi chaque mot n'est jamais tiré (`<langue>-<n>.why.txt`, `scripts/word-rules.mjs`). Le jeu le dit dès qu'un tel mot est saisi ; on peut quand même le jouer.
 
 Passer à une nouvelle version de descaps-words ne change que les essais ; `test/words.test.ts` vérifie que chaque solution reste l'un de ses mots.
 

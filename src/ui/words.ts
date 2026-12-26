@@ -1,4 +1,4 @@
-// The words: the answers of each language and length are in the page (data/answers.json, frozen; made by scripts/answers.py);
+// The words: the answers of each language and length are in the page (data/answers.json, made by scripts/answers.mjs);
 // the words accepted as guesses (public/dict/<lang>-<n>.txt, much bigger, copied from descaps-words by the build) are loaded when first needed, and kept by
 // the browser (Cache API), so the game also checks guesses offline once a list has been used.
 import ANSWERS from '../../data/answers.json' with { type: 'json' };
@@ -31,6 +31,24 @@ async function fetchList(url: string): Promise<string | null> {
   return hit ? (await hit.text()).trim() : null;
 }
 
+const WHY = { 1: 'uncommon', 2: 'plural', 4: 'conjugated', 6: 'inflected', 8: 'proper', 9: 'offensive' } as const;
+/** The rule that keeps an accepted word from ever being drawn. */
+export type Why = (typeof WHY)[keyof typeof WHY];
+const reasons: Record<string, Map<string, Why>> = {};
+/** Why an accepted word is never drawn; undefined when it can be, or while the reasons are not loaded. */
+export const whyNot = (lang: WordLang, len: Len, word: string): Why | undefined => reasons[`${lang}-${len}`]?.get(word);
+/** The reasons, one digit per word of the list, in its order (made by the build: scripts/word-rules.mjs). */
+async function loadReasons(k: string, words: string[]): Promise<void> {
+  const x = await fetchList(`/dict/${k}.why.txt`);
+  if (x?.length !== words.length || !/^\d+$/.test(x)) return;
+  const m = new Map<string, Why>();
+  words.forEach((w, i) => {
+    const why = WHY[+x[i]! as keyof typeof WHY];
+    if (why) m.set(w, why);
+  });
+  reasons[k] = m;
+}
+
 /** The words accepted as guesses (the answers included), or null when the list cannot be loaded (it is asked again
  *  at the next guess). */
 export function guessList(lang: WordLang, len: Len): Promise<Set<string> | null> {
@@ -39,7 +57,9 @@ export function guessList(lang: WordLang, len: Len): Promise<Set<string> | null>
   return (pending[k] ??= fetchList(`/dict/${k}.txt`).then(x => {
     pending[k] = undefined;
     if (!x || !valid(x, len)) return null;
-    const w = new Set(cut(x, len));
+    const words = cut(x, len),
+      w = new Set(words);
+    void loadReasons(k, words);
     for (const a of answerList(lang, len)) w.add(a);
     return (lists[k] = w);
   }));

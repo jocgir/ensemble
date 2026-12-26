@@ -31,10 +31,10 @@ import {
 } from '../../shared/game.ts';
 import { emptyEntry, erase, firstGap, moveTo, typeLetter, type Entry } from '../../shared/entry.ts';
 import { defaultOptions, type Prefs } from '../../shared/progress.ts';
-import { $, esc, toast } from './dom.ts';
+import { $, esc, hideToast, toast } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
 import { progress, save } from './store.ts';
-import { answerList, guessList } from './words.ts';
+import { answerList, guessList, whyNot } from './words.ts';
 import { langMenu, renderFooter } from './layout.ts';
 import { shareText } from '../../shared/share.ts';
 
@@ -136,7 +136,10 @@ function renderBoards(): void {
   el.style.setProperty('--brows', String(Math.ceil(size / cols())));
   el.className = 'boards' + (B ? ' big' : '') + (size === 2 ? ' duo' + (cols() === 1 ? ' stack' : '') : '') + (size === 1 ? ' solo' : '');
   document.body.classList.toggle('big', B);
-  const count = prefs().opts.count;
+  // The words still possible: those that can be drawn (and this game's own, begun before the list last changed). An
+  // accepted word that cannot is said so when it is typed (hint).
+  const left =
+    prefs().opts.count && G.guesses.length && !done ? remaining(G, new Set([...answerList(setup().lang, len), ...G.answers])) : null;
   el.innerHTML = G.answers
     .map((a, b) => {
       const found = s[b]! >= 0,
@@ -156,9 +159,9 @@ function renderBoards(): void {
       let right = '';
       if (found) right = `<span class="badge">${B ? '✓ ' + (s[b]! + 1) : h('board.found', { n: s[b]! + 1 })}</span>`;
       else if (done) right = `<span class="badge lost">${a}</span>`;
-      else if (count && G.guesses.length && !hidden) {
-        const n = remaining(G, b, answerList(setup().lang, len));
-        right = B ? String(n) : h('board.possible', { n });
+      else if (left && !hidden) {
+        const text = h('board.possible', { n: left[b]! });
+        right = B ? `<span title="${text}">${left[b]}</span>` : text;
       }
       const cover = hidden ? `<div class="cover"><div><b>${b + 1}</b>${B ? '' : h('board.cover', { n: b })}</div></div>` : '';
       const head =
@@ -166,7 +169,7 @@ function renderBoards(): void {
           ? right
             ? `<div class="bh"><span></span><span>${right}</span></div>`
             : ''
-          : `<div class="bh"><b>${b + 1}</b><span>${right}</span></div>`;
+          : `<div class="bh">${variant === 'seq' ? `<b>${b + 1}</b>` : '<span></span>'}<span>${right}</span></div>`;
       return `<section class="board${found ? ' solved done' : ''}${done && !found ? ' done' : ''}" aria-label="${h('board.label', { n: b + 1 })}">${head}<div class="grid">${lines}</div>${cover}</section>`;
     })
     .join('');
@@ -338,6 +341,18 @@ function key(k: string): void {
   else if (/^[A-Z]$/.test(k)) cur = typeLetter(cur, k);
   else return;
   renderWord();
+  hint();
+}
+
+/** A complete word that the game accepts but never draws (a plural, a rare word…): says which rule excludes it, before it
+ *  is played. It can still be played, to try its letters. */
+let hinted = false;
+function hint(): void {
+  const { lang: wl, len } = setup(),
+    why = firstGap(cur) < 0 && !G.answers.includes(cur.letters) ? whyNot(wl, len, cur.letters) : undefined;
+  if (why) toast(tx(`why.${why}`, { word: cur.letters }), 4000);
+  else if (hinted) hideToast();
+  hinted = !!why;
 }
 
 /** Counts the game in its statistics (once). */
@@ -443,6 +458,7 @@ function helpHtml(): string {
     ${s.size > 1 ? `<p>${h('help.each')}</p>` : ''}
     <div class="ex">${[...ex].map((c, i) => `<div class="tile s${pat[i]}">${c}</div>`).join('')}</div>
     <ul class="legend"><li>${h('help.green')}</li><li>${h('help.yellow')}</li><li>${h('help.grey')}</li></ul>
+    <p>${h('help.words')}</p>
     <p>${h('help.edit')}</p>
     ${s.size > 1 ? `<p>${h('help.boards')}</p>` : ''}
     <p>${h('help.setup')}</p>

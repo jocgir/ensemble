@@ -22,5 +22,7 @@ export const toast = (m: string, ms = 2600, error = false): void => {
   clearTimeout(tt);
   tt = setTimeout(() => t.classList.remove('on'), ms);
 };
+/** Hides the message shown, if any. */
+export const hideToast = (): void => $('#toast').classList.remove('on');
 /** A refusal from the API, or any error, as a red toast. */
 export const oops = (e: unknown): void => toast((e as Error).message, 6000, true);

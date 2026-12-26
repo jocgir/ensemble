@@ -344,6 +344,9 @@ h1 {
   left: 50%;
   top: 84px;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: min(calc(100vw - 24px), 460px);
+  text-align: center;
   background: #141a3d;
   color: #fff;
   padding: 10px 18px;
