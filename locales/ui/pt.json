@@ -93,7 +93,7 @@
   "help.green": "<b>Verde</b>: letra certa, no lugar certo.",
   "help.yellow": "<b>Amarelo</b>: a letra está na palavra, em outro lugar.",
   "help.grey": "<b>Cinza</b>: a letra não está lá (ou não tantas vezes).",
-  "help.words": "<b>As respostas</b> são palavras comuns, no singular. Nunca são sorteados: nomes próprios, plurais, verbos conjugados (a não ser que também sejam um substantivo ou adjetivo), palavras ofensivas e palavras pouco comuns. O jogo aceita quase todas como tentativas e então diz por que não podem ser a resposta.",
+  "help.words": "<b>As respostas</b> são palavras comuns, no singular. Nunca são sorteados: nomes próprios, plurais, verbos conjugados (a não ser que também sejam um substantivo ou adjetivo comum), palavras ofensivas e palavras pouco comuns. O jogo aceita quase todas como tentativas e então diz por que não podem ser a resposta.",
   "help.edit": "Para corrigir uma letra ou deixar um espaço, toque numa casa da palavra em curso: a próxima letra vai para lá. No computador, as setas ← e → também movem o cursor.",
   "help.boards": "Uma grade resolvida para; as outras continuam. Cada tecla do teclado é dividida em quadradinhos, um por grade, para você ver num relance o que sabe de cada palavra.",
   "help.setup": "O botão no topo da página escolhe a partida: a formação, o tamanho das palavras (de 4 a 8 letras), o modo e o idioma das palavras.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Clássica</b>: todas as grades ficam visíveis.",
   "help.seq": "<b>Sequência</b>: uma grade de cada vez; a próxima aparece quando você resolve a anterior, com suas tentativas já preenchidas ({rows} tentativas aqui).",
   "help.daily": "O <b>desafio do dia</b> é o mesmo para todo mundo e muda à meia-noite. O <b>treino</b> sorteia palavras novas quantas vezes você quiser. Conectado, você vê suas partidas e estatísticas em todos os seus aparelhos.",
-  "foot.fr": "Palavras francesas do Lexique 3.83 (CC BY-SA) e de listas livres do francês. Acentos ignorados: digite E para É, È ou Ê.",
+  "foot.fr": "Palavras francesas do Lexique 3.83 (CC BY-SA) e de listas livres do francês. Acentos ignorados: digite E para É, È ou Ê. O jogo os acrescenta à palavra jogada quando só há uma grafia possível.",
   "foot.en": "Palavras inglesas da lista ENABLE (domínio público), ordenadas pela frequência de uso."
 }

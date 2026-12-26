@@ -93,7 +93,7 @@
   "help.green": "<b>Vèt</b>: bon lèt, bon plas.",
   "help.yellow": "<b>Jòn</b>: lèt la nan mo a, men yon lòt kote.",
   "help.grey": "<b>Gri</b>: lèt la pa ladan l (oswa pa otan fwa).",
-  "help.words": "<b>Repons yo</b> se mo kouran, nan sengilye. Sa yo pa janm soti: non pwòp, pliryèl, vèb konjige (sof si yo se yon non oswa yon adjektif tou), mo ofansan ak mo ki pa kouran. Jwèt la aksepte prèske tout kòm esè, epi li di ou poukisa yo pa ka repons lan.",
+  "help.words": "<b>Repons yo</b> se mo kouran, nan sengilye. Sa yo pa janm soti: non pwòp, pliryèl, vèb konjige (sof si yo se yon non oswa yon adjektif kouran tou), mo ofansan ak mo ki pa kouran. Jwèt la aksepte prèske tout kòm esè, epi li di ou poukisa yo pa ka repons lan.",
   "help.edit": "Pou korije yon lèt oswa kite yon espas vid, touche yon kare nan mo w ap ekri a: pwochen lèt la ap ale la. Sou òdinatè, flèch ← ak → yo deplase kisè a tou.",
   "help.boards": "Yon griy ou jwenn kanpe; lòt yo kontinye. Chak touch klavye a koupe an ti kare, youn pou chak griy, pou w ka wè an yon kout je sa w konnen sou chak mo.",
   "help.setup": "Bouton ki anlè paj la chwazi pati a: fòmasyon an, longè mo yo (4 a 8 lèt), mòd la ak lang mo yo.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Klasik</b>: ou wè tout griy yo.",
   "help.seq": "<b>Sekans</b>: yon sèl griy alafwa; pwochen an parèt lè w jwenn sa ki anvan an, ak esè ou yo deja ekri ladan l ({rows} esè isit la).",
   "help.daily": "<b>Defi jodi a</b> se menm bagay pou tout moun epi li chanje a minwi. <b>Pratik</b> la ba w nouvo mo otan ou vle. Lè w konekte, ou jwenn pati w yo ak estatistik ou sou tout aparèy ou.",
-  "foot.fr": "Mo fransè yo soti nan Lexique 3.83 (CC BY-SA) ak lis mo fransè ki lib. Aksan pa konte: tape E pou É, È oswa Ê.",
+  "foot.fr": "Mo fransè yo soti nan Lexique 3.83 (CC BY-SA) ak lis mo fransè ki lib. Aksan pa konte: tape E pou É, È oswa Ê. Jwèt la ajoute yo nan mo a apre ou fin jwe l, lè gen yon sèl òtograf ki posib.",
   "foot.en": "Mo angle yo soti nan lis ENABLE la (domèn piblik), ranje dapre kantite fwa yo itilize."
 }

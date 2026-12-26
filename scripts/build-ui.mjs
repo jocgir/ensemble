@@ -6,7 +6,7 @@
 // public/app.js, public/chunks/ and public/dict/ are generated: they are git-ignored. npm run dev and npm run deploy build them first.
 // Usage: node scripts/build-ui.mjs [--watch]
 import * as esbuild from 'esbuild';
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { reasons } from './word-rules.mjs';
@@ -24,7 +24,8 @@ const options = {
 };
 
 /** Copies descaps-words' lists of the languages and lengths Ensemble plays into public/dict/, each with why its words
- *  are never drawn (<lang>-<n>.why.txt, one digit per word: scripts/word-rules.mjs). */
+ *  are never drawn (<lang>-<n>.why.txt, one digit per word: scripts/word-rules.mjs) and, in French, the accents
+ *  (<lang>-<n>.accents.txt: scripts/spellings.mjs). */
 export function copyGuessLists() {
   const from = dirname(createRequire(import.meta.url).resolve('descaps-words/meta.json'));
   const to = new URL('../public/dict/', import.meta.url).pathname;
@@ -35,6 +36,8 @@ export function copyGuessLists() {
     for (const [n, glued] of Object.entries(lengths)) {
       copyFileSync(join(from, `${lang}-${n}.txt`), join(to, `${lang}-${n}.txt`));
       writeFileSync(join(to, `${lang}-${n}.why.txt`), reasons(lang, +n, glued.match(new RegExp(`.{${n}}`, 'g'))));
+      const accents = new URL(`../data/spellings/${lang}-${n}.txt`, import.meta.url);
+      if (existsSync(accents)) copyFileSync(accents, join(to, `${lang}-${n}.accents.txt`));
     }
 }
 

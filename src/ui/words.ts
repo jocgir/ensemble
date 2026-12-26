@@ -49,6 +49,26 @@ async function loadReasons(k: string, words: string[]): Promise<void> {
   reasons[k] = m;
 }
 
+/** French words with their accents, by plain word: how one is written once played, and as a solution. */
+const spellings: Record<string, { played: Map<string, string>; solution: Map<string, string> }> = {};
+const plain = (w: string): string => w.normalize('NFD').replace(/\p{M}/gu, '');
+/** A played word with its accents, when it has only one spelling (CAFE → CAFÉ); as typed otherwise (MARCHE). */
+export const spelled = (lang: WordLang, len: Len, word: string): string => spellings[`${lang}-${len}`]?.played.get(word) ?? word;
+/** The spellings of a solution, most common first: AIMÉ (never the verb), or MARCHE and MARCHÉ. */
+export const solutionSpellings = (lang: WordLang, len: Len, word: string): string[] =>
+  (spellings[`${lang}-${len}`]?.solution.get(word) ?? spelled(lang, len, word)).split('/');
+/** Loads the accents (data/spellings/, French only); true when they just arrived. Without them, the words simply stay
+ *  as typed. */
+export async function loadSpellings(lang: WordLang, len: Len): Promise<boolean> {
+  const k = `${lang}-${len}`;
+  if (lang !== 'fr' || spellings[k]) return false;
+  const lines = (await fetchList(`/dict/${k}.accents.txt`))?.split('\n');
+  if (lines?.length !== 2 || !lines.every(l => /^[\p{Lu}/ ]+$/u.test(l))) return false;
+  const [played, solution] = lines.map(l => new Map(l.split(' ').map(x => [plain(x.split('/')[0]!), x])));
+  spellings[k] = { played: played!, solution: solution! };
+  return true;
+}
+
 /** The words accepted as guesses (the answers included), or null when the list cannot be loaded (it is asked again
  *  at the next guess). */
 export function guessList(lang: WordLang, len: Len): Promise<Set<string> | null> {

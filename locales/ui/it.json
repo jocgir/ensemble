@@ -93,7 +93,7 @@
   "help.green": "<b>Verde</b>: lettera giusta, al posto giusto.",
   "help.yellow": "<b>Giallo</b>: la lettera è nella parola, ma altrove.",
   "help.grey": "<b>Grigio</b>: la lettera non c’è (o non così tante volte).",
-  "help.words": "<b>Le soluzioni</b> sono parole comuni, al singolare. Non escono mai: nomi propri, plurali, verbi coniugati (a meno che siano anche un nome o un aggettivo), parole offensive e parole poco comuni. Il gioco le accetta quasi tutte come tentativi e ti dice allora perché non possono essere la soluzione.",
+  "help.words": "<b>Le soluzioni</b> sono parole comuni, al singolare. Non escono mai: nomi propri, plurali, verbi coniugati (a meno che siano anche un nome o un aggettivo comune), parole offensive e parole poco comuni. Il gioco le accetta quasi tutte come tentativi e ti dice allora perché non possono essere la soluzione.",
   "help.edit": "Per correggere una lettera o lasciare uno spazio, tocca una casella della parola in corso: la prossima lettera andrà lì. Al computer, anche le frecce ← e → spostano il cursore.",
   "help.boards": "Una griglia risolta si ferma; le altre continuano. Ogni tasto della tastiera è diviso in piccole caselle, una per griglia, per vedere a colpo d’occhio cosa sai di ogni parola.",
   "help.setup": "Il pulsante in cima alla pagina sceglie la partita: la formazione, la lunghezza delle parole (da 4 a 8 lettere), la modalità e la lingua delle parole.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Classica</b>: tutte le griglie sono visibili.",
   "help.seq": "<b>Sequenza</b>: una griglia alla volta; la successiva si svela quando risolvi la precedente, con i tuoi tentativi già inseriti (qui {rows} tentativi).",
   "help.daily": "La <b>sfida del giorno</b> è uguale per tutti e cambia a mezzanotte. L’<b>allenamento</b> estrae nuove parole quante volte vuoi. Se accedi, ritrovi partite e statistiche su tutti i tuoi dispositivi.",
-  "foot.fr": "Parole francesi tratte da Lexique 3.83 (CC BY-SA) e da liste libere del francese. Accenti ignorati: digita E per É, È o Ê.",
+  "foot.fr": "Parole francesi tratte da Lexique 3.83 (CC BY-SA) e da liste libere del francese. Accenti ignorati: digita E per É, È o Ê. Il gioco li aggiunge alla parola giocata quando è possibile una sola grafia.",
   "foot.en": "Parole inglesi dalla lista ENABLE (pubblico dominio), ordinate per frequenza d’uso."
 }

@@ -463,6 +463,8 @@ h1 {
 }
 .res a {
   display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
   justify-content: space-between;
   align-items: center;
   background: var(--empty);
@@ -474,6 +476,7 @@ h1 {
   letter-spacing: 1px;
 }
 .res a small {
+  white-space: nowrap;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--soft);

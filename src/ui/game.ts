@@ -34,7 +34,7 @@ import { defaultOptions, type Prefs } from '../../shared/progress.ts';
 import { $, esc, hideToast, toast } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
 import { progress, save } from './store.ts';
-import { answerList, guessList, whyNot } from './words.ts';
+import { answerList, guessList, loadSpellings, solutionSpellings, spelled, whyNot } from './words.ts';
 import { langMenu, renderFooter } from './layout.ts';
 import { shareText } from '../../shared/share.ts';
 
@@ -122,6 +122,13 @@ const showWord = (): boolean => !over() && (big() || (setup().size === 4 && tigh
 const sizeName = (z: Size): string => tx(`size.${z}`);
 
 /* ---------- Drawing ---------- */
+/** A played word, with its accents when it has only one spelling. */
+const written = (w: string): string => spelled(setup().lang, setup().len, w);
+/** A solution, with its accents when it has only one spelling: only shown once found, or when the game is over. */
+const solved = (w: string): string => {
+  const all = solutionSpellings(setup().lang, setup().len, w);
+  return all.length === 1 ? all[0]! : w;
+};
 function renderBoards(): void {
   const { size, len, variant } = setup(),
     R = rows(),
@@ -150,7 +157,7 @@ function renderBoards(): void {
         if (r < shown.length) {
           const g = shown[r]!,
             p = feedback(g, a);
-          lines += `<div class="row">${[...g].map((c, i) => `<div class="tile s${p[i]}${r === reveal ? ' flip' : ''}"${r === reveal ? ` style="animation-delay:${i * 90}ms"` : ''}>${c}</div>`).join('')}</div>`;
+          lines += `<div class="row">${[...(g === a ? solved(a) : written(g))].map((c, i) => `<div class="tile s${p[i]}${r === reveal ? ' flip' : ''}"${r === reveal ? ` style="animation-delay:${i * 90}ms"` : ''}>${c}</div>`).join('')}</div>`;
         } else if (r === shown.length && !found && !done) {
           lines += `<div class="row cur">${curTiles()}</div>`;
         } else if (size === 1) lines += `<div class="row blank">${'<div class="tile"></div>'.repeat(len)}</div>`;
@@ -158,7 +165,7 @@ function renderBoards(): void {
       }
       let right = '';
       if (found) right = `<span class="badge">${B ? '✓ ' + (s[b]! + 1) : h('board.found', { n: s[b]! + 1 })}</span>`;
-      else if (done) right = `<span class="badge lost">${a}</span>`;
+      else if (done) right = `<span class="badge lost">${solved(a)}</span>`;
       else if (left && !hidden) {
         const text = h('board.possible', { n: left[b]! });
         right = B ? `<span title="${text}">${left[b]}</span>` : text;
@@ -303,6 +310,8 @@ async function submit(): Promise<void> {
     shake();
     return;
   }
+  if (hinted) hideToast();
+  hinted = false;
   const before = solvedAt(G);
   G.guesses.push(word);
   touch(G);
@@ -350,7 +359,7 @@ let hinted = false;
 function hint(): void {
   const { lang: wl, len } = setup(),
     why = firstGap(cur) < 0 && !G.answers.includes(cur.letters) ? whyNot(wl, len, cur.letters) : undefined;
-  if (why) toast(tx(`why.${why}`, { word: cur.letters }), 4000);
+  if (why) toast(tx(`why.${why}`, { word: written(cur.letters) }), 4000);
   else if (hinted) hideToast();
   hinted = !!why;
 }
@@ -515,7 +524,7 @@ export function openStats(): void {
   if (done) {
     const k = sa.filter(x => x >= 0).length;
     top += `<p>${won ? h('end.won', { total: M, n: G.guesses.length }) : h('end.lost', { total: M, k })}</p>`;
-    top += `<div class="res${M > 4 ? ' big' : ''}${M === 1 ? ' one' : ''}">${G.answers.map((a, b) => `<a class="${sa[b]! < 0 ? 'lost' : ''}" href="${esc(wiki(a))}" target="_blank" rel="noopener">${a}<small>${sa[b]! >= 0 ? h('end.inN', { n: sa[b]! + 1 }) : h('end.missed')}</small></a>`).join('')}</div>`;
+    top += `<div class="res${M > 4 ? ' big' : ''}${M === 1 ? ' one' : ''}">${G.answers.map((a, b) => `<a class="${sa[b]! < 0 ? 'lost' : ''}" href="${esc(wiki(solved(a)))}" target="_blank" rel="noopener"><span>${solutionSpellings(s.lang, s.len, a).join(' /<wbr> ')}</span><small>${sa[b]! >= 0 ? h('end.inN', { n: sa[b]! + 1 }) : h('end.missed')}</small></a>`).join('')}</div>`;
     top += `<div class="acts"><button class="btn" type="button" data-share>${h(canShare() ? 'end.share' : 'end.copy')}</button>${s.mode === 'practice' ? `<button class="btn alt" type="button" data-again>${h('end.again')}</button>` : `<button class="btn alt" type="button" data-train>${h('end.train')}</button>`}</div>`;
     if (s.mode === 'daily') top += '<div class="next" id="next"></div>';
     top += `<p class="hint">${h('end.wikiNote')}</p>`;
@@ -613,6 +622,15 @@ export function reload(): void {
   G = currentGame();
   clear();
   render();
+  loadWords();
+}
+/** Loads, ahead of the first guess, the words accepted (with why some are never drawn) and the French accents. */
+function loadWords(): void {
+  const { lang: wl, len } = setup();
+  void guessList(wl, len);
+  void loadSpellings(wl, len).then(arrived => {
+    if (arrived && G.guesses.length) render();
+  });
 }
 
 /** Sets the game's handlers, once. */
@@ -758,7 +776,7 @@ export function startGame(): void {
     if (!document.hidden && setup().mode === 'daily' && G.day !== dayNum()) reload();
   });
   render();
-  void guessList(setup().lang, setup().len);
+  loadWords();
   if (!prefs().seen) {
     prefs().seen = true;
     touch(prefs());
