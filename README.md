@@ -60,20 +60,17 @@ Without the shared database or the secret, the game still works, without sign-in
 | `server/*.ts` | The API: the session (`account`), the sign-in and account mounts (`auth`), the progress (`progress`) |
 | `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), the word being typed (`entry`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
-| `data/answers.json`, `data/quatuor-fr-5.txt` | The answers; Quatuor's French 5-letter words (from Lexique 3.83) |
+| `data/answers.json`, `data/word-rules.json`, `data/quatuor-fr-5.txt` | The answers; the rules that choose them; Quatuor's French 5-letter words, its first list (at least twice per million words in the books of Lexique 3.83) |
 | `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
-| `scripts/` | The build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), the answers (`answers.py`), a local account (`dev-account.mjs`) |
+| `scripts/` | The build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), the answers (`answers.mjs`, `word-rules.mjs`), a local account (`dev-account.mjs`) |
 
 ## The word lists
 
 The words come from [descaps-words](https://github.com/jocgir/descaps-words), the lists Ensemble shares with [Pigment](https://github.com/jocgir/pigment), the Wordle solver, so that every game of Ensemble can be solved with Pigment. `package.json` pins a tagged version.
 
 - **Guesses**: `scripts/build-ui.mjs` copies descaps-words' lists of the languages and lengths Ensemble plays into `public/dict/` (git-ignored).
-- **Answers**: `data/answers.json` is frozen: the daily challenges are drawn from it and must never change. `scripts/answers.py` made it from descaps-words, leaving out proper nouns, plurals, feminine forms and conjugated verbs. Only run it when the answers must change, on purpose:
-
-```bash
-python3 -I scripts/answers.py
-```
+- **Answers**: `data/answers.json`, common words in the singular, made by `npm run answers` from descaps-words and `data/word-rules.json`. Never drawn: proper nouns, plurals, conjugated verbs (unless they are also a noun or an adjective), offensive words and uncommon words. The rules file says how many words of each length are common enough, corrects descaps-words' labels, and adds words by hand: common feminine forms, common words Quatuor's list had left out, words of Quebec. The daily challenges are drawn from the answers: changing them changes every challenge not started yet.
+- **Reasons**: the build writes, next to each list of guesses, why each word is never drawn (`<lang>-<n>.why.txt`, `scripts/word-rules.mjs`). The game says it as soon as such a word is typed; the word can still be played.
 
 Moving to a new version of descaps-words changes the guesses only; `test/words.test.ts` checks that every answer is still one of its words.
 

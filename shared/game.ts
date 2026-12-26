@@ -138,12 +138,19 @@ export const activeBoard = (g: Game): number => solvedAt(g).findIndex(x => x < 0
 export const isWon = (g: Game): boolean => solvedAt(g).every(x => x >= 0);
 export const isOver = (g: Game, rows: number): boolean => isWon(g) || g.guesses.length >= rows;
 
-/** How many of a list's words still fit the guesses made against board b. */
-export function remaining(g: Game, b: number, list: readonly string[]): number {
-  const a = g.answers[b]!,
-    pats = g.guesses.map(x => feedback(x, a).join(''));
-  let n = 0;
-  for (const w of list) if (g.guesses.every((x, i) => feedback(x, w).join('') === pats[i])) n++;
+/** For each board, how many of a list's words still fit the guesses made. A guess is compared with a word once for all
+ *  the boards, as there can be 16 boards and thousands of words. */
+export function remaining(g: Game, list: Iterable<string>): number[] {
+  const seen = g.guesses.map(x => g.answers.map(a => feedback(x, a).join('')));
+  const n = g.answers.map(() => 0);
+  for (const w of list) {
+    let open = g.answers.map((_, b) => b);
+    for (let i = 0; i < seen.length && open.length; i++) {
+      const p = feedback(g.guesses[i]!, w).join('');
+      open = open.filter(b => seen[i]![b] === p);
+    }
+    for (const b of open) n[b]!++;
+  }
   return n;
 }
 
