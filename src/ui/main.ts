@@ -2,9 +2,8 @@
 //   (empty) the game · #signin[&back=…] signing in or up · #account the account's addresses, password, language, images
 // The service worker (descaps-common's, built into dist/) keeps the page and its files for offline use.
 import { langOf } from 'descaps-common/i18n';
-import { bindLangPickers } from 'descaps-common/ui';
 import { bindAppSwitchers } from 'descaps-common/ui/apps';
-import { bindAccountMenus } from 'descaps-common/ui/account-menu';
+import { bindHeaderEnds } from 'descaps-common/ui/header-end';
 import { startPwa } from 'descaps-common/ui/pwa';
 import { setRouter, redraw } from './nav.ts';
 import { lang, setLang, useLang, tx } from './lang.ts';
@@ -28,8 +27,7 @@ async function route(): Promise<void> {
   if (q.has('account')) {
     unmountSignIn();
     close();
-    void viewAccount();
-    return;
+    return viewAccount();
   }
   unmountSignIn();
   unmountAccount();
@@ -45,9 +43,7 @@ async function session(): Promise<void> {
   renderTop();
   renderFooter(wordLang());
 }
-setRouter(() => {
-  void route();
-});
+setRouter(route);
 addEventListener('hashchange', () => {
   void route();
 });
@@ -72,11 +68,10 @@ const describe = (): void => {
 };
 await useLang(lang());
 const pwa = startPwa({ lang: lang(), name: 'Ensemble', classes: { button: 'btn sm', secondary: 'btn sm alt' } });
-// The language menus (the top bar's, the options'): the page is drawn again in the chosen language (the API answers in
+// The language menus (the top bar's, the options', « My account »'s): the page is drawn again in the chosen language (the API answers in
 // it too). Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
 bindAppSwitchers();
-bindAccountMenus();
-bindLangPickers(async l => {
+bindHeaderEnds(async l => {
   await setLang(l);
   pwa.setLang(l, 'Ensemble');
   if (known()?.signedIn) api('PUT', '/lang', { lang: langOf(l) }).catch(() => {});
@@ -84,7 +79,8 @@ bindLangPickers(async l => {
   renderTop();
   renderFooter(wordLang());
   const opts = document.querySelector('#ov.on .dlg-opts');
-  redraw();
+  // « My account » is drawn after a call: its language menu gets the focus back once it is there.
+  await redraw();
   if (opts) document.querySelector<HTMLButtonElement>('#bOpts')?.click();
 });
 describe();

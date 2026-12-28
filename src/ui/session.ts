@@ -4,7 +4,7 @@
 // sign-in in another app of descaps.ca is valid here too. Signed in, the progress follows the account (store.ts).
 // Offline, the last session read on this device is used (kept in localStorage): the game goes on, and the progress
 // is sent to the account when the network is back.
-import { accountMenu, signInMenu } from 'descaps-common/ui/account-menu';
+import { headerEnd } from 'descaps-common/ui/header-end';
 import { signOut } from 'descaps-common/ui/signin';
 import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
@@ -117,16 +117,19 @@ document.addEventListener('click', e => {
   void signOutNow();
 });
 
-/** The account's button, last in the top bar (descaps-common/ui/account-menu, the same in every app): signed in, My
- *  account and Sign out; signed out, why and where to sign in (when offered). Offline or without accounts, nothing. */
+/** The end of the top bar (descaps-common/ui/header-end, the same in every app): signed in, the account menu (My account,
+ *  which holds the language, and Sign out); signed out, the language menu, then why and where to sign in (when offered).
+ *  Offline, the language menu alone; nothing while the session is not read. */
 export function accountSlot(): string {
-  if (offline || !session) return '';
-  if (session.signedIn)
-    return accountMenu({
-      lang: lang(),
-      image: session.image,
-      email: session.email,
-      account: { href: '#account', current: /^#account\b/.test(location.hash) },
-    });
-  return session.enabled ? signInMenu({ lang: lang(), href: loginUrl(), note: tx('nav.why') }) : '';
+  const s = offline ? null : session;
+  return headerEnd({
+    lang: lang(),
+    account: s?.signedIn
+      ? { image: s.image, email: s.email, account: { href: '#account', current: /^#account\b/.test(location.hash) } }
+      : offline || session
+        ? null
+        : undefined,
+    signIn: s?.enabled ? { href: loginUrl(), note: tx('nav.why') } : null,
+    picker: { label: tx('layout.language'), name: 'top', className: 'lang' },
+  });
 }
