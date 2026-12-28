@@ -876,7 +876,6 @@ header.top {
   width: 21px;
   height: 21px;
 }
-#langTop:empty,
 #acct:empty {
   display: none;
 }
@@ -905,7 +904,8 @@ header.top {
   }
 }
 @media (max-width: 699px) {
-  #langTop {
+  /* On a phone, the language menu is in the options */
+  #acct .lp {
     display: none;
   }
 }
