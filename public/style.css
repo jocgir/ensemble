@@ -1093,6 +1093,10 @@ footer p {
   max-width: 620px;
   margin: 0 auto;
 }
+/* The page's title sits on the blue background, not in a card. */
+#accountPage .ap > h1 {
+  color: #fff;
+}
 #page a {
   color: inherit;
 }
