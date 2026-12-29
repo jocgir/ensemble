@@ -93,7 +93,7 @@
   "help.green": "<b>Vert</b> : bonne lettre, bonne place.",
   "help.yellow": "<b>Jaune</b> : la lettre est dans le mot, ailleurs.",
   "help.grey": "<b>Gris</b> : la lettre n'y est pas (ou pas autant de fois).",
-  "help.words": "<b>Les solutions</b> sont des mots courants, au singulier. Ne sont jamais tirés : les noms propres, les pluriels, les verbes conjugués (sauf s'ils sont aussi un nom ou un adjectif), les mots offensants et les mots peu courants. Le jeu les accepte presque tous comme essais, et vous dit alors pourquoi ils ne peuvent pas être la solution.",
+  "help.words": "<b>Les solutions</b> sont des mots courants, au singulier. Ne sont jamais tirés : les noms propres, les pluriels, les verbes conjugués (sauf s'ils sont aussi un nom ou un adjectif courant), les mots offensants et les mots peu courants. Le jeu les accepte presque tous comme essais, et vous dit alors pourquoi ils ne peuvent pas être la solution.",
   "help.edit": "Pour corriger une lettre ou laisser un trou, touchez une case du mot en cours : la prochaine lettre ira là. À l’ordinateur, les flèches ← et → déplacent aussi le curseur.",
   "help.boards": "Une grille trouvée s'arrête ; les autres continuent. Chaque touche du clavier est découpée en petites cases, une par grille, pour voir d'un coup d'œil ce que vous savez de chaque mot.",
   "help.setup": "Le bouton en haut de la page choisit la partie : la formation, la longueur des mots (de 4 à 8 lettres), le mode et la langue des mots.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Classique</b> : toutes les grilles sont visibles.",
   "help.seq": "<b>Séquence</b> : une seule grille à la fois ; la suivante se dévoile quand vous trouvez la précédente, avec vos essais déjà inscrits ({rows} essais ici).",
   "help.daily": "Le <b>défi du jour</b> est le même pour tout le monde et change à minuit. L’<b>entraînement</b> tire de nouveaux mots à volonté. Connecté, vous retrouvez vos parties et vos statistiques sur tous vos appareils.",
-  "foot.fr": "Mots français tirés de Lexique 3.83 (CC BY-SA) et de listes libres du français. Accents ignorés : tapez E pour É, È ou Ê.",
+  "foot.fr": "Mots français tirés de Lexique 3.83 (CC BY-SA) et de listes libres du français. Accents ignorés : tapez E pour É, È ou Ê. Le jeu les ajoute au mot une fois joué, quand une seule graphie est possible.",
   "foot.en": "Mots anglais de la liste ENABLE (domaine public), classés selon leur fréquence."
 }

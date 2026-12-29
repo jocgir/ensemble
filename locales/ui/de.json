@@ -93,7 +93,7 @@
   "help.green": "<b>Grün</b>: richtiger Buchstabe, richtige Stelle.",
   "help.yellow": "<b>Gelb</b>: Der Buchstabe kommt im Wort vor, aber woanders.",
   "help.grey": "<b>Grau</b>: Der Buchstabe kommt nicht vor (oder nicht so oft).",
-  "help.words": "<b>Die Lösungen</b> sind gebräuchliche Wörter im Singular. Nie gezogen werden: Eigennamen, Pluralformen, konjugierte Verben (außer sie sind auch ein Nomen oder Adjektiv), beleidigende und seltene Wörter. Als Versuch akzeptiert das Spiel fast alle und sagt dir dann, warum sie nicht die Lösung sein können.",
+  "help.words": "<b>Die Lösungen</b> sind gebräuchliche Wörter im Singular. Nie gezogen werden: Eigennamen, Pluralformen, konjugierte Verben (außer sie sind auch ein gebräuchliches Nomen oder Adjektiv), beleidigende und seltene Wörter. Als Versuch akzeptiert das Spiel fast alle und sagt dir dann, warum sie nicht die Lösung sein können.",
   "help.edit": "Um einen Buchstaben zu korrigieren oder eine Lücke zu lassen, tippe auf ein Feld des aktuellen Worts: Der nächste Buchstabe kommt dorthin. Am Computer bewegen auch die Pfeiltasten ← und → den Cursor.",
   "help.boards": "Ein gelöstes Raster stoppt, die anderen laufen weiter. Jede Taste der Tastatur ist in kleine Felder geteilt, eins pro Raster, damit du auf einen Blick siehst, was du über jedes Wort weißt.",
   "help.setup": "Mit dem Knopf oben auf der Seite wählst du das Spiel: die Besetzung, die Wortlänge (4 bis 8 Buchstaben), den Modus und die Sprache der Wörter.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Klassisch</b>: Alle Raster sind sichtbar.",
   "help.seq": "<b>Sequenz</b>: Immer nur ein Raster; das nächste wird aufgedeckt, wenn du das vorige löst, mit deinen bisherigen Versuchen schon eingetragen (hier {rows} Versuche).",
   "help.daily": "Die <b>Tagesaufgabe</b> ist für alle gleich und wechselt um Mitternacht. Das <b>Training</b> zieht so oft du willst neue Wörter. Angemeldet hast du deine Spiele und Statistiken auf all deinen Geräten.",
-  "foot.fr": "Französische Wörter aus Lexique 3.83 (CC BY-SA) und freien französischen Wortlisten. Akzente werden ignoriert: Tippe E für É, È oder Ê.",
+  "foot.fr": "Französische Wörter aus Lexique 3.83 (CC BY-SA) und freien französischen Wortlisten. Akzente werden ignoriert: Tippe E für É, È oder Ê. Das Spiel ergänzt sie im gespielten Wort, wenn nur eine Schreibweise möglich ist.",
   "foot.en": "Englische Wörter aus der Liste ENABLE (gemeinfrei), nach Häufigkeit sortiert."
 }

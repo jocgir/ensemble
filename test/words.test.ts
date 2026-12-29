@@ -62,7 +62,8 @@ test('the reasons players see', () => {
   assert.equal(why('fr', 'VARIA'), WHY.none);
   assert.equal(why('fr', 'BELLE'), WHY.none, 'common feminine forms can be drawn');
   assert.equal(why('fr', 'PARIS'), WHY.plural, 'the plural of PARI');
-  assert.equal(why('fr', 'PARLE'), WHY.conjugated);
+  assert.equal(why('fr', 'AIME'), WHY.none, 'AIMÉ');
+  assert.equal(why('fr', 'MOQUE'), WHY.conjugated);
   assert.equal(why('fr', 'TARIE'), WHY.uncommon);
   assert.equal(why('fr', 'SALOPE'), WHY.offensive);
   assert.equal(why('en', 'DOYLY'), WHY.uncommon);
@@ -81,4 +82,34 @@ test('a word written by hand in the rules is not both added and excluded', () =>
         `${lang} ${k}`,
       );
   }
+});
+
+test('the accents: one spelling for a played word, every one for a solution', async () => {
+  const { readFileSync } = await import('node:fs');
+  const plain = (w: string): string => w.normalize('NFD').replace(/\p{M}/gu, '');
+  const at = (n: number): string[][] =>
+    readFileSync(new URL(`../data/spellings/fr-${n}.txt`, import.meta.url), 'utf8')
+      .trim()
+      .split('\n')
+      .map(l => l.split(' '));
+  for (const n of [4, 5, 6, 7, 8]) {
+    const lines = at(n),
+      known = new Set(words('fr', n).words);
+    assert.equal(lines.length, 2);
+    for (const line of lines) {
+      assert.equal(new Set(line.map(x => plain(x.split('/')[0]!))).size, line.length, 'one entry per word');
+      for (const x of line)
+        for (const w of x.split('/')) {
+          assert.equal(w.length, n, `${w}: one character per tile`);
+          assert.ok(known.has(plain(w)) && plain(w) === plain(x.split('/')[0]!), w);
+        }
+    }
+    assert.ok(
+      lines[0]!.every(w => !w.includes('/') && w !== plain(w)),
+      'a played word: one spelling, with an accent',
+    );
+  }
+  const [played, solution] = at(4);
+  assert.ok(played!.includes('CAFÉ') && !played!.includes('AIMÉ') && solution!.includes('AIMÉ'));
+  assert.ok(at(6)[1]!.includes('MARCHE/MARCHÉ'));
 });

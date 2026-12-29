@@ -59,7 +59,7 @@ export function makeAnswers(lang, n) {
   const { words: all, labels } = words(lang, n),
     label = new Map(all.map((w, i) => [w, labels[i]]));
   const from = lang === 'fr' && n === 5 ? split(readFileSync(new URL('../data/quatuor-fr-5.txt', import.meta.url), 'utf8').trim(), 5) : all;
-  // A feminine form is drawn only when it was added by hand: its label is right, but it is often just as common as rare.
+  // A feminine form is drawn only when it was added by hand: most are listed next to their masculine.
   const picked = from.filter(w => !(label.get(w) & 1) && !excluded(lang, w, label.get(w)));
   const added = (RULES[lang].add[n] ?? '').split(' ').filter(Boolean);
   for (const w of added) if (w.length !== n || !label.has(w)) throw new Error(`${lang}-${n}: ${w} is not a word of descaps-words`);

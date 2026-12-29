@@ -93,7 +93,7 @@
   "help.green": "<b>Green</b>: right letter, right spot.",
   "help.yellow": "<b>Yellow</b>: the letter is in the word, elsewhere.",
   "help.grey": "<b>Grey</b>: the letter isn't there (or not that many times).",
-  "help.words": "<b>The answers</b> are common words, in the singular. Never drawn: proper nouns, plurals, conjugated verbs (unless they are also a noun or an adjective), offensive words and uncommon words. The game accepts almost all of them as guesses, and then tells you why they cannot be the answer.",
+  "help.words": "<b>The answers</b> are common words, in the singular. Never drawn: proper nouns, plurals, conjugated verbs (unless they are also a common noun or adjective), offensive words and uncommon words. The game accepts almost all of them as guesses, and then tells you why they cannot be the answer.",
   "help.edit": "To fix a letter or leave a gap, tap a tile of the word you are typing: the next letter goes there. On a computer, the ← and → keys move the cursor too.",
   "help.boards": "A solved board stops; the others keep going. Each key on the keyboard is split into small squares, one per board, so you can see at a glance what you know about each word.",
   "help.setup": "The button at the top of the page chooses the game: the formation, the word length (4 to 8 letters), the mode and the language of the words.",
@@ -104,6 +104,6 @@
   "help.classic": "<b>Classic</b>: all boards are visible.",
   "help.seq": "<b>Sequence</b>: one board at a time; the next one is revealed when you solve the previous one, with your guesses already filled in ({rows} guesses here).",
   "help.daily": "The <b>daily</b> challenge is the same for everyone and changes at midnight. <b>Practice</b> draws new words as often as you like. Signed in, you find your games and statistics on all your devices.",
-  "foot.fr": "French words from Lexique 3.83 (CC BY-SA) and free French word lists. Accents are ignored: type E for É, È or Ê.",
+  "foot.fr": "French words from Lexique 3.83 (CC BY-SA) and free French word lists. Accents are ignored: type E for É, È or Ê. The game adds them to the word once played, when only one spelling is possible.",
   "foot.en": "English words from the ENABLE word list (public domain), ranked by how often they are used."
 }
