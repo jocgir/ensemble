@@ -36,7 +36,7 @@ Signing in pours what was played without an account into the account. Another ac
 
 On first start, the game takes over the games and statistics of its first version, then called Ensemble (`ensemble-v1`).
 
-The game was called Ensemble, at `ensemble.descaps.ca`. Both addresses serve the same app: the old one must stay, because the apps installed from it get their updates there. Opened at the old address, the page checks that the new one answers, then goes there and hands over the progress kept in the browser, in the address's fragment, never sent to a server (`shared/move.ts`, `src/ui/move.ts`). An account's progress follows the account instead. The internal id stays `ensemble`: the Pages project, the tables, the browser's keys, `ENSEMBLE_URL`.
+The game was called Ensemble, at `ensemble.descaps.ca`. Both addresses serve the same app: the old one must stay, because the apps installed from it get their updates there. Opened at the old address, the page checks that the new one answers, then goes there and hands over the progress kept in the browser, in the address's fragment, never sent to a server (`shared/move.ts`, `src/ui/move.ts`). An account's progress follows the account instead: only its options are handed over, never over the account's own. The internal id stays `ensemble`: the Pages project, the tables, the browser's keys, `ENSEMBLE_URL`.
 
 ### Accounts
 

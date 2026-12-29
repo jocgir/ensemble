@@ -23,6 +23,10 @@ export const newOrigin = (origin: string): string | null => swap(origin, OLD, NE
 /** From the new address, the old one; null anywhere else. */
 export const oldOrigin = (origin: string): string | null => swap(origin, NEW, OLD);
 
+/** What an account's copy hands over: its options alone (its games and statistics are on the account). Not dated, so
+ *  that the account's own always win. */
+export const optionsOnly = (p: Progress): Progress => ({ ...emptyProgress(), prefs: p.prefs && { ...p.prefs, t: 0 } });
+
 const isEmpty = (p: Progress): boolean => !Object.keys(p.games).length && !Object.keys(p.stats).length && !p.prefs;
 
 /** The fragment that carries a progress (null: nothing to carry) and the current page's own fragment. */

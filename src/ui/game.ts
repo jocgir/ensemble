@@ -778,8 +778,8 @@ export function startGame(): void {
   render();
   loadWords();
   if (!prefs().seen) {
+    // Not dated: the rules shown on a new device are not a choice, and never replace the options kept on the account.
     prefs().seen = true;
-    touch(prefs());
     save();
     openHelp();
   }

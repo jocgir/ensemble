@@ -1,7 +1,7 @@
 // Moves players from ensemble.descaps.ca to pluriel.descaps.ca with what they played (shared/move.ts). The old address
 // keeps serving the app, because the apps installed from it get their updates there: a redirect by the server would leave
 // them on their old version for good.
-import { newOrigin, pack, unpack, welcome } from '../../shared/move.ts';
+import { newOrigin, optionsOnly, pack, unpack, welcome } from '../../shared/move.ts';
 import { flushAccount, isAccountCopy, progress, take } from './store.ts';
 
 const wait = (ms: number): Promise<false> => new Promise(done => setTimeout(() => done(false), ms));
@@ -23,10 +23,10 @@ const answers = (origin: string): Promise<boolean> =>
 export async function leave(): Promise<void> {
   const to = newOrigin(location.origin);
   if (!to || !(await answers(to))) return;
-  // An account's progress follows the account: it is only sent there a last time.
+  // An account's progress follows the account: it is sent there a last time, and only the options go along.
   const mine = isAccountCopy();
   if (mine) await Promise.race([flushAccount(), wait(3000)]);
-  location.replace(`${to}/${pack(mine ? null : progress(), location.hash.slice(1))}`);
+  location.replace(`${to}/${pack(mine ? optionsOnly(progress()) : progress(), location.hash.slice(1))}`);
   // An installed app may open the new address over this page: closed, the game is still here.
   await wait(8000);
 }
