@@ -1,4 +1,4 @@
-// What Ensemble keeps for a player: the game in progress of each kind of game, the statistics of each kind, and the
+// What Pluriel keeps for a player: the game in progress of each kind of game, the statistics of each kind, and the
 // preferences (the last setup and the options). The page keeps it in the browser (localStorage); signed in, the server
 // keeps a copy on the account, and each device merges its copy with the account's, entry by entry:
 // - a game: a later daily challenge wins; the same challenge (or the same practice words): the one with more guesses
@@ -152,7 +152,8 @@ export function merge(a: Progress, b: Progress): Progress {
   return out;
 }
 
-/** Ensemble's first browser copy (`ensemble-v1`): the same entries, its keys without a length (lang-size-mode-variant)
+/** The first browser copy, when the game was called Ensemble (`ensemble-v1`): the same entries, its keys without a
+ *  length (lang-size-mode-variant)
  *  being 5-letter games, and the preferences at the top level. */
 export function fromV1(raw: unknown): Progress | null {
   const o = obj(raw);

@@ -1,5 +1,5 @@
 {
-  "//": "Ensemble's rules on words, by language, on top of descaps-words' labels (scripts/word-rules.mjs reads them). count: how many of the most common words can be drawn, by length (French 5 letters: data/quatuor-fr-5.txt). add: drawn too (common feminine forms, common words Quatuor's list left out, words of Quebec). The others are never drawn, but accepted as guesses: plural, conjugated and proper correct the labels; offensive: insults, slurs, sexual violence and explicit slang (anatomy, medical words and everyday swearing can be drawn); uncommon: foreign words and fragments the frequencies rate too high.",
+  "//": "Pluriel's rules on words, by language, on top of descaps-words' labels (scripts/word-rules.mjs reads them). count: how many of the most common words can be drawn, by length (French 5 letters: data/quatuor-fr-5.txt). add: drawn too (common feminine forms, common words Quatuor's list left out, words of Quebec). The others are never drawn, but accepted as guesses: plural, conjugated and proper correct the labels; offensive: insults, slurs, sexual violence and explicit slang (anatomy, medical words and everyday swearing can be drawn); uncommon: foreign words and fragments the frequencies rate too high.",
   "fr": {
     "count": {
       "4": 704,

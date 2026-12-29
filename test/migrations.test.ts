@@ -1,4 +1,4 @@
-// Ensemble's migrations on an empty SQLite database, in order: the table and its checks.
+// Pluriel's migrations on an empty SQLite database, in order: the table and its checks.
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

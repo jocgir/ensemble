@@ -6,5 +6,5 @@
   "request.notFound": "존재하지 않는 주소예요.",
   "request.serverError": "오류가 발생했어요. 잠시 후 다시 시도해 주세요.",
   "account.loginRequired": "계속하려면 로그인하세요.",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

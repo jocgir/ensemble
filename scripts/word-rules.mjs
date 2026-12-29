@@ -1,5 +1,5 @@
 // Which words can be drawn, and why the others cannot. The words and their labels come from descaps-words (most common
-// first; labels: 1 feminine, 2 plural, 4 conjugated verb, 8 proper noun); Ensemble's own rules are in
+// first; labels: 1 feminine, 2 plural, 4 conjugated verb, 8 proper noun); Pluriel's own rules are in
 // data/word-rules.json. scripts/answers.mjs makes the answers with them, scripts/build-ui.mjs the reasons the page shows.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

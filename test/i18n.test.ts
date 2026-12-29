@@ -56,10 +56,10 @@ test('the catalogs are translated: only names and numbers may stay as in French'
     );
 });
 
-test('the app is Ensemble in every language; Popote is Pie outside French', () => {
+test('the app is Pluriel in every language; Popote is Pie outside French', () => {
   for (const lang of LANGS) {
-    assert.equal(uiText(lang)('layout.appName'), 'Ensemble', lang);
-    assert.equal(t(lang, 'mail.appName'), 'Ensemble', lang);
+    assert.equal(uiText(lang)('layout.appName'), 'Pluriel', lang);
+    assert.equal(t(lang, 'mail.appName'), 'Pluriel', lang);
     if (lang !== 'fr')
       for (const [key, text] of Object.entries(UI_CATALOGS[lang])) assert.ok(!/\bPopote\b/.test(text), `${lang} ${key} names Popote`);
   }

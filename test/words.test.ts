@@ -1,6 +1,6 @@
-// The words come from descaps-words, shared with Pigment, the Wordle solver: every answer of Ensemble is a word of
-// those lists, for its language and length, so a game of Ensemble can always be solved with Pigment, and every
-// language and length Ensemble plays has a list of guesses there. Run: npm test
+// The words come from descaps-words, shared with Pigment, the Wordle solver: every answer of Pluriel is a word of
+// those lists, for its language and length, so a game of Pluriel can always be solved with Pigment, and every
+// language and length Pluriel plays has a list of guesses there. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

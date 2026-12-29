@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "단어 게임: 4~8글자 단어를 한 번에 1, 2, 4, 8, 16개 찾아보세요. 프랑스어로도 영어로도 즐길 수 있어요. 오늘의 도전과 연습 모드. 광고 없음.",
   "layout.language": "언어",
-  "layout.footer": "Ensemble은 광고 없는 자유 소프트웨어(AGPL)입니다.",
+  "layout.footer": "Pluriel은 광고 없는 자유 소프트웨어(AGPL)입니다.",
   "layout.oops": "앗!",
   "layout.backHome": "게임으로 돌아가기",
   "common.serverDown": "서버가 응답하지 않습니다. 연결을 확인한 뒤 다시 시도하세요.",

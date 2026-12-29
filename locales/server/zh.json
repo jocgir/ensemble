@@ -6,5 +6,5 @@
   "request.notFound": "此地址不存在。",
   "request.serverError": "出错了。请稍后重试。",
   "account.loginRequired": "请登录后继续。",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

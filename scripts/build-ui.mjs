@@ -2,7 +2,7 @@
 // language and fallback, is in app.js; each other language's catalog (locales/ui/<lang>.json) becomes its own chunk in
 // public/chunks/, named by its content's hash, which the page loads only when it uses that language.
 // The words accepted as guesses are descaps-words' lists (the version package.json pins, shared with Pigment), copied
-// into public/dict/ for the languages and lengths Ensemble plays (those of data/answers.json).
+// into public/dict/ for the languages and lengths Pluriel plays (those of data/answers.json).
 // public/app.js, public/chunks/ and public/dict/ are generated: they are git-ignored. npm run dev and npm run deploy build them first.
 // Usage: node scripts/build-ui.mjs [--watch]
 import * as esbuild from 'esbuild';
@@ -23,7 +23,7 @@ const options = {
   logLevel: 'warning',
 };
 
-/** Copies descaps-words' lists of the languages and lengths Ensemble plays into public/dict/, each with why its words
+/** Copies descaps-words' lists of the languages and lengths Pluriel plays into public/dict/, each with why its words
  *  are never drawn (<lang>-<n>.why.txt, one digit per word: scripts/word-rules.mjs) and, in French, the accents
  *  (<lang>-<n>.accents.txt: scripts/spellings.mjs). */
 export function copyGuessLists() {

@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "ことば当てゲーム：4〜8文字の単語を1、2、4、8、16個まとめて当てよう。フランス語でも英語でも。毎日のチャレンジと練習モード。広告なし。",
   "layout.language": "言語",
-  "layout.footer": "Ensemble はフリーソフトウェア（AGPL）で、広告はありません。",
+  "layout.footer": "Pluriel はフリーソフトウェア（AGPL）で、広告はありません。",
   "layout.oops": "おっと！",
   "layout.backHome": "ゲームに戻る",
   "common.serverDown": "サーバーが応答しません。接続を確認して、もう一度お試しください。",

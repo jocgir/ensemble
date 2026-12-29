@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "The word game: find 1, 2, 4, 8 or 16 words at once, from 4 to 8 letters, in French or in English. A daily challenge and practice. No ads.",
   "layout.language": "Language",
-  "layout.footer": "Ensemble is free software (AGPL), with no ads.",
+  "layout.footer": "Pluriel is free software (AGPL), with no ads.",
   "layout.oops": "Oops!",
   "layout.backHome": "Back to the game",
   "common.serverDown": "The server is not answering. Check your connection, then try again.",

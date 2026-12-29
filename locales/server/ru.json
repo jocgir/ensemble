@@ -6,5 +6,5 @@
   "request.notFound": "Такого адреса не существует.",
   "request.serverError": "Произошла ошибка. Повторите попытку через минуту.",
   "account.loginRequired": "Войдите, чтобы продолжить.",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

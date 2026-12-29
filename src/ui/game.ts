@@ -481,12 +481,12 @@ export function openHelp(): void {
 }
 
 /** The address to play, in the shared text (the same wherever the page runs: a test server, pages.dev). */
-const SITE = 'ensemble.descaps.ca';
+const SITE = 'pluriel.descaps.ca';
 /** The result to share: the formation and the challenge, each board's guess count, then the boards in colour. */
 function resultText(): string {
   const s = setup();
   const title =
-    `Ensemble ${sizeName(s.size)} ${s.lang.toUpperCase()}${s.len !== 5 ? ' · ' + tx('chip.letters', { n: s.len }) : ''}` +
+    `Pluriel ${sizeName(s.size)} ${s.lang.toUpperCase()}${s.len !== 5 ? ' · ' + tx('chip.letters', { n: s.len }) : ''}` +
     (s.mode === 'daily' ? ` · ${tx('game.no', { day: G.day! })}` : ` · ${tx('mode.practice').toLowerCase()}`) +
     (s.variant === 'seq' ? ` · ${tx('variant.seq')}` : '');
   return shareText(G, { title, score: `${isWon(G) ? G.guesses.length : 'X'}/${rows()}`, cols: cols(), site: SITE });

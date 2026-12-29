@@ -1,10 +1,10 @@
-# Ensemble: the word game, 1 to 16 words at once
+# Pluriel: the word game, 1 to 16 words at once
 
 *[Version française : LISEZMOI.md](LISEZMOI.md)*
 
 Find 1, 2, 4, 8 or 16 words of 4 to 8 letters at once, in French or in English: **Solo** (a plain Wordle, 6 guesses), **Duet**, **Quartet**, **Octet** and **Orchestra**. Every word you enter goes into all the boards, and each board colours it against its own word. A **daily challenge**, the same for everyone, and **practice** as often as you like; in the **Sequence** variant, one board at a time. The successor of Quatuor.
 
-Online: https://ensemble.descaps.ca (Cloudflare Pages project « ensemble »).
+Online: https://pluriel.descaps.ca (Cloudflare Pages project « ensemble »).
 
 - **No account needed**: games and statistics stay in the browser.
 - **With a descaps.ca account** (the same as [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon), [Popote](https://github.com/jocgir/popote) and [Pep](https://github.com/jocgir/pep)), they follow the player on every device.
@@ -12,7 +12,7 @@ Online: https://ensemble.descaps.ca (Cloudflare Pages project « ensemble »).
 - **Installable** on a phone or a computer, and playable **offline** once opened.
 - The top bar stays small: one button says what is being played (« Quartet · 5 · EN ») and opens the choice of formation, length, mode, variant and language of the words.
 
-Ensemble is free software ([AGPL-3.0](LICENSE)). The word lists come from [descaps-words](https://github.com/jocgir/descaps-words), shared with [Pigment](https://github.com/jocgir/pigment), the Wordle solver, with their own licences: French words from [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) and free French word lists; English words from the ENABLE list (public domain).
+Pluriel is free software ([AGPL-3.0](LICENSE)). The word lists come from [descaps-words](https://github.com/jocgir/descaps-words), shared with [Pigment](https://github.com/jocgir/pigment), the Wordle solver, with their own licences: French words from [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) and free French word lists; English words from the ENABLE list (public domain).
 
 ## How it works
 
@@ -34,15 +34,17 @@ The answers are in the page (`data/answers.json`); the words accepted as guesses
 
 Signing in pours what was played without an account into the account. Another account signing in on the same device starts from its own progress. Signing out (here or in another app of descaps.ca) clears the device's copy; it stays on the account.
 
-On first start, Ensemble takes over its first version's games and statistics (`ensemble-v1`).
+On first start, the game takes over the games and statistics of its first version, then called Ensemble (`ensemble-v1`).
+
+The game was called Ensemble, at `ensemble.descaps.ca`. Both addresses serve the same app: the old one must stay, because the apps installed from it get their updates there. Opened at the old address, the page checks that the new one answers, then goes there and hands over the progress kept in the browser, in the address's fragment, never sent to a server (`shared/move.ts`, `src/ui/move.ts`). An account's progress follows the account instead. The internal id stays `ensemble`: the Pages project, the tables, the browser's keys, `ENSEMBLE_URL`.
 
 ### Accounts
 
-Ensemble uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)): sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Ensemble's frame; the server mounts their handlers under `/api/auth` and `/api/account` (`server/auth.ts`). The logo opens the other apps of descaps.ca, for everyone (descaps-common's app switcher; Ensemble's home first).
+Pluriel uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)): sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Pluriel's frame; the server mounts their handlers under `/api/auth` and `/api/account` (`server/auth.ts`). The logo opens the other apps of descaps.ca, for everyone (descaps-common's app switcher; Pluriel's home first).
 
 What it needs:
 
-- `wrangler.toml` binds the shared database (Potluck's, `PL`): accounts, sessions, addresses, codes. Ensemble never changes its schema.
+- `wrangler.toml` binds the shared database (Potluck's, `PL`): accounts, sessions, addresses, codes. Pluriel never changes its schema.
 - The **`ACCOUNTS_SECRET` secret**, the same in every app of descaps.ca (`npx wrangler pages secret put ACCOUNTS_SECRET`).
 - **`COOKIE_DOMAIN = "descaps.ca"`**: the session cookie is valid in every app.
 - On another address (`*.pages.dev`), the page sends people to `ENSEMBLE_URL`.
@@ -61,14 +63,14 @@ Without the shared database or the secret, the game still works, without sign-in
 | `shared/*.ts` | Shared by the server and the page: the game's rules (`game`), the word being typed (`entry`), progress and its merge (`progress`), the result to share (`share`), the API's types (`api`) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, in ICU MessageFormat; French is the source |
 | `data/answers.json`, `data/word-rules.json`, `data/quatuor-fr-5.txt` | The answers; the rules that choose them; Quatuor's French 5-letter words, its first list (at least twice per million words in the books of Lexique 3.83) |
-| `migrations/*.sql` | Ensemble's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
+| `migrations/*.sql` | Pluriel's table (`ensemble_progress`) in the games' shared D1 database (`games`), tracked in `ensemble_migrations` |
 | `scripts/` | The build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), the answers (`answers.mjs`, `word-rules.mjs`), a local account (`dev-account.mjs`) |
 
 ## The word lists
 
-The words come from [descaps-words](https://github.com/jocgir/descaps-words), the lists Ensemble shares with [Pigment](https://github.com/jocgir/pigment), the Wordle solver, so that every game of Ensemble can be solved with Pigment. `package.json` pins a tagged version.
+The words come from [descaps-words](https://github.com/jocgir/descaps-words), the lists Pluriel shares with [Pigment](https://github.com/jocgir/pigment), the Wordle solver, so that every game of Pluriel can be solved with Pigment. `package.json` pins a tagged version.
 
-- **Guesses**: `scripts/build-ui.mjs` copies descaps-words' lists of the languages and lengths Ensemble plays into `public/dict/` (git-ignored).
+- **Guesses**: `scripts/build-ui.mjs` copies descaps-words' lists of the languages and lengths Pluriel plays into `public/dict/` (git-ignored).
 - **Answers**: `data/answers.json`, common words in the singular, made by `npm run answers` from descaps-words and `data/word-rules.json`. Never drawn: proper nouns, plurals, conjugated verbs (unless they are also a common noun or adjective), offensive words and uncommon words. The rules file says how many words of each length are common enough, corrects descaps-words' labels, and adds words by hand: common feminine forms, common words Quatuor's list had left out, words of Quebec. The daily challenges are drawn from the answers: changing them changes every challenge not started yet.
 - **Accents**: the game is played without accents and adds them to a French word once played, when only one spelling is possible (CAFÉ; MARCHE stays as typed, since MARCHÉ exists). A solution shows its own once found (AIMÉ, not the verb), and the results show every spelling. `data/spellings/` holds them, made from Lexique 3.83 (CC BY-SA 4.0) by `node scripts/spellings.mjs <Lexique383.tsv>`; the build copies them next to the lists of guesses (`fr-<n>.accents.txt`).
 - **Reasons**: the build writes, next to each list of guesses, why each word is never drawn (`<lang>-<n>.why.txt`, `scripts/word-rules.mjs`). The game says it as soon as such a word is typed; the word can still be played.
@@ -103,9 +105,9 @@ npm run lint
 - `test/entry.test.ts`: the word being typed: the cursor, the gaps, erasing.
 - `test/game.test.ts`: colours, the daily draw unchanged from before (every language, formation, length and variant), Solo, the guesses allowed, hard mode, the keyboard and statistics.
 - `test/progress.test.ts`: what is accepted, merging two devices, taking over the first version's data.
-- `test/i18n.test.ts`: the catalogs complete and valid in every language, translated, and the app is called Ensemble everywhere.
+- `test/i18n.test.ts`: the catalogs complete and valid in every language, translated, and the app is called Pluriel everywhere.
 - `test/migrations.test.ts`: the migration applies to an empty SQLite database, with its constraints.
-- `test/api.test.mjs` starts the app on throwaway local databases (Ensemble's migration and the shared database's real schema, made-up accounts): the page without an account, the session, sign-up by code, JSON-only writes, two devices merging their progress, invalid entries dropped, and privacy between accounts.
+- `test/api.test.mjs` starts the app on throwaway local databases (Pluriel's migration and the shared database's real schema, made-up accounts): the page without an account, the session, sign-up by code, JSON-only writes, two devices merging their progress, invalid entries dropped, and privacy between accounts.
 
 The tests also run on GitHub for each PR.
 

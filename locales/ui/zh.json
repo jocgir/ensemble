@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "猜词游戏：一次猜出 1、2、4、8 或 16 个单词，长度 4 到 8 个字母，法语或英语均可。每日挑战，随时练习。无广告。",
   "layout.language": "语言",
-  "layout.footer": "Ensemble 是自由软件（AGPL），无广告。",
+  "layout.footer": "Pluriel 是自由软件（AGPL），无广告。",
   "layout.oops": "哎呀！",
   "layout.backHome": "返回游戏",
   "common.serverDown": "服务器没有响应。请检查网络连接，然后重试。",

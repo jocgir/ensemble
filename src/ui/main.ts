@@ -10,6 +10,7 @@ import { lang, setLang, useLang, tx } from './lang.ts';
 import { api } from './api.ts';
 import { getSession, known, forget, isOffline, whenSignedOut } from './session.ts';
 import { renderTop, renderFooter, showGame, title } from './layout.ts';
+import { arrive, leave } from './move.ts';
 import { startGame, render, reload, close } from './game.ts';
 import { viewSignIn, whenSignedIn, unmountSignIn } from './signin.ts';
 import { viewAccount, whenSignedOutHere, unmountAccount } from './account.ts';
@@ -66,14 +67,16 @@ whenSignedOutHere(() => {
 const describe = (): void => {
   document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description'));
 };
+await leave();
+arrive();
 await useLang(lang());
-const pwa = startPwa({ lang: lang(), name: 'Ensemble', classes: { button: 'btn sm', secondary: 'btn sm alt' } });
+const pwa = startPwa({ lang: lang(), name: 'Pluriel', classes: { button: 'btn sm', secondary: 'btn sm alt' } });
 // The language menus (the top bar's, the options', « My account »'s): the page is drawn again in the chosen language (the API answers in
 // it too). Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
 bindAppSwitchers();
 bindHeaderEnds(async l => {
   await setLang(l);
-  pwa.setLang(l, 'Ensemble');
+  pwa.setLang(l, 'Pluriel');
   if (known()?.signedIn) api('PUT', '/lang', { lang: langOf(l) }).catch(() => {});
   describe();
   renderTop();

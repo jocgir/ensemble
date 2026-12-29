@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "Das Wortspiel: Finde 1, 2, 4, 8 oder 16 Wörter gleichzeitig, mit 4 bis 8 Buchstaben, auf Französisch oder Englisch. Eine Tagesaufgabe und freies Training. Ohne Werbung.",
   "layout.language": "Sprache",
-  "layout.footer": "Ensemble ist freie Software (AGPL), ohne Werbung.",
+  "layout.footer": "Pluriel ist freie Software (AGPL), ohne Werbung.",
   "layout.oops": "Hoppla!",
   "layout.backHome": "Zurück zum Spiel",
   "common.serverDown": "Der Server antwortet nicht. Prüfe deine Verbindung und versuche es erneut.",
