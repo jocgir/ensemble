@@ -1,8 +1,8 @@
 // The move from ensemble.descaps.ca to pluriel.descaps.ca: where from, where to, and the progress handed over.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newOrigin, oldOrigin, pack, unpack, welcome } from '../shared/move.ts';
-import { emptyProgress, sanitize, type Progress } from '../shared/progress.ts';
+import { newOrigin, oldOrigin, optionsOnly, pack, unpack, welcome } from '../shared/move.ts';
+import { emptyProgress, merge, sanitize, type Progress } from '../shared/progress.ts';
 
 const OLD = 'https://ensemble.descaps.ca',
   NEW = 'https://pluriel.descaps.ca';
@@ -25,6 +25,16 @@ test('the progress and the page arrive whole', () => {
   assert.deepEqual(unpack(pack(played, 'account')), { progress: played, page: 'account' });
   assert.deepEqual(unpack(pack(played, '')), { progress: played, page: '' });
   assert.match(pack(played, ''), /^#from-ensemble=[\w-]+$/);
+});
+
+test("an account's copy hands over its options alone, and never replaces the account's own", () => {
+  const p = unpack(pack(optionsOnly(played), ''))!.progress;
+  assert.deepEqual([p.games, p.stats], [{}, {}]);
+  assert.deepEqual(p.prefs, { ...played.prefs, t: 0 });
+  assert.equal(pack(optionsOnly(emptyProgress()), ''), '');
+  const account = { ...played, prefs: { ...played.prefs!, size: 8 as const, t: 1 } };
+  assert.equal(merge(account, p).prefs?.size, 8);
+  assert.equal(merge(p, account).prefs?.size, 8);
 });
 
 test('nothing to carry: the page alone; too much: the page alone', () => {

@@ -36,7 +36,7 @@ Se connecter verse dans le compte ce qui a été joué sans compte. Un autre com
 
 Au premier lancement, le jeu reprend les parties et statistiques de sa première version, alors appelée Ensemble (`ensemble-v1`).
 
-Le jeu s'appelait Ensemble, à `ensemble.descaps.ca`. Les deux adresses servent la même app : l'ancienne doit rester, car les apps installées depuis elle y prennent leurs mises à jour. Ouverte à l'ancienne adresse, la page vérifie que la nouvelle répond, puis y va en lui remettant la progression gardée dans le navigateur, dans le fragment de l'adresse, jamais envoyé à un serveur (`shared/move.ts`, `src/ui/move.ts`). La progression d'un compte suit plutôt le compte. L'identifiant interne reste `ensemble` : le projet Pages, les tables, les clés du navigateur, `ENSEMBLE_URL`.
+Le jeu s'appelait Ensemble, à `ensemble.descaps.ca`. Les deux adresses servent la même app : l'ancienne doit rester, car les apps installées depuis elle y prennent leurs mises à jour. Ouverte à l'ancienne adresse, la page vérifie que la nouvelle répond, puis y va en lui remettant la progression gardée dans le navigateur, dans le fragment de l'adresse, jamais envoyé à un serveur (`shared/move.ts`, `src/ui/move.ts`). La progression d'un compte suit plutôt le compte : seules ses options sont remises, sans jamais remplacer celles du compte. L'identifiant interne reste `ensemble` : le projet Pages, les tables, les clés du navigateur, `ENSEMBLE_URL`.
 
 ### Les comptes
 
