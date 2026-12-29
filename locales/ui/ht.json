@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "Jwèt mo a: jwenn 1, 2, 4, 8 oswa 16 mo an menm tan, ki gen 4 a 8 lèt, an fransè oswa an angle. Yon defi chak jou ak pratik. San piblisite.",
   "layout.language": "Lang",
-  "layout.footer": "Ensemble se yon lojisyèl lib (AGPL), san piblisite.",
+  "layout.footer": "Pluriel se yon lojisyèl lib (AGPL), san piblisite.",
   "layout.oops": "Ayayay!",
   "layout.backHome": "Tounen nan jwèt la",
   "common.serverDown": "Sèvè a pa reponn. Tcheke koneksyon ou, epi eseye ankò.",

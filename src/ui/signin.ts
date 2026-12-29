@@ -1,5 +1,5 @@
 // Signing in and signing up (#signin[&back=…]): descaps-common's sign-in form, the same in every app of descaps.ca,
-// drawn here in Ensemble's frame and look (its texts are descaps-common's; its API is the server's /api/auth, signInApi):
+// drawn here in Pluriel's frame and look (its texts are descaps-common's; its API is the server's /api/auth, signInApi):
 //   1. an email address;
 //   2. its password, when the account has one; else a 6-digit code sent to it (a new address: the code creates the
 //      account, which may choose a password at that step, under the strength hint);
@@ -52,9 +52,9 @@ export async function viewSignIn(): Promise<void> {
       lang: lang(),
       classes: CLASSES,
       resume,
-      // Ensemble's API helper: its errors come in the page's language.
+      // Pluriel's API helper: its errors come in the page's language.
       request: (method, url, body) => api(method, url.replace(/^\/api/, ''), body),
-      // Ensemble's toast; a refusal shown nowhere else comes in red.
+      // Pluriel's toast; a refusal shown nowhere else comes in red.
       notify: (text: string, error?: boolean) => toast(text, error ? 6000 : 4000, error),
       // Signed in: the session is read again, and the page goes back to where it was.
       onSignedIn: () => {

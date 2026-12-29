@@ -1,4 +1,4 @@
-// API tests: start the app with wrangler on throwaway local databases (Ensemble's migrations/, and the shared database's
+// API tests: start the app with wrangler on throwaway local databases (Pluriel's migrations/, and the shared database's
 // real schema from descaps-common for the accounts and sessions), then use it the way the page does.
 // The app runs as a local run (DEV=1) with no mail key: codes are returned as devCode; OFFLINE=1 skips the
 // breached-password check, so the tests need no network. Only made-up people and data.

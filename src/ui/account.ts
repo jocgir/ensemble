@@ -1,5 +1,5 @@
 // The account page (#account): descaps-common's « My account », the same page in every app of descaps.ca (addresses,
-// password, language, images, signing out of every device), drawn here in Ensemble's frame and look. Its texts are
+// password, language, images, signing out of every device), drawn here in Pluriel's frame and look. Its texts are
 // descaps-common's; its API is the server's /api/account (accountApi). An old account without any address is sent here
 // first (session.ts): the page says so itself and asks for one. A change of language draws it again (main.ts).
 import { mountAccountPage, type AccountPageClasses } from 'descaps-common/ui/account';
@@ -10,7 +10,7 @@ import { getSession, forget, loginUrl } from './session.ts';
 import { go } from './nav.ts';
 import { lang, tx } from './lang.ts';
 
-/** Ensemble's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
+/** Pluriel's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
 export const CLASSES: Partial<AccountPageClasses> = {
   section: 'card mt',
   button: 'btn',
@@ -59,9 +59,9 @@ export async function viewAccount(): Promise<void> {
       api: '/api/account',
       lang: lang(),
       classes: CLASSES,
-      // Ensemble's API helper: its errors come in the page's language.
+      // Pluriel's API helper: its errors come in the page's language.
       request: (method, url, body) => api(method, url.replace(/^\/api/, ''), body),
-      // Ensemble's toast; a refusal shown nowhere else comes in red.
+      // Pluriel's toast; a refusal shown nowhere else comes in red.
       notify: (text: string, error?: boolean) => toast(text, error ? 6000 : 4000, error),
       onChange: () => {
         if (first) first = false;

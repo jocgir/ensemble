@@ -1,4 +1,4 @@
-/* Ensemble's styles: the game (boards, keyboard, dialogs), then the compact top bar, Solo, and the pages of the
+/* Pluriel's styles: the game (boards, keyboard, dialogs), then the compact top bar, Solo, and the pages of the
    account (descaps-common's sign-in form and « My account », with the classes given in src/ui/account.ts). */
 
 :root {
@@ -623,7 +623,7 @@ footer a {
   }
 }
 
-/* ---- Ensemble : tailles de 2 à 16 grilles ---- */
+/* ---- Pluriel : tailles de 2 à 16 grilles ---- */
 .wrap {
   max-width: var(--maxw, 780px);
 }

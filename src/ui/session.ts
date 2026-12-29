@@ -1,5 +1,5 @@
 // Who is signed in: the session, read once per page load (GET /api/session), and the top bar's account menu.
-// Playing needs no account. The accounts are descaps.ca's shared accounts: Ensemble serves sign-up and sign-in itself
+// Playing needs no account. The accounts are descaps.ca's shared accounts: Pluriel serves sign-up and sign-in itself
 // (#signin, signin.ts) and the account page (#account, account.ts). The session cookie is for the whole domain, so a
 // sign-in in another app of descaps.ca is valid here too. Signed in, the progress follows the account (store.ts).
 // Offline, the last session read on this device is used (kept in localStorage): the game goes on, and the progress
@@ -22,7 +22,7 @@ export const loginUrl = (): string => {
   const here = location.hash.slice(1);
   return '#signin' + (here && !/^(signin|account)\b/.test(here) ? '&back=' + encodeURIComponent(here) : '');
 };
-/** The session's cookie is for the shared domain (descaps.ca): on another address (pages.dev), go to Ensemble's own. */
+/** The session's cookie is for the shared domain (descaps.ca): on another address (pages.dev), go to Pluriel's own. */
 const sameDomain = (url: string): boolean => {
   const tail = (x: string) => x.split('.').slice(-2).join('.');
   try {
@@ -50,7 +50,7 @@ const NOBODY: SessionView = {
 };
 
 /**
- * The session: 'away' when the page is leaving (to Ensemble's own address, or to the account page), else the session
+ * The session: 'away' when the page is leaving (to Pluriel's own address, or to the account page), else the session
  * (`signedIn` false when nobody is). Without a network, this device's last copy, or nobody.
  */
 export async function getSession(): Promise<SessionView | 'away'> {

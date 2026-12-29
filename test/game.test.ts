@@ -35,7 +35,7 @@ test('colours: right place, elsewhere, absent, and repeated letters counted once
   assert.deepEqual(feedback('ALLEE', 'LAPIN'), [1, 1, 0, 0, 0]);
 });
 
-/** The first Ensemble's draw, as it was written in its page: the daily words must never change. */
+/** The draw of the first Ensemble (the game's former name), as it was written in its page: the daily words must never change. */
 function oldDaily(d: number, S: { lang: string; size: number; len: number; variant: string }): string[] {
   const A = list(S.lang as WordLang, S.len as Len);
   const rng = (a: number) => () => {

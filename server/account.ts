@@ -1,7 +1,7 @@
 // Who is signed in. The accounts are descaps.ca's shared accounts (descaps-common), kept in the shared database
 // (Potluck's, binding PL); the session cookie (pl_session) is for the whole domain, so one sign-in is valid in every
-// app. Ensemble serves sign-up and sign-in itself (server/auth.ts). Playing needs no account; signed in, the progress is kept on the account (server/progress.ts).
-// Ensemble never changes the shared database's schema: descaps-common's migrations do, applied from Potluck.
+// app. Pluriel serves sign-up and sign-in itself (server/auth.ts). Playing needs no account; signed in, the progress is kept on the account (server/progress.ts).
+// Pluriel never changes the shared database's schema: descaps-common's migrations do, applied from Potluck.
 import type { SessionView } from '../shared/api.ts';
 import {
   appImageIds,

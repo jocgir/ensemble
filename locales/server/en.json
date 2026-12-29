@@ -6,5 +6,5 @@
   "request.notFound": "This address doesn't exist.",
   "request.serverError": "Something went wrong. Try again in a moment.",
   "account.loginRequired": "Sign in to continue.",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

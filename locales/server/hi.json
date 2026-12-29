@@ -6,5 +6,5 @@
   "request.notFound": "यह पता मौजूद नहीं है।",
   "request.serverError": "कोई त्रुटि हुई। थोड़ी देर बाद दोबारा कोशिश करें।",
   "account.loginRequired": "जारी रखने के लिए साइन इन करें।",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

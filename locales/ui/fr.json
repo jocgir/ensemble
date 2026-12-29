@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "Le jeu de mots : trouvez 1, 2, 4, 8 ou 16 mots à la fois, de 4 à 8 lettres, en français ou en anglais. Un défi du jour et l'entraînement. Sans publicité.",
   "layout.language": "Langue",
-  "layout.footer": "Ensemble est un logiciel libre (AGPL), sans publicité.",
+  "layout.footer": "Pluriel est un logiciel libre (AGPL), sans publicité.",
   "layout.oops": "Oups !",
   "layout.backHome": "Retour au jeu",
   "common.serverDown": "Le serveur ne répond pas. Vérifiez votre connexion, puis réessayez.",

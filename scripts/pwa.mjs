@@ -1,6 +1,6 @@
-// What makes Ensemble installable (« Add to Home Screen »), read by scripts/build.mjs and by the icon script:
+// What makes Pluriel installable (« Add to Home Screen »), read by scripts/build.mjs and by the icon script:
 //   node node_modules/descaps-common/scripts/pwa-icons.mjs scripts/pwa.mjs public/icons
-// The icon is the page's logo: four letter tiles (green, yellow, orange, white) on Ensemble's blue.
+// The icon is the page's logo: four letter tiles (green, yellow, orange, white) on Pluriel's blue.
 import { textsFromCatalogs } from 'descaps-common/pwa/build';
 
 export const icon = {
@@ -15,5 +15,5 @@ export const app = {
   // The page's blue (style.css: --bg), for the bar and the splash screen.
   themeColor: '#2433b8',
   backgroundColor: '#2433b8',
-  texts: textsFromCatalogs(new URL('../locales/ui/', import.meta.url), { name: 'Ensemble', description: 'layout.description' }),
+  texts: textsFromCatalogs(new URL('../locales/ui/', import.meta.url), { name: 'Pluriel', description: 'layout.description' }),
 };

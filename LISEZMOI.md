@@ -1,10 +1,10 @@
-# Ensemble : le jeu de mots, de 1 à 16 mots à la fois
+# Pluriel : le jeu de mots, de 1 à 16 mots à la fois
 
 *[English version: README.md](README.md)*
 
 Trouvez 1, 2, 4, 8 ou 16 mots de 4 à 8 lettres en même temps, en français ou en anglais : **Solo** (un Wordle ordinaire, 6 essais), **Duo**, **Quatuor**, **Octuor** et **Orchestre**. Chaque mot proposé s'inscrit dans toutes les grilles, et chaque grille le colore selon son propre mot. Un **défi du jour**, le même pour tout le monde, et l'**entraînement** à volonté ; en variante **Séquence**, une grille à la fois. Successeur de Quatuor.
 
-En ligne : https://ensemble.descaps.ca (projet Cloudflare Pages « ensemble »).
+En ligne : https://pluriel.descaps.ca (projet Cloudflare Pages « ensemble »).
 
 - **Sans compte**, on joue tout de suite : les parties et les statistiques restent dans le navigateur.
 - **Avec le compte de descaps.ca** (le même que [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon), [Popote](https://github.com/jocgir/popote) et [Pep](https://github.com/jocgir/pep)), elles suivent la personne sur tous ses appareils.
@@ -12,7 +12,7 @@ En ligne : https://ensemble.descaps.ca (projet Cloudflare Pages « ensemble »).
 - **Installable** sur un téléphone ou un ordinateur, et jouable **hors ligne** une fois ouverte.
 - L'entête reste petit : un seul bouton dit ce qu'on joue (« Quatuor · 5 · FR ») et ouvre le choix de la formation, de la longueur, du mode, de la variante et de la langue des mots.
 
-Ensemble est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), partagé avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, et ont leurs propres licences : les mots français viennent de [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) et de listes libres du français ; les mots anglais, de la liste ENABLE (domaine public).
+Pluriel est un logiciel libre ([AGPL-3.0](LICENSE)). Les listes de mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), partagé avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, et ont leurs propres licences : les mots français viennent de [Lexique 3.83](http://www.lexique.org/) (CC BY-SA 4.0) et de listes libres du français ; les mots anglais, de la liste ENABLE (domaine public).
 
 ## Comment ça marche
 
@@ -34,15 +34,17 @@ Les solutions sont dans la page (`data/answers.json`) ; les mots acceptés comme
 
 Se connecter verse dans le compte ce qui a été joué sans compte. Un autre compte qui se connecte sur le même appareil repart de sa propre progression. Se déconnecter (ici ou dans une autre app de descaps.ca) efface la copie de l'appareil ; elle reste sur le compte.
 
-Au premier lancement, Ensemble reprend les parties et statistiques de sa première version (`ensemble-v1`).
+Au premier lancement, le jeu reprend les parties et statistiques de sa première version, alors appelée Ensemble (`ensemble-v1`).
+
+Le jeu s'appelait Ensemble, à `ensemble.descaps.ca`. Les deux adresses servent la même app : l'ancienne doit rester, car les apps installées depuis elle y prennent leurs mises à jour. Ouverte à l'ancienne adresse, la page vérifie que la nouvelle répond, puis y va en lui remettant la progression gardée dans le navigateur, dans le fragment de l'adresse, jamais envoyé à un serveur (`shared/move.ts`, `src/ui/move.ts`). La progression d'un compte suit plutôt le compte. L'identifiant interne reste `ensemble` : le projet Pages, les tables, les clés du navigateur, `ENSEMBLE_URL`.
 
 ### Les comptes
 
-Ensemble utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)) : la connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre d'Ensemble ; le serveur monte leurs gestionnaires sous `/api/auth` et `/api/account` (`server/auth.ts`). Le logo ouvre les autres apps de descaps.ca, pour tout le monde (le sélecteur d'apps de descaps-common ; l'accueil d'Ensemble en premier).
+Pluriel utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)) : la connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre de Pluriel ; le serveur monte leurs gestionnaires sous `/api/auth` et `/api/account` (`server/auth.ts`). Le logo ouvre les autres apps de descaps.ca, pour tout le monde (le sélecteur d'apps de descaps-common ; l'accueil de Pluriel en premier).
 
 Ce qu'il faut :
 
-- `wrangler.toml` relie la base commune (celle de Potluck, `PL`) : comptes, sessions, adresses, codes. Ensemble n'en change jamais le schéma.
+- `wrangler.toml` relie la base commune (celle de Potluck, `PL`) : comptes, sessions, adresses, codes. Pluriel n'en change jamais le schéma.
 - Le **secret `ACCOUNTS_SECRET`**, le même dans toutes les apps de descaps.ca (`npx wrangler pages secret put ACCOUNTS_SECRET`).
 - **`COOKIE_DOMAIN = "descaps.ca"`** : le témoin de session vaut dans toutes les apps.
 - Sur une autre adresse (`*.pages.dev`), la page renvoie vers `ENSEMBLE_URL`.
@@ -61,14 +63,14 @@ Sans base commune ni secret, le jeu marche quand même, sans connexion.
 | `shared/*.ts` | Commun au serveur et à la page : les règles du jeu (`game`), le mot en cours de saisie (`entry`), la progression et sa fusion (`progress`), le résultat à partager (`share`), les types de l'API (`api`) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source |
 | `data/answers.json`, `data/word-rules.json`, `data/quatuor-fr-5.txt` | Les solutions ; les règles qui les choisissent ; les 5 lettres françaises de Quatuor, sa première liste (au moins 2 occurrences par million de mots dans les livres de Lexique 3.83) |
-| `migrations/*.sql` | La table d'Ensemble (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
+| `migrations/*.sql` | La table de Pluriel (`ensemble_progress`) dans la base D1 commune aux jeux (`games`), suivie dans `ensemble_migrations` |
 | `scripts/` | Le build (`build.mjs`, `build-ui.mjs`, `pwa.mjs`), les solutions (`answers.mjs`, `word-rules.mjs`), un compte local (`dev-account.mjs`) |
 
 ## Les listes de mots
 
-Les mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), les listes qu'Ensemble partage avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, si bien que toute partie d'Ensemble se résout avec Pigment. `package.json` épingle une version taguée.
+Les mots viennent de [descaps-words](https://github.com/jocgir/descaps-words), les listes que Pluriel partage avec [Pigment](https://github.com/jocgir/pigment), le solveur Wordle, si bien que toute partie de Pluriel se résout avec Pigment. `package.json` épingle une version taguée.
 
-- **Essais** : `scripts/build-ui.mjs` copie dans `public/dict/` (ignoré par git) les listes de descaps-words des langues et longueurs que joue Ensemble.
+- **Essais** : `scripts/build-ui.mjs` copie dans `public/dict/` (ignoré par git) les listes de descaps-words des langues et longueurs que joue Pluriel.
 - **Solutions** : `data/answers.json`, des mots courants au singulier, produits par `npm run answers` à partir de descaps-words et de `data/word-rules.json`. Ne sont jamais tirés : les noms propres, les pluriels, les verbes conjugués (sauf s'ils sont aussi un nom ou un adjectif courant), les mots offensants et les mots peu courants. Le fichier de règles dit combien de mots de chaque longueur sont assez courants, corrige les étiquettes de descaps-words et ajoute des mots à la main : des féminins courants, des mots courants que la liste de Quatuor avait laissés de côté, des mots du Québec. Les défis du jour sont tirés des solutions : les changer change tous les défis pas encore commencés.
 - **Accents** : on joue sans accents, et le jeu les ajoute au mot français une fois joué, quand une seule graphie est possible (CAFÉ ; MARCHE reste tel quel, puisque MARCHÉ existe). Une solution montre les siens une fois trouvée (AIMÉ, et non le verbe), et le résultat donne toutes les graphies. Ils sont dans `data/spellings/`, produits à partir de Lexique 3.83 (CC BY-SA 4.0) par `node scripts/spellings.mjs <Lexique383.tsv>` ; le build les copie à côté des listes d'essais (`fr-<n>.accents.txt`).
 - **Raisons** : à côté de chaque liste d'essais, le build écrit pourquoi chaque mot n'est jamais tiré (`<langue>-<n>.why.txt`, `scripts/word-rules.mjs`). Le jeu le dit dès qu'un tel mot est saisi ; on peut quand même le jouer.
@@ -103,9 +105,9 @@ npm run lint
 - `test/entry.test.ts` : le mot en cours de saisie : le curseur, les trous, l'effacement.
 - `test/game.test.ts` : les couleurs, le tirage du jour identique à celui d'avant (chaque langue, formation, longueur et variante), le Solo, le nombre d'essais, le mode difficile, le clavier et les statistiques.
 - `test/progress.test.ts` : ce qui est accepté, la fusion de deux appareils, la reprise des données de la première version.
-- `test/i18n.test.ts` : les catalogues complets et valides dans chaque langue, traduits, et l'app s'appelle Ensemble partout.
+- `test/i18n.test.ts` : les catalogues complets et valides dans chaque langue, traduits, et l'app s'appelle Pluriel partout.
 - `test/migrations.test.ts` : la migration s'applique sur une base SQLite vide, avec ses contraintes.
-- `test/api.test.mjs` démarre l'app sur des bases locales jetables (la migration d'Ensemble et le vrai schéma de la base commune, des comptes inventés) : la page sans compte, la session, l'inscription par code, les écritures en JSON seulement, deux appareils qui fusionnent leur progression, les entrées invalides écartées, et la confidentialité entre comptes.
+- `test/api.test.mjs` démarre l'app sur des bases locales jetables (la migration de Pluriel et le vrai schéma de la base commune, des comptes inventés) : la page sans compte, la session, l'inscription par code, les écritures en JSON seulement, deux appareils qui fusionnent leur progression, les entrées invalides écartées, et la confidentialité entre comptes.
 
 Les tests roulent aussi sur GitHub pour chaque PR.
 

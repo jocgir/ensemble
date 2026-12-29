@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "शब्दों का खेल: एक साथ 1, 2, 4, 8 या 16 शब्द खोजें, 4 से 8 अक्षरों के, फ़्रेंच या अंग्रेज़ी में। रोज़ की चुनौती और अभ्यास। कोई विज्ञापन नहीं।",
   "layout.language": "भाषा",
-  "layout.footer": "Ensemble एक मुक्त सॉफ़्टवेयर (AGPL) है, बिना विज्ञापन के।",
+  "layout.footer": "Pluriel एक मुक्त सॉफ़्टवेयर (AGPL) है, बिना विज्ञापन के।",
   "layout.oops": "उफ़!",
   "layout.backHome": "खेल पर लौटें",
   "common.serverDown": "सर्वर जवाब नहीं दे रहा। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",

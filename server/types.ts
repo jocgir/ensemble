@@ -1,7 +1,7 @@
 // The environment and the request bodies.
 
 export interface Env {
-  /** The games' shared database (games): Ensemble's tables are prefixed with ensemble_. */
+  /** The games' shared database (games): Pluriel's tables are prefixed with ensemble_. */
   DB: D1Database;
   /** The shared database of descaps.ca (Potluck's): the accounts, their sessions and addresses. */
   PL?: D1Database;
@@ -13,7 +13,7 @@ export interface Env {
   DEV?: string;
   /** '1' with DEV=1 (the tests): new passwords are not checked against known breaches, so nothing leaves the machine. */
   OFFLINE?: string;
-  /** Ensemble's address on the shared domain: elsewhere (pages.dev), people are sent there, to share the session. */
+  /** Pluriel's address on the shared domain: elsewhere (pages.dev), people are sent there, to share the session. */
   ENSEMBLE_URL?: string;
 }
 

@@ -1,7 +1,7 @@
-// Ensemble: the API (Cloudflare Pages Functions + D1)
+// Pluriel: the API (Cloudflare Pages Functions + D1)
 //
 // The game is played in the page, without an account. Accounts are descaps.ca's shared accounts (descaps-common):
-// Ensemble serves sign-up and sign-in itself (server/auth.ts), with one session for every app of the domain. Signed in,
+// Pluriel serves sign-up and sign-in itself (server/auth.ts), with one session for every app of the domain. Signed in,
 // the games in progress, the statistics and the preferences are kept on the account (server/progress.ts), so they follow
 // the player from one device to another.
 //

@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "Игра в слова: угадайте 1, 2, 4, 8 или 16 слов сразу, от 4 до 8 букв, на французском или английском. Задание дня и тренировка. Без рекламы.",
   "layout.language": "Язык",
-  "layout.footer": "Ensemble — свободная программа (AGPL), без рекламы.",
+  "layout.footer": "Pluriel — свободная программа (AGPL), без рекламы.",
   "layout.oops": "Упс!",
   "layout.backHome": "Вернуться к игре",
   "common.serverDown": "Сервер не отвечает. Проверьте подключение и попробуйте ещё раз.",

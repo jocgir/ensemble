@@ -1,11 +1,11 @@
 // Sign-up and sign-in, and « My account », with descaps-common's shared accounts: the same accounts, sessions and codes
-// as every app of descaps.ca, through descaps-common's handlers (signInApi, accountApi), in Ensemble's own emails.
+// as every app of descaps.ca, through descaps-common's handlers (signInApi, accountApi), in Pluriel's own emails.
 //
 // - An address entered: an account with a password signs in with it; any other address (known or new) gets a 6-digit
 //   code by email, and entering it signs in, or creates the account (which may choose a password at that step).
 // - A forgotten password: a reset code and a new password. It never signs in: the person then signs in with it.
 // - « My account » is descaps-common's page and handler, the same in every app: addresses, password, language,
-//   images and « Sign out of all my devices ». Ensemble only mounts it under /api/account and emails its codes.
+//   images and « Sign out of all my devices ». Pluriel only mounts it under /api/account and emails its codes.
 // Locally (DEV=1) without a saved mail key, nothing is emailed: the code comes back as `devCode`, shown on the page.
 import {
   accountApi,
@@ -28,7 +28,7 @@ const ip = (req: Request): string | null => req.headers.get('cf-connecting-ip');
 
 const esc = (s: string): string =>
   s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-/** Emails a code in Ensemble's frame (its name in the person's language, its colours). Locally, without a mail key,
+/** Emails a code in Pluriel's frame (its name in the person's language, its colours). Locally, without a mail key,
  *  nothing is sent and the code is returned ({ devCode }) to show on the page. */
 async function mailCode(
   cfg: AccountsConfig,
@@ -52,7 +52,7 @@ async function mailCode(
 }
 
 /** /api/auth/…: signing up, in and out, descaps-common's handler (POST /start, /code, /password, /reset, /reset/finish,
- *  /signout). `path` is what follows /api/auth; codes are emailed in Ensemble's frame, in the request's language. Its
+ *  /signout). `path` is what follows /api/auth; codes are emailed in Pluriel's frame, in the request's language. Its
  *  session opening is descaps-common's default: the cookie for COOKIE_DOMAIN (descaps.ca), so every app shares it. */
 export async function authRoute(env: Env, req: Request, path: string, body: Body, lang: Lang): Promise<Response> {
   const cfg = config(env);
@@ -70,7 +70,7 @@ export async function authRoute(env: Env, req: Request, path: string, body: Body
 export const IMAGE_BASE = '/api/account/images';
 
 /** /api/account…: « My account », descaps-common's handler (addresses, password, language, images, signing out of
- *  every device). `path` is what follows /api/account; codes are emailed in Ensemble's frame, in the request's language. */
+ *  every device). `path` is what follows /api/account; codes are emailed in Pluriel's frame, in the request's language. */
 export async function accountRoute(env: Env, req: Request, path: string, body: Body, lang: Lang): Promise<Response> {
   const cfg = config(env);
   const r = await accountApi(cfg, req, {

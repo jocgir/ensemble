@@ -6,5 +6,5 @@
   "request.notFound": "このアドレスは存在しません。",
   "request.serverError": "エラーが発生しました。しばらくしてからもう一度お試しください。",
   "account.loginRequired": "続けるにはログインしてください。",
-  "mail.appName": "Ensemble"
+  "mail.appName": "Pluriel"
 }

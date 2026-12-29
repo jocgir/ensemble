@@ -13,7 +13,7 @@ export interface ErrorResponse {
 export interface SessionView {
   /** Sign-up and sign-in are offered (the shared database and the accounts' secret are set). */
   enabled: boolean;
-  /** Ensemble's address on the shared domain (pages.dev sends people there, to share the session). */
+  /** Pluriel's address on the shared domain (pages.dev sends people there, to share the session). */
   site: string | null;
   signedIn: boolean;
   /** The account's primary address (null when signed out, or for an old account without a confirmed address). */
@@ -22,7 +22,7 @@ export interface SessionView {
   password: boolean;
   /** An old account with no confirmed address: it should add one. */
   needsEmail: boolean;
-  /** The image the account shows in Ensemble, a cacheable URL, or null. */
+  /** The image the account shows in Pluriel, a cacheable URL, or null. */
   image: string | null;
   /** The signed-in account's id: the page keeps its copy of the progress under it. */
   account: string | null;

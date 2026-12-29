@@ -12,8 +12,8 @@ import type { WordLang } from '../../shared/game.ts';
 export const langMenu = (name: string): string =>
   langPicker(lang(), { label: tx('layout.language'), name, className: 'lang', align: 'end' });
 
-/** Ensemble's logo: four tiles and its name. */
-const LOGO = '<i><b></b><b></b><b></b><b></b></i><span class="name">Ensemble</span>';
+/** Pluriel's logo: four tiles and its name. */
+const LOGO = '<i><b></b><b></b><b></b><b></b></i><span class="name">Pluriel</span>';
 
 /** The top bar: the logo, which opens the other apps of descaps.ca (descaps-common/ui/apps; home first), and
  *  its end: the account or, signed out, the language menu (on a phone, that one is in the options) and « Sign in ». */
@@ -27,7 +27,7 @@ export function renderTop(): void {
   ] as const)
     $(`#${id}`).setAttribute('aria-label', tx(key));
 }
-/** The footer: where the words come from, Ensemble's licence. */
+/** The footer: where the words come from, Pluriel's licence. */
 export function renderFooter(words: WordLang | null): void {
   $('#foot').innerHTML = (words ? `<p>${h(`foot.${words}`)}</p>` : '') + `<p>${h('layout.footer')}</p>`;
 }
@@ -50,7 +50,7 @@ export function fatal(msg: string): void {
     `<div class="card center"><h2>${h('layout.oops')}</h2><p>${esc(msg)}</p><a class="btn" href="#">${h('layout.backHome')}</a></div>`,
   );
 }
-/** Sets the tab's title: « What · Ensemble ». */
+/** Sets the tab's title: « What · Pluriel ». */
 export const title = (what?: string): void => {
-  document.title = what ? `${what} · Ensemble` : 'Ensemble';
+  document.title = what ? `${what} · Pluriel` : 'Pluriel';
 };

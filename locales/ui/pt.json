@@ -1,8 +1,8 @@
 {
-  "layout.appName": "Ensemble",
+  "layout.appName": "Pluriel",
   "layout.description": "O jogo de palavras: encontre 1, 2, 4, 8 ou 16 palavras de uma vez, de 4 a 8 letras, em francês ou em inglês. Um desafio diário e modo treino. Sem anúncios.",
   "layout.language": "Idioma",
-  "layout.footer": "Ensemble é software livre (AGPL), sem anúncios.",
+  "layout.footer": "Pluriel é software livre (AGPL), sem anúncios.",
   "layout.oops": "Opa!",
   "layout.backHome": "Voltar ao jogo",
   "common.serverDown": "O servidor não está respondendo. Verifique sua conexão e tente de novo.",
