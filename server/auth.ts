@@ -16,6 +16,7 @@ import {
   type AccountsConfig,
   type CodePurpose,
   type Lang,
+  type Mail,
 } from 'descaps-common';
 import { t } from './i18n.ts';
 import { fail } from './util.ts';
@@ -28,8 +29,18 @@ const ip = (req: Request): string | null => req.headers.get('cf-connecting-ip');
 
 const esc = (s: string): string =>
   s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-/** Emails a code in Pluriel's frame (its name in the person's language, its colours). Locally, without a mail key,
- *  nothing is sent and the code is returned ({ devCode }) to show on the page. */
+/** Sends an account's email in Pluriel's frame (its name in the person's language, its colours). */
+function sendFramed(cfg: AccountsConfig, host: string, app: string, to: string, mail: Mail) {
+  const html =
+    `<div style="background:#f4f7fa;padding:24px 12px;font-family:Rubik,system-ui,sans-serif;color:#14212e">` +
+    `<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #dde4ea;border-radius:18px;overflow:hidden">` +
+    `<div style="background:#2433b8;color:#fff;padding:16px 22px;font:700 24px Rubik,system-ui,sans-serif">${esc(app)}</div>` +
+    `<div style="padding:8px 22px 18px;font-size:16px;line-height:1.5">${mail.html}</div></div>` +
+    `<p style="text-align:center;color:#5a6b7b;font-size:13px;margin:14px 0 0">${esc(host)}</p></div>`;
+  return sendAccountMail(cfg, to, { ...mail, html }, app);
+}
+/** Emails a code. Locally, without a mail key, nothing is sent and the code is returned ({ devCode }) to show on the
+ *  page. */
 async function mailCode(
   cfg: AccountsConfig,
   req: Request,
@@ -41,13 +52,7 @@ async function mailCode(
   const app = t(lang, 'mail.appName'),
     host = new URL(req.url).host;
   const mail = accountMail(purpose, { code, app, host }, lang);
-  const html =
-    `<div style="background:#f4f7fa;padding:24px 12px;font-family:Rubik,system-ui,sans-serif;color:#14212e">` +
-    `<div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #dde4ea;border-radius:18px;overflow:hidden">` +
-    `<div style="background:#2433b8;color:#fff;padding:16px 22px;font:700 24px Rubik,system-ui,sans-serif">${esc(app)}</div>` +
-    `<div style="padding:8px 22px 18px;font-size:16px;line-height:1.5">${mail.html}</div></div>` +
-    `<p style="text-align:center;color:#5a6b7b;font-size:13px;margin:14px 0 0">${esc(host)}</p></div>`;
-  const sent = await sendAccountMail(cfg, to, { ...mail, html }, app);
+  const sent = await sendFramed(cfg, host, app, to, mail);
   return sent.simulated ? { devCode: code } : {};
 }
 
@@ -81,6 +86,8 @@ export async function accountRoute(env: Env, req: Request, path: string, body: B
     imageBase: IMAGE_BASE,
     ip: ip(req),
     sendCode: (purpose, to, code) => mailCode(cfg, req, lang, purpose, to, code),
+    // « A passkey was added »: to every address of the account.
+    sendNotice: (to, mail) => sendFramed(cfg, new URL(req.url).host, t(lang, 'mail.appName'), to, mail),
   });
   return r ?? fail(404, 'request.notFound');
 }
